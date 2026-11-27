@@ -799,3 +799,20 @@ The [common-60 revision](docs/simulation/needs-cohort-60-design.md) supersedes t
 tasks, and same-state content probes hold opportunities, delivery and rho fixed.
 Use the [revised runbook](deployment/needs-cohort-60/RUNBOOK.md) and new bundle in
 a fresh server directory; earlier measured packages remain a separate version.
+
+### Dynamic MAB reconstruction (27 November 2026)
+
+The new [model design](deployment/mab-dynamic/DESIGN.md) implements three optional
+mechanisms: feedback-derived adaptive learning, persistent response states with
+joint choice/omission/recorded-RT likelihood, and separate repetition/reward-history/
+exploration terms. Eight candidates compare each mechanism separately and together.
+Training-prefix prediction, full reconstruction, fresh behavior and conditional
+recovery remain distinct. Profile labels and desired score rankings are excluded
+from fitting. The original reconstructed actors and frozen studies are preserved.
+
+The [server runbook](deployment/mab-dynamic/RUNBOOK.md) provides a separate common-60
+snapshot, partial pooling, analytic gradients, preflight gates, checkpointed fitting,
+64-worker stages, numerical replay and portable exports. These research actors use
+a joint sampler and are intentionally not installed into the legacy assistance
+interface. The full-cohort comparison must establish predictive fidelity and
+mechanism recoverability before interpreting the new models or rerunning support.

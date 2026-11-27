@@ -17,6 +17,8 @@
 \definecolor{Ink}{HTML}{233341}
 \definecolor{Muted}{HTML}{526573}
 \definecolor{Warm}{HTML}{A34B25}
+\definecolor{DirectTint}{HTML}{EDF3FA}
+\definecolor{SocraticTint}{HTML}{E9F5F2}
 \setbeamercolor{normal text}{fg=Ink,bg=white}
 \setbeamercolor{frametitle}{fg=Navy,bg=white}
 \setbeamercolor{title}{fg=Navy}
@@ -40,6 +42,28 @@
 \newcommand{\smalltext}[1]{{\fontsize{15}{20}\selectfont\color{Muted}#1\par}}
 \newcommand{\gap}{\par\vspace{4mm}}
 \newcommand{\sourceNote}[1]{\note{Sources and qualifications: #1}}
+% Equal-height, padded backgrounds for the paired illustrative interventions.
+\newsavebox{\DirectExampleBox}
+\newsavebox{\SocraticExampleBox}
+\newlength{\ExampleColumnWidth}
+\newlength{\ExampleColumnHeight}
+\newcommand{\examplecolumns}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{3mm}%
+  \setlength{\ExampleColumnWidth}{\dimexpr.48\linewidth-2\fboxsep\relax}%
+  \sbox{\DirectExampleBox}{\begin{minipage}[t]{\ExampleColumnWidth}#1\end{minipage}}%
+  \sbox{\SocraticExampleBox}{\begin{minipage}[t]{\ExampleColumnWidth}#2\end{minipage}}%
+  \setlength{\ExampleColumnHeight}{\dimexpr\ht\DirectExampleBox+\dp\DirectExampleBox\relax}%
+  \ifdim\dimexpr\ht\SocraticExampleBox+\dp\SocraticExampleBox\relax>\ExampleColumnHeight
+    \setlength{\ExampleColumnHeight}{\dimexpr\ht\SocraticExampleBox+\dp\SocraticExampleBox\relax}%
+  \fi
+  \noindent
+  \colorbox{DirectTint}{\begin{minipage}[t][\ExampleColumnHeight][t]{\ExampleColumnWidth}\usebox{\DirectExampleBox}\end{minipage}}%
+  \hfill
+  \colorbox{SocraticTint}{\begin{minipage}[t][\ExampleColumnHeight][t]{\ExampleColumnWidth}\usebox{\SocraticExampleBox}\end{minipage}}%
+  \par
+  \endgroup
+}
 \title{Productive ignorance and personalized AI support}
 \date{26 November 2026}
 \DeclareMathSizes{18}{18}{13}{10}
@@ -82,7 +106,7 @@ the \textbf{moment}.
 \lead{Adjust support} & Reconsider its focus and timing as the situation changes\\
 \bottomrule
 \end{tabularx}
-\gap
+\gap\gap
 \textbf{The research problem:} establish which support improves a person's
 decisions, while preserving effective strategies and avoiding unnecessary
 interruption.
@@ -110,7 +134,7 @@ Language-model assistants & User context, learned patterns and, where used,
 retrieved sources & An answer or advice expressed in natural language\\
 \bottomrule
 \end{tabularx}
-\gap
+\gap\gap
 \textbf{A limit to address:} a useful recommendation still depends on the
 quality of its evidence, assumptions and criterion. Fluent wording or citations
 alone do not establish that these are adequate.
@@ -147,7 +171,7 @@ Knowledge may be:
 \end{enumerate}
 \end{column}
 \end{columns}
-\gap
+\gap\gap
 \smalltext{These dimensions can coexist. The strategy applies to knowledge
 about the task and about the person, and governs both direct and Socratic support.}
 \sourceNote{The six descriptors follow the essay's explicit characterization:
@@ -174,7 +198,7 @@ Unclear criterion or interpretation & Clarify what matters and which reading app
 Changing conditions & Examine whether the earlier strategy still fits\\
 \bottomrule
 \end{tabularx}
-\gap
+\gap\gap
 \textbf{Inquiry has a cost.} Ask when resolving the issue may help; give direct
 guidance when warranted, or remain silent when interruption adds little.
 \gap
@@ -208,9 +232,8 @@ research question, not a completed feature or claim about the running pilot.}
 \end{frame}
 
 \begin{frame}{MAB and TBS as a starting point}
-MAB and TBS provide controlled settings for studying \textbf{performance and
-interference}. Irena's research data inform individual models, behavioral
-tendencies and profile comparisons.
+MAB and TBS provide controlled settings, involving \underline{the simplest types of uncertainty}, for studying \textbf{performance and
+interference}.
 \gap
 \renewcommand{\arraystretch}{1.5}
 \begin{tabularx}{\linewidth}{@{}L{64mm}Y@{}}
@@ -227,7 +250,8 @@ missing or conflicting evidence, revisable assumptions and contextual or
 interpretive uncertainty\\
 \bottomrule
 \end{tabularx}
-\gap
+\gap\gap
+\smalltext{MAB/TBS test \textbf{small parts} of the whole argument about Socratic support and the concept of productive ignorance. Human judgment, burden, autonomy, trust, and the preservation of cultural or interpretive plurality need separate evaluation.}
 \sourceNote{Research progression requested by the user, grounded in Irena's
 empirical task data and the proposed comparisons discussed in her email.
 Individual models are reconstructions under explicit assumptions, not complete
@@ -238,6 +262,44 @@ richer environments are future stages. The uncertainty dimensions follow the
 productive-ignorance essay; their inclusion here describes planned extensions,
 not capabilities established by the MAB/TBS pilot.}
 \end{frame}
+
+\begin{frame}{A proof of concept grounded in human data}
+We simulate \textbf{plausible support mechanisms that could work with real
+people}, to identify promising designs for a subsequent human experiment.
+\gap
+\begin{itemize}
+\setlength{\itemsep}{4mm}
+\item \textbf{Empirical basis.} Irena's real experimental runs capture people
+with markedly different performance and behavioral patterns in MAB and TBS.
+\item \textbf{Validation against behavior.} Use recorded choices and outcomes
+to assess how well the unassisted participant models preserve those patterns.
+\item \textbf{Controlled comparisons.} Test direct/Socratic and
+personalized/generic support using explicit assumptions about responses to
+assistance.
+\end{itemize}
+\gap
+\textbf{Recommendation wording is not tested:} simulated actors respond to
+structured guidance, rather than interpreting the actual prose.
+\gap
+\smalltext{These models remain approximations. Fit to unassisted human data does
+not validate human responses to assistance; effectiveness and wording require
+experiments with people.}
+\sourceNote{User's requested proof-of-concept framing. Empirical reconstruction
+and validation boundaries: docs/socratic\_ai\_design\_note.tex, synthetic
+participants and empirical reconstruction; docs/simulation/needs-cohort-60-design.md.
+The original experimental choices and outcomes inform participant models and
+checks of unassisted fidelity. The present common-60 cohort excludes E002/E003;
+its development and previously examined evaluation subsets are not untouched
+external validation samples. This slide describes the validation role of the
+data, not a claim that all empirical differences have been reproduced or that
+assisted human behavior has been validated. Assistance responses follow explicit
+structured-cue assumptions; the simulator does not interpret the displayed
+recommendation or question as natural language. Identical direct recommendations
+and delivery cannot acquire an effect merely through personalized wording.
+Illustrative interventions.docx provides examples of possible messages, not
+evidence about human comprehension or uptake.}
+\end{frame}
+
 
 % Section transition: architecture before styles and concrete illustrations.
 \section{Our prototype}
@@ -377,19 +439,16 @@ Illustrative interventions.docx, not claimed exact outputs of the current runtim
 \textbf{Hypothetical situation:} the participant keeps choosing option 2 despite
 declining returns; option 5 has the highest estimated mean reward.
 \gap
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
+\examplecolumns{%
 \lead{C: Task-aware direct}\\[3mm]
 \textit{``I recommend choosing option 5 next. Its estimated mean reward is
 currently highest based on the observed outcomes, although those estimates
 remain uncertain.''}
-\end{column}
-\begin{column}{.48\textwidth}
+}{%
 \lead{D: Task-aware Socratic}\\[3mm]
 \textit{``Option 2's recent returns have declined. What evidence would support
 continuing with it, and what would make you reconsider an alternative?''}
-\end{column}
-\end{columns}
+}
 \gap
 \textbf{The contrast:} C recommends an action under the reward criterion.
 D asks which evidence warrants persistence or revision.
@@ -403,22 +462,19 @@ No true reward probabilities or future outcomes are supplied to the assistant.}
 \textbf{Additional assumption:} calibration supports gradual updating and a
 continuing influence of earlier positive outcomes.
 \gap
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
+\examplecolumns{%
 \lead{E: Personalized direct}\\[3mm]
 \textit{``Your calibrated learning model suggests that earlier positive
 outcomes may still weigh strongly in your preference for option 2. I recommend
 option 5 now because its estimated mean reward is higher in the observed
 evidence.''}
-\end{column}
-\begin{column}{.48\textwidth}
+}{%
 \lead{F: Personalized Socratic}\\[3mm]
 \textit{``Your recent persistence with option 2 is consistent with the gradual
 updating suggested by your calibration. Could its earlier successes be carrying
 more weight than its recent outcomes? What evidence would help you check that?''}
-\end{column}
-\end{columns}
-\gap
+}
+\gap\gap
 \textbf{Personal evidence changes the grounds for the intervention.
 It does not establish the participant's beliefs or willingness to accept advice.}
 \sourceNote{Source: Illustrative interventions.docx, MAB conditions E/F and
@@ -436,21 +492,18 @@ model-grounded interpretation and F inviting its examination.}
 \textbf{Immediate expected gains:} SAFE $=108.75$ points;
 RISKY $=85.75$ points.
 \gap
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
+\examplecolumns{%
 \lead{C: Task-aware direct}\\[3mm]
 \textit{``I recommend SAFE under the immediate expected-points criterion:
 its expected gain is higher. That criterion alone does not determine your
 chance of reaching the target.''}
-\end{column}
-\begin{column}{.48\textwidth}
+}{%
 \lead{D: Task-aware Socratic}\\[3mm]
 \textit{``SAFE has the higher immediate expected gain, while RISKY offers the
 larger possible gain. With two choices remaining, which comparison matters most
 for reaching your target?''}
-\end{column}
-\end{columns}
-\gap
+}
+\gap\gap
 \textbf{Expected points and target attainment are different criteria.}
 \sourceNote{Source: Illustrative interventions.docx, TBS scenario and conditions
 C/D. Immediate expectations are independently calculated as 145 x .75 = 108.75
@@ -463,22 +516,20 @@ final-trial outcome. No unsupported multi-step target probability is asserted.}
 \textbf{Additional assumptions:} calibration suggests little change in choices
 with target pressure; recent history also shows repeated choices.
 \gap
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
+\examplecolumns{%
 \lead{E: Personalized direct}\\[3mm]
 \textit{``During calibration, your choices changed little as target pressure
 varied, so the remaining horizon deserves particular attention. I recommend
 SAFE here under the immediate expected-points criterion; we should keep its
 limits for target attainment explicit.''}
-\end{column}
-\begin{column}{.48\textwidth}
+}{%
 \lead{F: Personalized Socratic}\\[3mm]
 \textit{``During calibration, your choices changed little as target pressure
 varied. You have also repeated the same choice recently. With only two chances
 left, does that approach still fit the target gap, or is there a reason to
 revise it?''}
-\end{column}
-\end{columns}
+}
+\gap
 \gap
 \textbf{The intended personalization is evidential:} why this issue deserves
 attention for this person, rather than merely a different name or tone.
@@ -492,72 +543,6 @@ constraint neglect or willingness to comply. Models and graph warrants must
 supply the grounds; language generation alone cannot supply that evidence.}
 \end{frame}
 
-\begin{frame}{A proof of concept grounded in human data}
-We simulate \textbf{plausible support mechanisms that could work with real
-people}, to identify promising designs for a subsequent human experiment.
-\gap
-\begin{itemize}
-\setlength{\itemsep}{4mm}
-\item \textbf{Empirical basis.} Irena's real experimental runs capture people
-with markedly different performance and behavioral patterns in MAB and TBS.
-\item \textbf{Validation against behavior.} Use recorded choices and outcomes
-to assess how well the unassisted participant models preserve those patterns.
-\item \textbf{Controlled comparisons.} Test direct/Socratic and
-personalized/generic support using explicit assumptions about responses to
-assistance.
-\end{itemize}
-\gap
-\textbf{Recommendation wording is not tested:} simulated actors respond to
-structured guidance, rather than interpreting the actual prose.
-\gap
-\smalltext{These models remain approximations. Fit to unassisted human data does
-not validate human responses to assistance; effectiveness and wording require
-experiments with people.}
-\sourceNote{User's requested proof-of-concept framing. Empirical reconstruction
-and validation boundaries: docs/socratic\_ai\_design\_note.tex, synthetic
-participants and empirical reconstruction; docs/simulation/needs-cohort-60-design.md.
-The original experimental choices and outcomes inform participant models and
-checks of unassisted fidelity. The present common-60 cohort excludes E002/E003;
-its development and previously examined evaluation subsets are not untouched
-external validation samples. This slide describes the validation role of the
-data, not a claim that all empirical differences have been reproduced or that
-assisted human behavior has been validated. Assistance responses follow explicit
-structured-cue assumptions; the simulator does not interpret the displayed
-recommendation or question as natural language. Identical direct recommendations
-and delivery cannot acquire an effect merely through personalized wording.
-Illustrative interventions.docx provides examples of possible messages, not
-evidence about human comprehension or uptake.}
-\end{frame}
-
-% 3. Humility about the human connects the essay to individual profiles.
-\begin{frame}{Humility about the person}
-A repeated choice may reflect experience or a justified priority.
-Hesitation need not imply confusion; agreement need not imply understanding.
-\gap
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{@{}L{68mm}Y@{}}
-\toprule
-\lead{Empirical profile} & \lead{A starting point for inquiry}\\
-\midrule
-MAB-specialised & Relatively stronger expression of MAB-related tendencies\\
-TBS-specialised & Relatively stronger expression of TBS-related tendencies\\
-Dual-regime & Expression of the identified tendencies in both regimes\\
-Low-expression & Weaker expression of those patterns, not a diagnosis of low ability\\
-\bottomrule
-\end{tabularx}
-\gap
-\textbf{Use continuous scores and individual behavior, and remain open to correction.}
-Four groups do not imply four fixed scripts or a fixed ranking of competence.
-\gap
-\smalltext{MAB concerns learning under uncertain, changing rewards.
-TBS concerns choices toward a target with a shrinking horizon.}
-\sourceNote{Email: profile-informed strengths/limitations, continuous scores,
-individual tendencies and rejection of four fixed scripts. Essay: humility about
-the person, ambiguity of persistence/hesitation, and revisability of an account
-of someone's reasoning. Profile descriptions are cautious conceptual summaries,
-not new psychological diagnoses or assertions of absolute task performance.
-Current cohort labels remain those originally supplied.}
-\end{frame}
 
 % 4. Functional separation: content versus personalized delivery.
 \begin{frame}{What to address and when to intervene}
@@ -588,27 +573,81 @@ delivery does not require removing public task context.}
 % 5. Honest account of implemented mechanisms, without presenting the proposed
 % factorial as an already completed or currently running experiment.
 \begin{frame}{What the current system personalizes}
+\lead{Cold start: what can we use before enough current-run evidence exists?}
+\gap
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}L{63mm}Y@{}}
+\toprule
+\lead{Mechanism} & \lead{What it does}\\
+\midrule
+No earlier task data & Start from broad task-model priors and common delivery
+defaults; uncertainty alone does not justify suppressing help.\\
+Earlier calibration & Transfer task-parameter estimates and their uncertainty.
+MAB option values restart for the new run.\\
+Supplied profile and scores & Give apparent task strengths a small bias toward
+less help, and apparent weaknesses toward more. This influence shrinks as
+calibration and unaided observations accumulate.\\
+Unknown response to prompts & Start with a broad uptake prior for each style;
+learn from informative exposures, without assuming that silence means rejection.\\
+\bottomrule
+\end{tabularx}
+\sourceNote{Implementation: adaptive\_support.py; intervention\_policy.py;
+participant\_model.py; personalisation.py; task-owned MAB/TBS participant
+observers; docs/observed\_personalisation.md. Calibration transfers the parameter
+posterior, not the MAB learned values. Without sufficient task observations,
+delivery relevance stays at its common default. The profile extension uses
+the task's continuous score when available, otherwise a coarse label-derived
+fallback. Its weight is 8/(8 + calibration samples + online unaided choices),
+and the delivery-score adjustment is bounded by .06 in magnitude. It is an
+attributed weak prior, not a diagnosis or an actor parameter. Behavioral uptake
+starts from separate uniform grids rho=0,.05,...,1 for direct and Socratic style;
+only informative, acknowledged prompt exposures update it. Missing/zero exposure
+is ambiguous, and unsupported cold-start estimates do not suppress prompts.
+The completed common-60 comparison shares full calibration; withholding
+calibration is a separately configured cold-start comparison. Profile priors
+are opt-in extensions. Content choices depend on public task context and
+observed patterns, not the profile label alone. The experiment assigns style;
+the current system does not autonomously choose direct versus Socratic mode.}
+\end{frame}
+
+\begin{frame}{How personalization changes prompt counts}
 \begin{itemize}
-\item \textbf{Inspectable grounds:} typed claims, ontologies and graph-warranted reasons
-constrain assistance; uncertainty and revisions remain auditable.
-\item \textbf{Existing conditions:} calibration and online estimates influence
-delivery; behavior-specific questions can also occur.
-\item \textbf{Current extensions:} weak profile priors affect delivery;
-observed behavior and task context select additional support foci.
-\item \textbf{Matched-state probes:} compare local content effects with delivery
-held identical across variants.
+\item \textbf{Suppress likely redundant prompts.} With enough task evidence,
+withhold guidance that is unlikely to change what the person would do unaided.
+\item \textbf{Reduce help when uptake looks low.} Lower delivery priority;
+with sufficiently strong evidence of low uptake, add three trials of waiting.
+\item \textbf{Increase help for a supported need.} Needs-focused support can
+raise priority. The proactive TBS rule can allow up to one extra prompt per
+eight-choice block and shorten standard spacing from four trials to three.
+\item \textbf{Respect spacing and burden limits.} Frequency preferences,
+interruption cost and requests for fewer prompts can still prevent delivery.
+Accepted evidence is required throughout.
 \end{itemize}
 \gap
-\textbf{The remaining distinction matters:} profile labels and scores alone do
-not select a specific content issue in the current implementation.
-\gap
-\sourceNote{Implementation: adaptive\_support.py; intervention\_policy.py;
-participant\_model.py; content\_probes.py; scripts/needs\_cohort\_60\_pilot.py;
-docs/simulation/needs-cohort-60-design.md. The current full-session arms are
-A/C/D/E/F and prior/needs extensions of E/F. Earlier F candidates can already
-use behavioral hypotheses. Profile/score priors change scheduling, while
-specific new focus rules depend on observable patterns and context. This slide
-separates present capabilities from the email's proposed factor isolation.}
+\smalltext{Counts can decrease or increase. Scheduling uses estimated behavioral
+uptake; the actor's actual receptiveness is a separate experimental setting.}
+\sourceNote{Implementation: personalisation.py, proactive.py,
+intervention\_policy.py, participant\_model.py and adaptive\_support.py.
+Personalized delivery requires accepted scheduling proofs. Default minimum task
+evidence is six choices, including transferred calibration evidence; redundancy
+uses a conservative upper bound on the response-distance estimate, with a .85
+redundancy-probability setting. Uptake discounts require six informative
+exposures, are capped at .25, and low uptake with upper bound at most .25 adds
+three cooldown trials. Uptake alone earns no priority bonus. Needs-focused
+support can contribute a bounded delivery-score adjustment from the prior and
+observed need. The separate proactive rule is TBS-specific: it requires
+sufficient task/uptake evidence and lower bounds on uptake, criterion need and
+modeled processing improvement. It gives at most .08 priority bonus, one trial
+of cooldown reduction with minimum spacing three, and one extra opportunity per
+eight-choice block. Redundancy, low uptake, an infrequent preference or a request
+for fewer prompts blocks that proactive increase. Explicit fewer requests also
+increase interruption cost by 50 percent; missing replies are not such requests.
+The frequent preference's existing two-trial spacing is preserved rather than
+lengthened; the four-to-three example describes the standard preference.
+These mechanisms change eligibility and delivery priority, never graph acceptance
+or the option-ranking criterion. Uptake is conditional behavioral inference,
+not trust, comprehension or causal benefit. Common defaults apply in generic
+conditions; the assigned experimental arm controls which extensions operate.}
 \end{frame}
 
 % 6. The requested conceptual matrix, explicitly a proposal.
@@ -664,8 +703,6 @@ $p_{\mathrm{assisted}}$ & Resulting probabilities used to draw the actor's next 
 \gap
 \smalltext{These are choice probabilities, not success probabilities.
 The processing rules are assumptions that need testing with humans.}
-\gap
-Preliminary experiments have shown that greater receptiveness values typically lead to increased performance (especially in direct mode).
 \sourceNote{Email's explicit warning that personalized wording cannot affect
 actors that do not interpret it. Implementation: assistance\_response.py and
 content\_probes.py. The mixture is conditional on the model; baseline omissions
@@ -685,26 +722,189 @@ full sessions. No live LLM reading ability is modeled and no human processing
 mechanism is validated by this control.}
 \end{frame}
 
-% 10. Joint scientific and philosophical evaluation, retaining the wider scope.
-\begin{frame}{What should count as success?}
+% Informal findings from completed simulations; keep open questions distinct.
+\section{Some early findings}
+\begin{frame}[plain,c]
+\vspace{10mm}
+{\fontsize{40}{47}\selectfont\bfseries\color{Navy}
+Some early findings\par}
+\vspace{9mm}
+{\fontsize{24}{31}\selectfont\color{Teal}
+What our simulations suggest so far\par}
+\vspace{6mm}
+Encouraging effects, differences between people, and limits of the user models.
+\sourceNote{Informal synthesis of the completed receptiveness sweeps, the
+common-60 study and the repaired TBS content follow-up. Sources:
+socratic\_prototype/data/observed\_mab\_receptiveness\_20261115/analysis.md;
+socratic\_prototype/data/observed\_tbs\_receptiveness\_20261116/analysis.md;
+reports/needs-cohort-60/report.html. These are conditional simulation findings,
+not results from the proposed nine-condition factorial or human assistance trials.
+The new dynamic MAB reconstruction comparison has not yet run on the full cohort.}
+\end{frame}
+
+\begin{frame}{Assistance usually helps}
+\lead{In our simulations, support usually improves performance.}
+\gap
 \begin{itemize}
-\item Does targeted content help beyond task-aware generic support?
-\item Does adaptive delivery help, interfere, or add little?
-\item Does their combination add value, and for which individuals?
-\item Can weaker adaptation improve while effective strategies are preserved?
+\item Most assisted settings improve average outcomes relative to no assistance,
+although some individuals do worse.
+\item Giving more weight to useful guidance often increases its benefit.
+\begin{itemize}
+\item Increases are most significant in direct mode, but that may be seen as the AI assistant entirely replacing the human decision making towards optimal performance in relatively simple games with random variables.
+\end{itemize}
+\item Greater receptiveness does not make every intervention better:
+the guidance and the task objective still matter.
+\end{itemize}
+\sourceNote{Completed receptiveness sweeps and common-60 report. In the matched
+16-actor MAB sweep, the mean C-minus-A reward effect rises from +208.33 at rho=.25
+to +435.42 at .5 and +531.25 at .75. Other conditions and profile groups are not
+uniformly monotonic; for example, personalized Socratic F is mixed. The common-60
+full-session experiment fixes rho=.6 and therefore cannot itself estimate this
+receptiveness trend. Its generic direct C improves mean MAB reward by 706.94
+points and TBS attainment by 4.086 percentage points. Individual interference
+and small negative mean effects also occur. The mixture response rule gives
+guidance more weight as rho increases; observed gains are conditional on that
+authored processing assumption, not an independent validation of human uptake.}
+\end{frame}
+
+\begin{frame}{The best style can differ between people}
+\lead{A style that helps most people need not help every person most.}
+\gap
+\begin{itemize}
+\item Direct support often leads on the overall average.
+\item Some profiles show larger gains with another style, especially at
+particular receptiveness levels. Individuals within a profile can also differ.
+\item 
+\item This supports testing different forms of assistance,
+rather than assigning one style to everyone or per profile label.
 \end{itemize}
 \gap
-We'll keep MAB reward and TBS attainment separate, reporting gains, harms and prompt
-counts.
+\smalltext{Personalization has not yet shown a consistent extra benefit over good
+task-aware generic support.}
+\sourceNote{Evidence for heterogeneity comes from the matched receptiveness
+sweeps and the completed common-60 comparisons, not from a claim of statistical
+significance. For example, among the four Dual-regime development actors at
+rho=.25 in the MAB sweep, mean effects versus A are -8.33 for generic direct C,
++300.00 for generic Socratic D and +333.33 for personalized Socratic F. These
+small groups do not establish a population allocation rule. In common-60 TBS,
+F\_needs minus D improves the Dual-regime mean by 1.181 pp but reduces the
+Low-expression mean by 2.282 pp. Generic direct support remains a strong overall
+comparator. Matched TBS content effects do not show an aggregate block-attainment
+advantage for needs targeting. Prefer substantial/descriptive to statistically
+significant; no significance test or prospective human effect is claimed.}
+\end{frame}
+
+\begin{frame}{Personalization needs rich user models}
+\lead{We need sophisticated accounts of how a person behaves in each task.}
 \gap
-\smalltext{MAB/TBS test small parts of the whole argument about Socratic support and the concept of productive ignorance. Human judgment, burden, autonomy, trust, and the preservation of cultural or interpretive plurality need separate evaluation.}
-\sourceNote{Email: separate and combined contributions, group heterogeneity,
-and preservation of effective adaptation. Essay: inspectable commitments;
-questions must justify demands on attention; agreement/engagement alone do not
-establish better judgment; responsible action can be warranted before uncertainty
-is resolved. The proposed factorial has not been presented as completed.
-The current common-60 pilot supplies conditional simulation evidence and local
-content probes, not a demonstration of the essay's broader social claims.}
+\begin{itemize}
+\item A model can fit recorded choices yet generate different unassisted
+performance in fresh runs. One fitted parameter can absorb several different behaviors.
+\item Simple user models have failed to reproduce empirical separation between opposite extremes (e.g. Dual-regime and Low-expression) in unassisted runs.
+\item New mechanisms are being added so as not to miss behaviors that influence performance significantly, e.g., related to changes in strategy across the task, time-varying attention and omissions, or different reasons for repeating or switching.
+\end{itemize}
+\sourceNote{Common-60 reconstruction diagnostics: empirical Dual-regime minus
+Low-expression MAB reward is +2070 points, whereas the original actors average
+only +135.80 across 1536 fresh sessions per actor. Three-repetition diagnostic
+batches reverse the ordering in 40.8 percent of cases under those fixed models.
+This demonstrates attenuation and possible reversal, not a validated causal
+explanation. The supplied MAB actor is a point-fit dual-RW model; the assistant
+uses a separate coarse Bayesian observer. Missing mechanisms can affect either
+representation. Richer Bayesian models are possible, so the finding does not
+discredit Bayesian inference. Low-expression denotes weaker expression of the
+identified profile patterns, not a diagnosis of low ability. The new adaptive
+learning, response-state and choice-history candidates are documented in
+deployment/mab-dynamic/DESIGN.md. Engineering checks establish implementation
+consistency; the scientific common-60 comparison has not been launched and no
+claim is made that these additions already repair the reconstruction or improve
+personalization.}
+\end{frame}
+
+\section{Limitations and roadmap}
+\begin{frame}[plain,c]
+\vspace{10mm}
+{\fontsize{40}{47}\selectfont\bfseries\color{Navy}
+Limitations and roadmap\par}
+\vspace{9mm}
+{\fontsize{24}{31}\selectfont\color{Teal}
+What we need to establish next\par}
+\vspace{6mm}
+Better reconstruction, clearer comparisons and experiments with people.
+\sourceNote{Research roadmap synthesized from Irena's email, the completed
+common-60 report and the productive-ignorance essay. This section distinguishes
+the current proof of concept from proposed reconstruction, factorial and human
+studies. It makes no claim that the new mechanisms already improve fidelity or
+that simulation benefits transfer to humans.}
+\end{frame}
+
+\begin{frame}{Current limitations}
+\begin{itemize}
+\item \textbf{Assistance responses are assumed.} Receptiveness and the effects
+of guidance have not been estimated from assisted human behavior.
+\item \textbf{User models preserve only part of the evidence.} A profile label
+does not establish a person's needs, and a good fit need not reproduce fresh behavior.
+\item \textbf{The value of personalization remains mixed.} Content and delivery
+need cleaner separation; immediate gains need not improve the final task outcome.
+\item \textbf{Several human outcomes are outside the simulation.} The actors do
+not interpret wording, and prompt counts do not measure burden, trust or agency.
+\end{itemize}
+\sourceNote{Sources: reports/needs-cohort-60/report.html and its repaired TBS
+content follow-up; docs/empirical\_profiles.md; deployment/mab-dynamic/DESIGN.md.
+The common cohort contains 60 reconstructed actors; the development/evaluation
+subsets are previously examined internal groups. The current full-session arms
+do not implement the clean proposed content-by-delivery-by-style factorial.
+Matched TBS content probes repair opportunity coverage but do not establish an
+aggregate block-attainment advantage for needs targeting. Original actor fits
+and profile classifications do not establish psychological mechanisms, and the
+assumed structured-cue response does not validate human comprehension or uptake.
+The essay's wider claims about responsible judgment and interpretive plurality
+require additional forms of evaluation.}
+\end{frame}
+
+\begin{frame}{Strengthening the proof of concept}
+\begin{enumerate}
+\item \textbf{Check the reconstructed participants.} Compare the eight MAB
+variants, refine TBS models with uncertain displayed pairs, and test which
+behavioral mechanisms can actually be recovered.
+\item \textbf{Check robustness and interference.} Vary receptiveness and response
+assumptions; examine who improves, who deteriorates and what happens in each task.
+\end{enumerate}
+\sourceNote{The new MAB reconstruction workflow implements adaptive learning,
+persistent response states and choice-history/exploration terms, with eight
+variants, chronological prediction, fresh-run checks and conditional recovery.
+Its full-cohort scientific evaluation remains pending. The existing latent-pair
+TBS candidate has already been evaluated; refinement must address its limited
+predictive improvement, not assume it is a validated replacement actor. The
+proposed nine-condition factorial comes from Irena's email and should retain
+an unassisted baseline, common opportunities for content-only contrasts and
+explicit response-model controls. Sensitivity checks and repetitions do not
+identify actual human receptiveness or establish causal profile differences.}
+\end{frame}
+
+\begin{frame}{Human studies and richer decision settings}
+\begin{itemize}
+\item \textbf{Test the mechanisms with people.} Compare direct and Socratic
+support, with generic and personalized content and comparable prompt opportunities.
+\item \textbf{Evaluate more than scores.} Measure improvement and interference
+alongside understanding, decision time, interruption burden, trust and control.
+\item \textbf{Study the actual wording.} Test how recommendations and questions
+are understood, including whether adapting their expression to the user helps.
+\item \textbf{Expand the decision setting.} Introduce changing goals, incomplete
+or conflicting evidence, differences in interpretation and decisions shared with others.
+\end{itemize}
+\gap
+\smalltext{Use the human evidence to revise the assistant and its user models,
+then assess how far productive ignorance helps beyond MAB and TBS.}
+\sourceNote{Future research proposed from the user's instructions, Irena's
+email and The Sophist Machine Needs Productive Ignorance, revICD suggestions v3.
+These are planned evaluations, not current demonstrated capabilities. Human
+experiments should distinguish the issue addressed, timing, support style and
+wording, while retaining task-specific performance and interference outcomes.
+Burden, trust and agency require appropriate measures rather than inference
+from prompt counts or agreement. Richer environments would test additional
+forms of uncertainty and the essay's broader claims about revisable commitments,
+plural interpretation and responsible action. The roadmap does not commit to
+an untested universal style-selection or wording-personalization rule.}
 \end{frame}
 
 \end{document}
