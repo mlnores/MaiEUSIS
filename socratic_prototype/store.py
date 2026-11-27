@@ -31,7 +31,7 @@ def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separato
 
 def configuration_fields(session):
     # Legacy traces remain inspectable/replayable without retroactively adding fields.
-    return CONFIGURATION_FIELDS+([k for k in ['language_configuration','task_module','argumentation_configuration','participant_model_version','synthetic_run','study_configuration'] if k in session])
+    return CONFIGURATION_FIELDS+([k for k in ['language_configuration','task_module','argumentation_configuration','participant_model_version','synthetic_run','study_configuration','delivery_experiment','support_configuration'] if k in session])
 
 
 class Store:
@@ -65,7 +65,7 @@ class Store:
             result.append({k:s[k] for k in ['id','participant_id','task','condition','phase','protocol','created_at','finished','completed','total_trials']}|{'trials':len(history(s))})
         return result
 
-    def create(self,data,*,synthetic_profile=None,synthetic_run=None,study=None):
+    def create(self,data,*,synthetic_profile=None,synthetic_run=None,study=None,delivery_experiment=None,support_configuration=None):
         fields(data,['participant_id','task','condition','phase','protocol','preference'],['id','calibration_ids','seed'])
         require(identity(data['participant_id']),'Use a pseudonymous participant ID (letters, digits, dash, underscore)')
         if study is not None:
@@ -110,6 +110,20 @@ class Store:
            'model_version':VERSION,'schema_version':SCHEMA_VERSION,'task_module':task.describe(),
            'calibration_sources':calibration,'calibration_profile':profile}
         if study is not None:s['study_configuration']=copy.deepcopy(study)
+        if support_configuration is not None:
+            from .adaptive_support import configuration
+            require(data['condition'] in {'E','F'} and data['phase']=='assisted','Profile support requires a personalised comparison')
+            s['support_configuration']=configuration(support_configuration)
+            if s['support_configuration'].get('withhold_calibration'):
+                s['calibration_profile']=None
+        if delivery_experiment is not None:
+            from .proactive import experiment
+            s['delivery_experiment']=experiment(delivery_experiment)
+            require(s['task']=='TBS','Delivery experiment is TBS-only')
+            require(s['delivery_experiment']['mode']!='dose_matched' or (s['phase']=='assisted' and s['condition'] in {'C','D'}),
+                    'Dose matching is a generic assisted research control')
+            require(not s['delivery_experiment'].get('indices') or s['delivery_experiment']['indices'][-1]<=s['total_trials'],
+                    'Control schedule exceeds session length')
         if synthetic_profile is not None:
             fields(synthetic_profile,['name','version','description','notice'])
             require(data['phase']=='calibration' and synthetic_profile['name']==data['participant_id'],'Synthetic profile must identify its calibration participant')

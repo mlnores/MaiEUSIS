@@ -17,7 +17,7 @@ from .tasks import get_task
 from .tasks.execution import simulation_adapter
 from .reconsideration import configuration as reconsideration_configuration
 
-VERSION='matched-simulation-0.6'
+VERSION='matched-simulation-0.7'
 
 
 def uniform(seed,*keys):
@@ -42,7 +42,7 @@ def Environment(task,protocol,seed):
     return env
 
 
-def run(store,participants,scenario='null',protocol='short',seed='comparison',repeats=1,max_trials=None,on_progress=None,study=None,calibration_only=False,reconsideration='current'):
+def run(store,participants,scenario='null',protocol='short',seed='comparison',repeats=1,max_trials=None,on_progress=None,study=None,calibration_only=False,reconsideration='current',delivery_experiments=None):
     require(scenario in SCENARIOS,'Unknown response scenario')
     study=validate_study(study or default_study(protocol),simulation=True)
     tasks=study['tasks']
@@ -54,6 +54,9 @@ def run(store,participants,scenario='null',protocol='short',seed='comparison',re
     report={'version':VERSION,'agent_version':AGENT_VERSION,'response_version':RESPONSE_VERSION,'scenario':scenario,
             'seed':seed,'study':study,'participants':specs,'runs':[],'calibrations':[],'reconsideration':mechanisms,
             'notice':'Synthetic scenario outcomes; not observed human assistance effects. Latent parameters and evaluator truth are excluded from assistant inputs.'}
+    require(delivery_experiments is None or (isinstance(delivery_experiments,dict) and set(delivery_experiments)<=set(study['conditions'])),
+            'Invalid research delivery assignments')
+    if delivery_experiments is not None:report['delivery_experiments']=delivery_experiments
     for spec in specs:
         calibrations={}
         for task,config in tasks.items():
@@ -84,7 +87,8 @@ def run(store,participants,scenario='null',protocol='short',seed='comparison',re
                     actor=Participant(spec,task,scenario,reconsideration);env=Environment(task,protocol,environment_seed)
                     s=store.create(dict(participant_id=spec['id'],task=task,condition=condition,phase='assisted',protocol=protocol,
                                         preference='standard',calibration_ids={k:calibrations[k] for k in config['calibration_tasks']},seed=hashlib.sha256(environment_seed.encode()).hexdigest()),
-                        synthetic_run={'version':VERSION,'agent_version':AGENT_VERSION,'response_version':RESPONSE_VERSION},study=study)
+                        synthetic_run={'version':VERSION,'agent_version':AGENT_VERSION,'response_version':RESPONSE_VERSION},study=study,
+                        delivery_experiment=(delivery_experiments or {}).get(condition))
                     trials=[];count=min(max_trials or s['total_trials'],s['total_trials'])
                     for index in range(1,count+1):
                         ev=env.evaluation(s['id'],index);record=store.event(s['id'],ev);d=record['snapshot']['decision']

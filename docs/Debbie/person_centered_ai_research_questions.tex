@@ -1,0 +1,710 @@
+\documentclass[aspectratio=169,professionalfonts,11pt,t]{beamer}
+% Self-contained Beamer source. All tables, equations and text remain editable.
+% Compile: latexmk -pdf -interaction=nonstopmode -halt-on-error this-file.tex
+% Conceptual discussion integrates the supplied email and productive-ignorance essay.
+% The proposed factorial is explicitly distinguished from the running common-60 pilot.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array,amsmath,amssymb}
+\geometry{paperwidth=320mm,paperheight=180mm}
+\setbeamersize{text margin left=18mm,text margin right=18mm}
+\setbeameroption{hide notes}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Teal}{HTML}{007C83}
+\definecolor{Ink}{HTML}{233341}
+\definecolor{Muted}{HTML}{526573}
+\definecolor{Warm}{HTML}{A34B25}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamercolor{title}{fg=Navy}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Warm}
+\setbeamerfont{normal text}{size*= {18}{24}}
+\setbeamerfont{frametitle}{size*= {30}{35},series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size*= {18}{24}}
+\setbeamerfont{itemize/enumerate subbody}{size*= {17}{22}}
+\setbeamerfont{footnote}{size*= {13}{17}}
+\setbeamertemplate{itemize item}{\raisebox{0.1ex}{\small$\bullet$}}
+\setbeamertemplate{frametitle}{\vspace{7mm}\insertframetitle\par\vspace{5mm}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{normal text}\color{Muted}%
+  \fontsize{12}{15}\selectfont\insertframenumber\,/\,\inserttotalframenumber
+  \hspace{18mm}\vspace{5mm}}
+\AtBeginDocument{\fontsize{18}{24}\selectfont}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\smalltext}[1]{{\fontsize{15}{20}\selectfont\color{Muted}#1\par}}
+\newcommand{\gap}{\par\vspace{4mm}}
+\newcommand{\sourceNote}[1]{\note{Sources and qualifications: #1}}
+\title{Productive ignorance and personalized AI support}
+\date{26 November 2026}
+\DeclareMathSizes{18}{18}{13}{10}
+\DeclareMathSizes{24}{24}{16}{12}
+\hypersetup{pdftitle={Productive ignorance and personalized AI support},
+  pdfsubject={Direct and Socratic examples, productive ignorance and personalization research},
+  pdfauthor={},pdfkeywords={Socratic AI, personalization, MAB, TBS, simulation}}
+
+\begin{document}
+
+% 1. The shared research aim, rather than implementation detail.
+\begin{frame}[plain,c]
+\vspace{10mm}
+{\fontsize{40}{47}\selectfont\bfseries\color{Navy}
+Productive ignorance\\and personalized AI support\par}
+\vspace{9mm}
+A research discussion about \textbf{what an AI assistant may observe},\\
+\textbf{when inquiry should give way to action}, and \textbf{how interventions may be adapted}.
+\vfill
+\smalltext{Research questions and design principles \enspace|\enspace 26 November 2026}
+\sourceNote{Primary sources: Irena's email supplied in the conversation;
+The Sophist Machine Needs Productive Ignorance, revICD suggestions v3, in this
+directory. The essay's author statement credits Martin Lopez Nores and Irena C.
+Danilovska. This deck synthesizes the conceptual argument and a proposed design;
+it does not report results from that proposed factorial.}
+\end{frame}
+
+% General motivation before the mode comparison and concrete illustrations.
+\begin{frame}{AI support for human decisions}
+AI can help people interpret information, compare alternatives and decide how to
+act. The relevant support depends on the \textbf{task}, the \textbf{person} and
+the \textbf{moment}.
+\gap
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}L{69mm}Y@{}}
+\toprule
+\lead{Inform} & Present evidence, estimates and possible consequences\\
+\lead{Guide} & Recommend an action or suggest a strategy\\
+\lead{Prompt reflection} & Help examine assumptions, evidence and alternatives\\
+\lead{Adjust support} & Reconsider its focus and timing as the situation changes\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{The research problem:} establish which support improves a person's
+decisions, while preserving effective strategies and avoiding unnecessary
+interruption.
+\sourceNote{Conceptual scope synthesized from Irena's email and The Sophist
+Machine Needs Productive Ignorance, revICD suggestions v3. These are possible
+functions of AI support, not a claim that every existing system implements them.
+Decision quality, preservation of effective behavior and interruption costs are
+research objectives; this slide reports no measured benefits.}
+\end{frame}
+
+\begin{frame}{Direct support in existing systems}
+A common pattern is to turn available information into an \textbf{answer,
+prediction or recommended action}, optionally accompanied by an explanation.
+\gap
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}L{66mm}YY@{}}
+\toprule
+\lead{Approach} & \lead{Basis for support} & \lead{Typical output}\\
+\midrule
+Rules and expert systems & Encoded knowledge and decision rules &
+An instruction or recommendation when conditions hold\\
+Statistical decision support & Observations, estimated outcomes and a criterion &
+A prediction, ranking or suggested option\\
+Language-model assistants & User context, learned patterns and, where used,
+retrieved sources & An answer or advice expressed in natural language\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{A limit to address:} a useful recommendation still depends on the
+quality of its evidence, assumptions and criterion. Fluent wording or citations
+alone do not establish that these are adequate.
+\sourceNote{Representative conceptual patterns, not an exhaustive survey or a
+claim that all systems are purely direct. The essay contrasts plausible answer
+completion and retrieval with epistemic responsibility, and discusses explicit
+knowledge representation. Direct support can acknowledge uncertainty, invite
+correction and remain appropriate; the contrast does not imply that existing
+systems never ask questions.}
+\end{frame}
+
+\begin{frame}{Productive ignorance and uncertain knowledge}
+\lead{A global strategy:} identify the limits of the available knowledge and
+let those limits govern \textbf{what to answer, ask, investigate, defer or do}.
+\gap
+Knowledge may be:
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{enumerate}
+\setlength{\itemsep}{4mm}
+\item \textbf{Incomplete:} evidence or relevant premises are missing.
+\item \textbf{Inconsistent:} sources or observations support conflicting claims.
+\item \textbf{Graded:} confidence, probabilities or support have degrees.
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\setlength{\itemsep}{4mm}
+\item \textbf{Revisable:} conclusions depend on assumptions with exceptions.
+\item \textbf{Context-bound:} meanings depend on circumstances or history.
+\item \textbf{Multi-faceted:} legitimate perspectives or definitions differ.
+\end{enumerate}
+\end{column}
+\end{columns}
+\gap
+\smalltext{These dimensions can coexist. The strategy applies to knowledge
+about the task and about the person, and governs both direct and Socratic support.}
+\sourceNote{The six descriptors follow the essay's explicit characterization:
+knowledge is incomplete, inconsistent, graded, revisable, context-bound and
+multi-faceted. Short definitions organize its discussion for presentation;
+they are overlapping epistemic conditions, not a validated or exhaustive
+taxonomy. The broad strategy includes cultural and contextual uncertainty that
+the MAB/TBS pilot does not test. Productive ignorance is a design proposal,
+not a claim that all of these representations have been implemented.}
+\end{frame}
+
+\begin{frame}{Socratic support as purposeful inquiry}
+When a recommendation's grounds need examination, a \textbf{targeted question}
+can help the person inspect the issue before committing to an action.
+\gap
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}L{93mm}Y@{}}
+\toprule
+\lead{Unresolved issue} & \lead{Purpose of the intervention}\\
+\midrule
+Missing evidence or premise & Ask what would support or change the judgment\\
+Conflicting evidence or aims & Bring the disagreement or trade-off into view\\
+Unclear criterion or interpretation & Clarify what matters and which reading applies\\
+Changing conditions & Examine whether the earlier strategy still fits\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{Inquiry has a cost.} Ask when resolving the issue may help; give direct
+guidance when warranted, or remain silent when interruption adds little.
+\gap
+\sourceNote{Grounded in the essay's maieutic account of questions that expose
+fragile grounds, its connection between explicit uncertainty and conduct, and
+its discussion of attention costs and provisional action. These are conceptual
+motivations, not evidence that Socratic support outperforms direct advice.
+Productive ignorance includes retrieval, deferral and action as well as questions;
+asking more questions is not an objective in itself.}
+\end{frame}
+
+\begin{frame}{Overall research questions}
+\begin{enumerate}
+\setlength{\itemsep}{4mm}
+\item \textbf{Which support, for whom?} Do people with different strengths and
+limitations benefit from no assistance, direct guidance or Socratic inquiry?
+\item \textbf{What should be personalized?} Does targeting an individual's
+needs add value beyond task-aware guidance, independently of prompt frequency?
+\item \textbf{How should support evolve?} As evidence, task demands and behavior
+change, should its focus, style or timing change too?
+\item \textbf{What should be preserved?} Can support improve performance where
+someone struggles while maintaining what already works in the other task?
+\item \textbf{When is intervention warranted?} How should uncertain knowledge,
+estimated responsiveness and interruption cost shape inquiry, advice or silence?
+\end{enumerate}
+\sourceNote{Research questions synthesize Irena's email, the essay and the
+requested high-level framing. They are questions rather than findings.
+The present study compares fixed style conditions and selected adaptation
+mechanisms; dynamic switching between direct and Socratic styles is a further
+research question, not a completed feature or claim about the running pilot.}
+\end{frame}
+
+\begin{frame}{MAB and TBS as a starting point}
+MAB and TBS provide controlled settings for studying \textbf{performance and
+interference}. Irena's research data inform individual models, behavioral
+tendencies and profile comparisons.
+\gap
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}L{64mm}Y@{}}
+\toprule
+\lead{Develop mechanisms} & Compare direct and Socratic support, with and without
+personalization, against an unassisted baseline\\
+\lead{Compare effects} & Test whether settings help or interfere differently
+across profiles, individuals and tasks, under controlled simulated conditions\\
+\lead{Test with humans} & Use the simulations to motivate hypotheses and select
+conditions; assess actual performance, understanding, agency and experienced
+burden\\
+\lead{Broaden environments} & Progress to more complex decisions involving
+missing or conflicting evidence, revisable assumptions and contextual or
+interpretive uncertainty\\
+\bottomrule
+\end{tabularx}
+\gap
+\sourceNote{Research progression requested by the user, grounded in Irena's
+empirical task data and the proposed comparisons discussed in her email.
+Individual models are reconstructions under explicit assumptions, not complete
+replicas of participants. Current full-session conditions and matched-state
+probes do not yet constitute the proposed full content-by-delivery factorial;
+the later slides retain that distinction. Human experiments and progressively
+richer environments are future stages. The uncertainty dimensions follow the
+productive-ignorance essay; their inclusion here describes planned extensions,
+not capabilities established by the MAB/TBS pilot.}
+\end{frame}
+
+% Section transition: architecture before styles and concrete illustrations.
+\section{Our prototype}
+\begin{frame}[plain,c]
+\vspace{10mm}
+{\fontsize{40}{47}\selectfont\bfseries\color{Navy}
+Our prototype\par}
+\vspace{9mm}
+{\fontsize{24}{31}\selectfont\color{Teal}
+Evidence, ontologies and argumentation\par}
+\vspace{6mm}
+How estimates become inspectable reasons for advice or inquiry.
+\end{frame}
+
+\begin{frame}{A hybrid architecture for AI support}
+\textbf{Numerical models} estimate the task and participant;
+\textbf{symbolic reasoning} establishes grounds for intervention;
+\textbf{language} expresses the selected support.
+\gap
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}L{62mm}Y@{}}
+\toprule
+\lead{Evidence and models} & Public choices, outcomes and calibration inform
+uncertain models\\
+\lead{Ontologies} & Shared concepts connect tasks, observations, estimates,
+claims and interventions; retain uncertainty, evidence links and provenance\\
+\lead{Argumentation} & Explicit rules build arguments and objections;
+evaluate which grounds are accepted, rejected or unresolved\\
+\lead{Intervention policy} & Use permitted grounds to select advice, a question
+or silence, considering relevance, responsiveness and interruption cost\\
+\lead{Language layer} & Reviewed wording or constrained language generation
+expresses the selected reasons\\
+\bottomrule
+\end{tabularx}
+\gap
+\sourceNote{Implemented architecture: docs/socratic\_ai\_design\_note.tex,
+architecture, layered ontology, argumentation, language and validation sections;
+docs/graph\_argumentation.md; socratic\_prototype/grounding.py and
+intervention\_policy.py. Conceptual motivation: The Sophist Machine Needs
+Productive Ignorance, revICD suggestions v3. Numerical routines calculate
+quantities, while the RDF ontology projects canonical typed records rather than
+replacing the event store. Locally authored schemes provide substantive reasons.
+Grounded argument labels express justification under the explicit rules, not
+truth. Rejected advice is excluded; explicitly permitted clarifications may
+expose an unresolved issue. Argument acceptance does not force delivery.
+The default uses reviewed templates; optional local language generation is
+bounded by a filtered evidence package and cannot choose arguments, add rules,
+rewrite beliefs or mutate the ontology. Structural checks alone do not prove
+semantic fidelity or usefulness of generated language. This implementation
+realizes a limited part of the essay's broader proposal, not every uncertainty
+formalism or cultural/contextual capability it discusses.}
+\end{frame}
+
+\begin{frame}{Explainability and auditability}
+The essay's proposal makes the \textbf{grounds of support explicit} and keeps
+them available for inspection as evidence and interpretations change.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{Explainability: why this intervention?}
+\vspace{3mm}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Trace evidence and model estimates through rules to conclusions.
+\item Inspect assumptions, uncertainty and actual objections.
+\item Distinguish an argument's warrant from the decision to deliver or
+withhold support.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{Auditability: what happened?}
+\vspace{3mm}
+\begin{itemize}
+\setlength{\itemsep}{3mm}
+\item Retain events, linked claims and arguments, decisions, wording and exposure.
+\item Record model, ontology, rule and policy versions with their configuration.
+\item Replay recorded histories and decisions without new language-model calls;
+preserve earlier snapshots when later evidence arrives.
+\end{itemize}
+\end{column}
+\end{columns}
+\gap
+\sourceNote{Motivation: the essay's distinction between explanations of support
+and auditability of the actual grounds available at the time, including
+assumptions, sources and versions. Implemented records and boundaries:
+docs/socratic\_ai\_design\_note.tex, participant/researcher interfaces and
+structural validity/reproducibility; docs/graph\_argumentation.md, integrity and
+replay. The researcher inspector exposes numerical estimates, assertions,
+proofs, attacks and delivery records. Sessions freeze configuration and relevant
+software/ontology/scheme versions and digests. Replay uses recorded language,
+rejects incompatible runtime/configuration drift and requires the recorded
+software for historical sessions. Re-analysis uses only the event-history
+prefix. The slide claims traceability and reproducibility mechanisms, not a
+completed independent audit of every session or semantic correctness.}
+\end{frame}
+
+% Mode comparison and illustrations added from Illustrative interventions.docx.
+\begin{frame}{Direct and Socratic modes}
+\textbf{Both observe} public choices, outcomes and task state; acknowledged
+feedback and exposure where available. Personal interpretations need supporting
+calibration or observed behavior.
+\gap
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}L{44mm}YY@{}}
+\toprule
+& \lead{Direct} & \lead{Socratic}\\
+\midrule
+Grounds for intervening & Evidence favors one option for a stated goal:
+for example, higher estimated reward or a better chance of reaching the target
+on the final choice &
+Evidence gives a reason to ask whether the current strategy still fits:
+for example, rewards have declined, the target gap has changed or few choices
+remain\\
+What the participant receives & A recommended option, criterion, evidence and uncertainty;
+a provisional personal interpretation if supported &
+A grounded question, relevant evidence and alternatives, and what would justify
+reconsideration\\
+\bottomrule
+\end{tabularx}
+\gap
+For both modes, \textbf{whether to intervene} depends on task eligibility,
+relevance, estimated response and interruption cost before deciding whether to
+deliver support \underline{or stay silent}.
+\gap
+\smalltext{Both modes leave the choice with the participant.
+Neither has access to private beliefs or an assumed willingness to follow advice.}
+\sourceNote{Conceptual comparison requested by the user. Implementation boundary:
+intervention\_policy.py, recommendations.py, comparisons.py, participant\_model.py
+and grounding.py. Only permitted public/calibration inputs are available.
+Style does not confer privileged observations. Style-specific uptake is an
+uncertain public-behavior estimate where enabled, not direct knowledge of intent.
+The following messages are illustrative hypothetical examples from
+Illustrative interventions.docx, not claimed exact outputs of the current runtime.}
+\end{frame}
+
+\begin{frame}{MAB example: task-aware guidance}
+\textbf{Hypothetical situation:} the participant keeps choosing option 2 despite
+declining returns; option 5 has the highest estimated mean reward.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{C: Task-aware direct}\\[3mm]
+\textit{``I recommend choosing option 5 next. Its estimated mean reward is
+currently highest based on the observed outcomes, although those estimates
+remain uncertain.''}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{D: Task-aware Socratic}\\[3mm]
+\textit{``Option 2's recent returns have declined. What evidence would support
+continuing with it, and what would make you reconsider an alternative?''}
+\end{column}
+\end{columns}
+\gap
+\textbf{The contrast:} C recommends an action under the reward criterion.
+D asks which evidence warrants persistence or revision.
+\sourceNote{Source: Illustrative interventions.docx, MAB scenario and conditions
+C/D. Message wording is retained, with typographic apostrophes/quotes normalized
+for LaTeX. Option labels are the document's illustrative numerical labels.
+No true reward probabilities or future outcomes are supplied to the assistant.}
+\end{frame}
+
+\begin{frame}{MAB example: personal evidence}
+\textbf{Additional assumption:} calibration supports gradual updating and a
+continuing influence of earlier positive outcomes.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{E: Personalized direct}\\[3mm]
+\textit{``Your calibrated learning model suggests that earlier positive
+outcomes may still weigh strongly in your preference for option 2. I recommend
+option 5 now because its estimated mean reward is higher in the observed
+evidence.''}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{F: Personalized Socratic}\\[3mm]
+\textit{``Your recent persistence with option 2 is consistent with the gradual
+updating suggested by your calibration. Could its earlier successes be carrying
+more weight than its recent outcomes? What evidence would help you check that?''}
+\end{column}
+\end{columns}
+\gap
+\textbf{Personal evidence changes the grounds for the intervention.
+It does not establish the participant's beliefs or willingness to accept advice.}
+\sourceNote{Source: Illustrative interventions.docx, MAB conditions E/F and
+explanatory paragraph. All person-related statements assume supporting
+calibration evidence. These are illustrative messages, not diagnoses or claims
+that calibrated parameters reveal conscious reasons. The source explicitly
+states that C/E share a recommendation and criterion, with E adding a provisional
+model-grounded interpretation and F inviting its examination.}
+\end{frame}
+
+\begin{frame}{TBS example: task-aware guidance}
+\textbf{Hypothetical situation:} SAFE offers 145 points at 75\%; RISKY offers
+245 points at 35\%. Two choices remain.
+\gap
+\textbf{Immediate expected gains:} SAFE $=108.75$ points;
+RISKY $=85.75$ points.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{C: Task-aware direct}\\[3mm]
+\textit{``I recommend SAFE under the immediate expected-points criterion:
+its expected gain is higher. That criterion alone does not determine your
+chance of reaching the target.''}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{D: Task-aware Socratic}\\[3mm]
+\textit{``SAFE has the higher immediate expected gain, while RISKY offers the
+larger possible gain. With two choices remaining, which comparison matters most
+for reaching your target?''}
+\end{column}
+\end{columns}
+\gap
+\textbf{Expected points and target attainment are different criteria.}
+\sourceNote{Source: Illustrative interventions.docx, TBS scenario and conditions
+C/D. Immediate expectations are independently calculated as 145 x .75 = 108.75
+and 245 x .35 = 85.75. The document does not specify current points or the target
+gap. Two choices remain; the final-win multiplier is conditional on the later
+final-trial outcome. No unsupported multi-step target probability is asserted.}
+\end{frame}
+
+\begin{frame}{TBS example: personal evidence}
+\textbf{Additional assumptions:} calibration suggests little change in choices
+with target pressure; recent history also shows repeated choices.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{E: Personalized direct}\\[3mm]
+\textit{``During calibration, your choices changed little as target pressure
+varied, so the remaining horizon deserves particular attention. I recommend
+SAFE here under the immediate expected-points criterion; we should keep its
+limits for target attainment explicit.''}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{F: Personalized Socratic}\\[3mm]
+\textit{``During calibration, your choices changed little as target pressure
+varied. You have also repeated the same choice recently. With only two chances
+left, does that approach still fit the target gap, or is there a reason to
+revise it?''}
+\end{column}
+\end{columns}
+\gap
+\textbf{The intended personalization is evidential:} why this issue deserves
+attention for this person, rather than merely a different name or tone.
+\gap
+\smalltext{The participant may have a justified reason for the pattern.
+The interpretation remains provisional and open to correction.}
+\sourceNote{Source: Illustrative interventions.docx, TBS conditions E/F and final
+paragraph. The F example adds a recent repeated-choice pattern; it is made
+explicit as a hypothetical assumption above. Calibration does not demonstrate
+constraint neglect or willingness to comply. Models and graph warrants must
+supply the grounds; language generation alone cannot supply that evidence.}
+\end{frame}
+
+\begin{frame}{A proof of concept grounded in human data}
+We simulate \textbf{plausible support mechanisms that could work with real
+people}, to identify promising designs for a subsequent human experiment.
+\gap
+\begin{itemize}
+\setlength{\itemsep}{4mm}
+\item \textbf{Empirical basis.} Irena's real experimental runs capture people
+with markedly different performance and behavioral patterns in MAB and TBS.
+\item \textbf{Validation against behavior.} Use recorded choices and outcomes
+to assess how well the unassisted participant models preserve those patterns.
+\item \textbf{Controlled comparisons.} Test direct/Socratic and
+personalized/generic support using explicit assumptions about responses to
+assistance.
+\end{itemize}
+\gap
+\textbf{Recommendation wording is not tested:} simulated actors respond to
+structured guidance, rather than interpreting the actual prose.
+\gap
+\smalltext{These models remain approximations. Fit to unassisted human data does
+not validate human responses to assistance; effectiveness and wording require
+experiments with people.}
+\sourceNote{User's requested proof-of-concept framing. Empirical reconstruction
+and validation boundaries: docs/socratic\_ai\_design\_note.tex, synthetic
+participants and empirical reconstruction; docs/simulation/needs-cohort-60-design.md.
+The original experimental choices and outcomes inform participant models and
+checks of unassisted fidelity. The present common-60 cohort excludes E002/E003;
+its development and previously examined evaluation subsets are not untouched
+external validation samples. This slide describes the validation role of the
+data, not a claim that all empirical differences have been reproduced or that
+assisted human behavior has been validated. Assistance responses follow explicit
+structured-cue assumptions; the simulator does not interpret the displayed
+recommendation or question as natural language. Identical direct recommendations
+and delivery cannot acquire an effect merely through personalized wording.
+Illustrative interventions.docx provides examples of possible messages, not
+evidence about human comprehension or uptake.}
+\end{frame}
+
+% 3. Humility about the human connects the essay to individual profiles.
+\begin{frame}{Humility about the person}
+A repeated choice may reflect experience or a justified priority.
+Hesitation need not imply confusion; agreement need not imply understanding.
+\gap
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}L{68mm}Y@{}}
+\toprule
+\lead{Empirical profile} & \lead{A starting point for inquiry}\\
+\midrule
+MAB-specialised & Relatively stronger expression of MAB-related tendencies\\
+TBS-specialised & Relatively stronger expression of TBS-related tendencies\\
+Dual-regime & Expression of the identified tendencies in both regimes\\
+Low-expression & Weaker expression of those patterns, not a diagnosis of low ability\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{Use continuous scores and individual behavior, and remain open to correction.}
+Four groups do not imply four fixed scripts or a fixed ranking of competence.
+\gap
+\smalltext{MAB concerns learning under uncertain, changing rewards.
+TBS concerns choices toward a target with a shrinking horizon.}
+\sourceNote{Email: profile-informed strengths/limitations, continuous scores,
+individual tendencies and rejection of four fixed scripts. Essay: humility about
+the person, ambiguity of persistence/hesitation, and revisability of an account
+of someone's reasoning. Profile descriptions are cautious conceptual summaries,
+not new psychological diagnoses or assertions of absolute task performance.
+Current cohort labels remain those originally supplied.}
+\end{frame}
+
+% 4. Functional separation: content versus personalized delivery.
+\begin{frame}{What to address and when to intervene}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}L{45mm}YY@{}}
+\toprule
+& \lead{Profile-informed support} & \lead{Online delivery adaptation}\\
+\midrule
+Question & Which adaptive issue deserves attention? & Is this a worthwhile moment to intervene?\\
+Evidence & Baseline profiles, scores, individual tendencies and relevant task context & Current behavior, estimated response to prompts and interruption costs\\
+Decision & Select the issue, explanation or question & Deliver, suppress, space or defer a prompt\\
+\bottomrule
+\end{tabularx}
+\gap
+The same observations may inform both functions. \textbf{Separating their decisions}
+allows us to test their contributions separately and together.
+\gap
+\smalltext{Here, the online factor means adaptive delivery. A profile can reduce cold start,
+but it does not establish a specific deficit. A question must earn its claim on attention.}
+\sourceNote{Email's definitions of profile-informed support and online adaptation.
+Essay: situation-dependent value of questioning, competing demands, interruption
+cost and limits of agreement/engagement as signs of better judgment.
+For a clean experiment, specify which baseline information and subsequent
+observations may alter content and which may alter delivery. Turning off online
+delivery does not require removing public task context.}
+\end{frame}
+
+% 5. Honest account of implemented mechanisms, without presenting the proposed
+% factorial as an already completed or currently running experiment.
+\begin{frame}{What the current system personalizes}
+\begin{itemize}
+\item \textbf{Inspectable grounds:} typed claims, ontologies and graph-warranted reasons
+constrain assistance; uncertainty and revisions remain auditable.
+\item \textbf{Existing conditions:} calibration and online estimates influence
+delivery; behavior-specific questions can also occur.
+\item \textbf{Current extensions:} weak profile priors affect delivery;
+observed behavior and task context select additional support foci.
+\item \textbf{Matched-state probes:} compare local content effects with delivery
+held identical across variants.
+\end{itemize}
+\gap
+\textbf{The remaining distinction matters:} profile labels and scores alone do
+not select a specific content issue in the current implementation.
+\gap
+\sourceNote{Implementation: adaptive\_support.py; intervention\_policy.py;
+participant\_model.py; content\_probes.py; scripts/needs\_cohort\_60\_pilot.py;
+docs/simulation/needs-cohort-60-design.md. The current full-session arms are
+A/C/D/E/F and prior/needs extensions of E/F. Earlier F candidates can already
+use behavioral hypotheses. Profile/score priors change scheduling, while
+specific new focus rules depend on observable patterns and context. This slide
+separates present capabilities from the email's proposed factor isolation.}
+\end{frame}
+
+% 6. The requested conceptual matrix, explicitly a proposal.
+\begin{frame}{The nine-condition comparison}
+\textbf{Two content settings $\times$ two delivery settings $\times$ two styles,}
+plus one unassisted baseline.
+\gap
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{@{}Y L{52mm}L{52mm}@{}}
+\toprule
+\lead{Personalization} & \lead{Direct} & \lead{Socratic}\\
+\midrule
+Task-aware generic support & $\checkmark$ & $\checkmark$\\
+Online adaptation only & $\checkmark$ & $\checkmark$\\
+Profile-informed support only & $\checkmark$ & $\checkmark$\\
+Profile-informed support + online adaptation & $\checkmark$ & $\checkmark$\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{Participant profiles remain analysis groups}, not assigned treatment scripts.
+We examine individual differences and continuous scores within those groups.
+\gap
+\sourceNote{Matrix reproduced conceptually from the supplied email. This is an
+intended 2 x 2 x 2 factorial plus baseline, not a relabeling of the frozen pilot.
+In the proposed online-only cells, content must remain task-aware/generic.
+In profile-only cells, individualized content is enabled while delivery uses
+common rules. The colleague's count of four additional assisted conditions
+is conditional on the existing personalized cells being pure online-only;
+that assumption requires auditing rather than being taken for granted.}
+\end{frame}
+
+% 9. The limitation explicitly raised by the colleague; no hidden improvement
+% of responsiveness or natural-language understanding in personalized cells.
+\begin{frame}{Simulated responses to guidance}
+The actor responds to \textbf{structured guidance}; the simulation does not test wording.
+\begingroup\fontsize{24}{30}\selectfont
+\[
+p_{\mathrm{assisted}}=(1-\rho)p_{\mathrm{baseline}}+\rho q_{\mathrm{guidance}}
+\]
+\endgroup\par
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\linewidth}{@{}L{47mm}Y@{}}
+\toprule
+$p_{\mathrm{baseline}}$ & Probabilities of each choice before the current prompt,
+given experience so far\\
+$q_{\mathrm{guidance}}$ & Assumed choice probabilities after guidance:
+100\% on the recommended option in direct mode; an evidence-review rule in Socratic mode\\
+$\rho$ & Receptiveness: weight given to guidance; here, 0.6 means 60\% guidance
+and 40\% baseline\\
+$p_{\mathrm{assisted}}$ & Resulting probabilities used to draw the actor's next choice\\
+\bottomrule
+\end{tabularx}
+\gap
+\smalltext{These are choice probabilities, not success probabilities.
+The processing rules are assumptions that need testing with humans.}
+\gap
+Preliminary experiments have shown that greater receptiveness values typically lead to increased performance (especially in direct mode).
+\sourceNote{Email's explicit warning that personalized wording cannot affect
+actors that do not interpret it. Implementation: assistance\_response.py and
+content\_probes.py. The mixture is conditional on the model; baseline omissions
+are retained separately. The personalized label does not confer increased
+responsiveness or decision ability. Under the direct rule, q assigns probability
+one to the recommended option and zero to the others. Under Socratic assumptions
+q depends on the structured offered evidence/focus. The displayed mixture is
+the pilot's no-reactance/no-distraction case at rho=.6. General response scenarios
+can also include reactance, distraction and omissions. Baseline probabilities
+reflect the actor's current history, which can include earlier assisted choices.
+For the matched-state content probes, the reference-processing negative control
+removes the needs-support focus metadata and uses the original common response
+rule, retaining the same state, delivery, recommendations/comparison set and
+random draws. Effects caused solely by the altered focus must therefore be zero;
+this does not remove assistance or assert identical outcomes across unrestricted
+full sessions. No live LLM reading ability is modeled and no human processing
+mechanism is validated by this control.}
+\end{frame}
+
+% 10. Joint scientific and philosophical evaluation, retaining the wider scope.
+\begin{frame}{What should count as success?}
+\begin{itemize}
+\item Does targeted content help beyond task-aware generic support?
+\item Does adaptive delivery help, interfere, or add little?
+\item Does their combination add value, and for which individuals?
+\item Can weaker adaptation improve while effective strategies are preserved?
+\end{itemize}
+\gap
+We'll keep MAB reward and TBS attainment separate, reporting gains, harms and prompt
+counts.
+\gap
+\smalltext{MAB/TBS test small parts of the whole argument about Socratic support and the concept of productive ignorance. Human judgment, burden, autonomy, trust, and the preservation of cultural or interpretive plurality need separate evaluation.}
+\sourceNote{Email: separate and combined contributions, group heterogeneity,
+and preservation of effective adaptation. Essay: inspectable commitments;
+questions must justify demands on attention; agreement/engagement alone do not
+establish better judgment; responsible action can be warranted before uncertainty
+is resolved. The proposed factorial has not been presented as completed.
+The current common-60 pilot supplies conditional simulation evidence and local
+content probes, not a demonstration of the essay's broader social claims.}
+\end{frame}
+
+\end{document}

@@ -121,8 +121,8 @@ acting on task fit:
   to the recommended action; for a Socratic pair, to existing mass on that pair.
   TBS uses its actual processing target, not membership in its two-option set.
 - Otherwise attenuate provisional usefulness only when the upper distance is
-  below the same task/style's common uniform-baseline distance. No upward
-  personalisation bonus is applied.
+  below the same task/style's common uniform-baseline distance. The bounded TBS
+  extension below can separately add a small priority bonus.
 - After six informative exposures of that style, cautiously attenuate usefulness
   if the upper uptake bound falls below the prior mean .5. The reduction is capped
   at 25%, avoiding a blanket low-uptake veto.
@@ -131,7 +131,7 @@ acting on task fit:
 - Preserve existing contestation and explicit frequency preferences. Other
   graph-supported issues remain available after one interpretation is contested.
 
-These configurable `policy.json` (`policy-0.7`) rules are authored screening
+These configurable `policy.json` (`policy-0.8`) rules are authored screening
 choices, not validated psychological cutoffs or predicted reward improvements.
 The participant model is `participant-model-0.2`. Decisions retain distance/uptake
 intervals, evidence, scheduling proof, factors, effective usefulness, cost,
@@ -209,3 +209,83 @@ their corresponding non-personalised conditions at each receptiveness level;
 cluster and individual contrasts vary. These are descriptive synthetic results,
 not evidence of human benefit. All 144,000 comparison trials were numerically
 audited, and preceding studies remain separate historical results.
+
+
+## Bounded upward TBS delivery (17 November 2026)
+
+`proactive.py` adds a TBS-only extension to E/F. The task-owned `delivery_need`
+hook uses public option values: normalised immediate EV before the final trial,
+and the calculated target-attainment probability on the final trial. For each
+unaided-choice hypothesis it estimates criterion regret and the improvement
+under that candidate's processing target. Their lower 95% discrete-model bounds
+must exceed .10 and .025 respectively. Six task observations, six informative
+style-specific exposures and an uptake lower bound of .25 are also required.
+High uptake alone is insufficient. All estimates remain conditional on the coarse
+observer and processing model; immediate EV is not future block success.
+
+A qualifying opportunity can receive a priority bonus of .08, shorten standard
+cooldown 4 to 3, and lift the periodic trial restriction. Accepted scheduling and
+content proofs remain necessary. Redundancy, low uptake, an infrequent preference
+or an explicit request for fewer prompts block the increase. The implementation
+counts **actually delivered** overrides, permitting one per eight-trial block
+and a ceiling of three total deliveries in standard-frequency blocks. An
+unacknowledged/failed delivery does not consume the allowance. This bounds
+within-trajectory overrides, not the difference in counts between diverging
+counterfactual sessions. The ordinary threshold and content ranking proofs remain.
+
+Decisions record the public delivery context, criterion estimates, qualification,
+bonus, reference eligibility, final timing and `proactive_extra`. Validation
+reconstructs adaptation, score and timing; replay reconstructs history and counters.
+`Store.create(..., delivery_experiment=...)` accepts a validated researcher-only
+assignment: `reference`, `bounded`, or a generic-control `dose_matched` nominal trial list with
+its source digest. Participant/API event fields cannot set these assignments.
+The assignment participates in the immutable session configuration digest.
+Old sessions require their recorded runtime; completed pilot files are unchanged.
+
+The [new pilot/runbook](../deployment/tbs-proactive/RUNBOOK.md) compares fresh
+reference and bounded arms plus count-matched generic controls, across the same
+16 development actors, three repetitions and three receptiveness scenarios.
+Nominal control slots depend only on the bounded prompt count and use regular
+pacing, with valid-opportunity catch-up; source prompt positions are not copied.
+It audits exact count matching rather than assuming every assigned prompt can be sent.
+No more-guidance UI control or relaxed redundancy cutoff is introduced here.
+
+
+### Completed proactive pilot, 18 November 2026
+
+The [interactive report](../socratic_prototype/data/tbs_proactive_report_20261118/proactive_report.html)
+and [audit](../socratic_prototype/data/tbs_proactive_report_20261118/report_audit.json)
+cover all 144 jobs: 432 calibrations, 2,160 comparisons and 414,720 comparison
+trials. All 288 count matches held; all 720 fresh reference sessions reproduced
+the previous pilot exactly. The audit additionally rebuilt the public task/uptake
+observer and 380,309 recorded candidate need/bonus/timing assessments, without
+rerunning graph inference or full SHACL from the intentionally transient graphs.
+
+At configured receptiveness .75, direct support delivered 213 bounded overrides
+across 48 sessions but only 1.833 net additional prompts per run relative to
+reference; it gained two targets across 1,152 blocks (+.174 pp). Socratic support
+had 27 overrides, .188 net additional prompts/run and two fewer targets (−.174 pp).
+Across .25/.50/.75 there is no consistent improvement over reference. At equal
+prompt counts direct contrasts are +.347/+.347/+.434 pp; Socratic contrasts are
+−.174/−.434/0 pp. Individual actors show gains and losses. These are descriptive
+synthetic results under the provisional observer/processing assumptions.
+
+## Opt-in profile and needs extension — 23 November 2026
+
+`adaptive_support.py` adds an explicit `support_configuration` at Store creation,
+not a participant event. Its prior is allowlisted to a supplied baseline label,
+two continuous scores, attribution and status. True actor coefficients,
+responsiveness and evaluator states are rejected. The weak prior decreases in
+weight with calibration and online unaided observations; demonstrated needs can
+contradict an initial strong-task prior. Existing E/F without this assignment
+retain their original behavior. Graph acceptance and task rankings are unchanged.
+
+The extension focuses MAB communication on return comparison, provisional change
+review or switching/sampling balance, and TBS communication on EV, shrinking gap
+or final conditional multiplier. Focus/evidence and bounded score adjustment are
+recorded. Direct advice retains its ranked option, so the actor has no wording-only
+direct effect. An explicitly assumed Socratic content-processing target and an
+old-response reference configuration are separately available. Content versus
+prior contrasts are not frequency-matched. See the
+[new design](simulation/needs-cohort-design.md) for limitations and cold-start
+calibration-access assignments. No profile label is treated as a measured deficit.

@@ -109,6 +109,8 @@ def build_evidence_package(session,evaluation,snapshot,selected,history):
         package['participant']['delivery_estimate']=pick(selected.get('personalisation',{}),
             ['enabled','reason','task_choice_samples','task_model_sufficient','response_distance',
              'uptake_sufficient','uptake_mean','uptake_interval','limits'])
+        if selected.get('needs_support'):
+            package['participant']['needs_support']=copy.deepcopy(selected['needs_support'])
         package['participant']['reviewed_self_reports']=[
             {'quote':u['quote'],'kind':u['kind'],'status':'source-dependent; researcher-reviewed self-report, not an observed trait'}
             for reviewed in reviewed_responses(session,evaluation) for u in reviewed['updates']]

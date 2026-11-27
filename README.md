@@ -736,3 +736,66 @@ parameters. They are frozen into each session, not claimed optimal or preregiste
 Sensitivity/calibration studies, independent effectiveness evaluation and richer
 statistical analysis (e.g. PyMC) remain research
 work. The purpose of this milestone is a runnable, inspectable intervention loop.
+
+
+The bounded upward TBS personalisation extension and its separately prepared
+three-arm pilot are documented in the [compute-01 runbook](deployment/tbs-proactive/RUNBOOK.md)
+and [observed personalisation notes](docs/observed_personalisation.md).
+It compares suppression-only reference scheduling, evidence-gated increases,
+and count-matched generic controls. The completed receptiveness pilot remains
+unchanged. The new pilot completed on compute-01 on **18 November 2026**:
+144 jobs, three arms, 432 calibrations, 2,160 comparisons and 414,720 comparison
+trials. All 288 count matches held, and all 720 reference sessions exactly
+reproduced the previous pilot. The rule increased prompt counts modestly, with
+small, mixed target-attainment effects relative to reference.
+
+See the [interactive proactive report](socratic_prototype/data/tbs_proactive_report_20261118/proactive_report.html),
+[written results](socratic_prototype/data/tbs_proactive_report_20261118/summary.md)
+and [audit record](socratic_prototype/data/tbs_proactive_report_20261118/report_audit.json).
+The completed runtime and raw export remain preserved; reporting uses a separate
+derived directory.
+
+
+The [full-cohort MAB/TBS pilot](deployment/full-cohort/RUNBOOK.md) is implemented
+at fixed receptiveness **0.6**: all 62 frozen reconstructed actors, A/C/D/E/F,
+three matched repetitions, 186 work packages, 1,860 comparisons and 372 calibrations.
+It shares calibration within each actor/repetition, checkpoints completed sessions,
+separates evaluation/development/all-cohort summaries and keeps task units separate.
+The [design](docs/simulation/full-cohort-mab-tbs-design.md),
+[configuration](docs/simulation/full-cohort-mab-tbs.json) and
+[local validation record](deployment/full-cohort/validation/validation.json) accompany
+the new `deployment/full-cohort/full-cohort-bundle.tar.gz` snapshot. The scientific
+run completed on **19 November 2026**, with all 186 work packages, 1,860 comparisons
+and 372 calibrations. The original deployment bundle and raw export remain frozen.
+
+The [offline full-cohort report](socratic_prototype/data/full_cohort_report_20261119/full_cohort_report.html)
+contains 114 figures, all 62 actor cards and separate held-out/development/full-cohort
+views. Four separate MAB–TBS score-plane plots per cohort trace A to C, D, E or F,
+with group-mean and individual-actor views. Rank-frequency charts show first through
+fifth for all five options, with exact tie handling, profile filters and actor-mean
+or matched-repetition views; TBS score and primary target attainment remain separate.
+See the [written results](socratic_prototype/data/full_cohort_report_20261119/summary.md),
+[audit](socratic_prototype/data/full_cohort_report_20261119/report_audit.json) and
+[report validation](socratic_prototype/data/full_cohort_report_20261119/report_validation.json).
+For the held-out 46, personalisation yields small, mixed incremental MAB reward
+effects with fewer prompts. Generic direct C has the largest mean TBS target gain;
+E delivers fewer prompts but attains fewer targets than C. These are conditional
+simulation findings at receptiveness 0.6, not prospective human validation.
+
+### Needs-focused support and reconstruction checks (23 November 2026)
+
+The new [design](docs/simulation/needs-cohort-design.md) and
+[compute-01 runbook](deployment/needs-cohort/RUNBOOK.md) separate MAB baseline
+fidelity, a latent-pair TBS reconstruction candidate, and a nine-arm profile-prior/
+needs-focused support pilot. Original actors and completed pilots are preserved.
+New features are opt-in session configurations: explicit, weak profile priors;
+public-behaviour content focus; bounded delivery adjustment; and separately
+labelled content-response/reference assumptions. The full-cohort scientific run
+is prepared for the server, not executed locally. Historical evaluation actors
+are now descriptive, not an untouched validation sample.
+
+The [common-60 revision](docs/simulation/needs-cohort-60-design.md) supersedes the
+62-person needs-cohort launch for new work: E002/E003 are excluded from both
+tasks, and same-state content probes hold opportunities, delivery and rho fixed.
+Use the [revised runbook](deployment/needs-cohort-60/RUNBOOK.md) and new bundle in
+a fresh server directory; earlier measured packages remain a separate version.

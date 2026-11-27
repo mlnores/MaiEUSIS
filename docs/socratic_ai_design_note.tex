@@ -14,7 +14,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!45!black,
  pdftitle={Design Note for a Socratic AI Teammate in Controlled Decision Environments},
- pdfsubject={Implemented architecture and experimental design, revised 16 November 2026}}
+ pdfsubject={Implemented architecture and experimental design, revised 20 November 2026}}
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{1.5ex plus .5ex minus .2ex}{.8ex}
@@ -32,7 +32,7 @@
  aboveskip=7pt,belowskip=7pt,showstringspaces=false}
 \title{\textbf{Design note for a Socratic AI teammate\\in controlled decision environments}}
 \author{}
-\date{Revised 16 November 2026\\{\small Original design: 11 October 2026}}
+\date{Revised 20 November 2026\\{\small Original design: 11 October 2026}}
 \begin{document}
 \maketitle
 \vspace{-2em}
@@ -40,7 +40,7 @@
 \section{Motivation and current scope}
 The prototype operationalises the idea in \emph{The Sophist Machine Needs Productive Ignorance}: assistance should make uncertainty usable rather than conceal it behind fluent advice. A teammate should distinguish observation from interpretation, preserve plausible objections, and justify its right to interrupt. The participant retains the final choice. Higher task scores and agreement with advice are therefore insufficient, by themselves, to establish better judgment or appropriate reliance.
 
-The original design has become a runnable local system. It executes controlled Multi-Armed Bandit (MAB) and Target-Based Sequential (TBS) sessions, maintains uncertain models, discovers arguments over ontology records, schedules assistance through a separate policy, and records evidence and silence decisions for inspection and replay. Task modules permit additional environments without embedding their mechanics in the shared reasoning engine. This note describes the implementation through 16 November 2026; it does not claim that the prototype or its participant models have been validated for human assistance.
+The original design has become a runnable local system. It executes controlled Multi-Armed Bandit (MAB) and Target-Based Sequential (TBS) sessions, maintains uncertain models, discovers arguments over ontology records, schedules assistance through a separate policy, and records evidence and silence decisions for inspection and replay. Task modules permit additional environments without embedding their mechanics in the shared reasoning engine. This note describes the implementation through 20 November 2026, including evidence-gated increases in TBS delivery and the completed full-cohort comparison. It does not claim that the prototype or its participant models have been validated for human assistance.
 
 The research questions, refined through the empirical collaborator's proposal, are:
 \begin{enumerate}
@@ -75,8 +75,8 @@ Condition & Assistance style & Participant-specific inputs\\
 \midrule
 A & No assistance; matched neutral preparation & None used for assistance\\
 C & Direct recommendation with reasons & Common task-aware delivery defaults\\
-E & Direct recommendation with reasons & Calibration, online task estimates and interaction evidence\\
 D & Evidence-backed Socratic guidance & Common task-aware delivery defaults\\
+E & Direct recommendation with reasons & Calibration, online task estimates and interaction evidence\\
 F & Evidence-backed Socratic guidance & Calibration, online task estimates and interaction evidence\\
 \bottomrule
 \end{tabularx}
@@ -112,7 +112,7 @@ The system separates task execution, numerical estimation, argument acceptance, 
 \node[box] (graph) at (-4.7,-6.7)
  {\textbf{Graph argumentation}\\SPARQL schemes, proof chains,\\attacks and grounded labels};
 \node[box] (policy) at (4.7,-6.7)
- {\textbf{Delivery policy}\\Condition, gate, relevance, cost,\\cooldown and explicit silence};
+ {\textbf{Delivery policy}\\Condition, gate, need and cost,\\bounded timing and explicit silence};
 \node[box] (audit) at (-4.7,-8.9)
  {\textbf{Durable audit and replay}\\Canonical JSON / SQLite, RDF,\\proofs, exposure and responses};
 \node[box] (wording) at (4.7,-8.9)
@@ -143,12 +143,12 @@ The execution order is:
 \item Reconstruct permitted history; update environment estimates, participant forecasts and provisional hypotheses without future-event access.
 \item Project typed task records and scoped assertions with epistemic annotations.
 \item Discover proof chains from locally authored schemes; evaluate attacks, propagated defeats and grounded labels. An unavailable or incomplete graph cannot authorise assistance.
-\item Map permitted conclusions to communication candidates. Apply condition boundaries, the task gate, usefulness/cost threshold, personalised delivery assessment where allowed, and cooldown.
+\item Map permitted conclusions to communication candidates. Apply condition boundaries, the task gate, usefulness/cost threshold, personalised delivery assessment, and timing. In TBS E/F, supported need and uptake can permit a bounded increase subject to delivery-history caps.
 \item If active, realise the selected intervention and validate its structure and evidence references. Otherwise record silence without calling a language model.
 \item Validate candidate records and graph constraints before commitment. Persist snapshots, proof links, rationale, wording and validation reports.
-\item Record delivery/exposure, subsequent choice/outcome, and optional attributed feedback. These inform later snapshots; there is no automatic conversational reply.
+\item Record delivery/exposure, subsequent choice/outcome, and optional attributed feedback. Acknowledged deliveries update frequency and extra-delivery counters; choices after positive exposure can inform uptake. These inform later snapshots; there is no automatic conversational reply.
 \end{enumerate}
-The implementation is in \path{socratic_prototype/engine.py}, task modules, \path{argumentation/}, \path{intervention_policy.py}, \path{participant_model.py}, \path{personalisation.py} and \path{grounding.py}. SQLite-backed JSON events and snapshots are canonical. RDF is their semantic projection, not a separate authoritative event store.
+The implementation is in \path{socratic_prototype/engine.py}, task modules, \path{argumentation/}, \path{intervention_policy.py}, \path{participant_model.py}, \path{personalisation.py}, \path{proactive.py} and \path{grounding.py}. SQLite-backed JSON events and snapshots are canonical. RDF is their semantic projection, not a separate authoritative event store.
 
 \section{Layered ontology and extensibility}
 The schema is closed and versioned within a run, while dynamic instances describe participants, trials, states, claims, estimates, arguments and interventions. Shared layers do not hard-code MAB or TBS mechanics.
@@ -175,7 +175,9 @@ Claims can simultaneously be inferred, source-dependent, probable and contested.
 
 A registered task supplies public schemas, transition/scoring checks, protocols, models, calibration, hypotheses, RDF projection and scheme packs. Optional adapters supply browser execution, private simulation, comparison guidance and eligibility. Optional \texttt{participant\_observer} and \texttt{assistance\_target} hooks provide public-observation learning without exposing the actor. Tasks without them remain usable with unknown behavioural uptake and common task-delivery defaults; explicit feedback still applies.
 
-A study configuration selects tasks, calibration dependencies and conditions. The default interface requires MAB and TBS calibration; the current MAB-only study declares only MAB calibration. A registered four-trial \texttt{REFERENCE} task exercises the complete extension path without MAB/TBS models. It is an engineering fixture, not another validated research environment.
+The task-owned \texttt{delivery\_need} hook supplies public criterion values for the bounded scheduling extension. The current extension explicitly supports TBS only; registering another task does not automatically enable increased delivery. This hook supplies scheduling estimates, not additional recommendation warrants.
+
+A study configuration selects tasks, calibration dependencies and conditions. The default interface requires MAB and TBS calibration; MAB-only configurations declare only MAB calibration. A registered four-trial \texttt{REFERENCE} task exercises the complete extension path without MAB/TBS models. It is an engineering fixture, not another validated research environment.
 
 \section{Graph argumentation as the source of reasons}
 The earlier independent candidate-trigger mechanism has been removed. Graph argumentation supplies all substantive live reasons and objections. Numerical Python routines supply quantities; locally authored SPARQL schemes specify how scoped premises support conclusions.
@@ -219,7 +221,14 @@ Direct TBS advice needs a unique winner under its criterion; a tie does not just
 \subsection{Scheduling and silence}
 The common interruption cost is .12 and the relevance threshold is .38. Delivered-prompt cooldowns are two, four or seven trials for frequent, standard or infrequent preference. Schemes and a small hand-written Bayesian network supply provisional usefulness inputs. These are assumptions, not measured intervention effects.
 
-The policy ranks proof-backed opportunities and records delivery or silence. Personalisation may reduce priority or wait; it cannot bypass the shared MAB gate, create a private ranking or turn a rejected argument into advice. Settings are copied into sessions and versioned, not silently tuned during a running experiment.
+The policy ranks proof-backed opportunities and records delivery or silence. Personalisation can reduce priority or lengthen waiting in either task. In TBS E/F, a separate supported-need check can also add a small priority bonus and relax timing within explicit bounds. MAB retains suppression-only adaptation. Neither branch bypasses the shared MAB gate, creates a private content ranking or turns a rejected argument into advice. Settings are copied into sessions and versioned, not silently tuned during a running experiment.
+
+For provisional usefulness $U_t$, relevance factor $r_t$, uptake factor $u_t$, priority bonus $b_t$ and interruption cost $c_t$, the implemented score is
+\[
+ \widetilde U_t=\operatorname{round}_6(U_t r_t u_t),\qquad
+ s_t=\operatorname{round}_6(\widetilde U_t+b_t-c_t).
+\]
+Delivery still needs the .38 score threshold, permitted graph proofs and eligible timing. C/D use common factors and no personalised bonus. E/F use the learned factors; $b_t$ is .08 only when the bounded TBS opportunity is available, and otherwise zero. These are authored scheduling quantities, not predicted reward gains.
 
 \section{Personalisation from task and interaction behaviour}
 Personalisation spans observers, attributed records, graph reasoning, delivery and bounded language. It asks \emph{How is this person deciding here, and how do their choices change after assistance?}, rather than assigning a fixed type.
@@ -276,9 +285,39 @@ After six unaided calibration/current choices, delivery assessment computes a re
 \]
 then uses the upper endpoint of its 95\% interval under the task-posterior weights. A prompt is suppressed when that upper bound is at most .15. In MAB, the distance within a hypothesis is one minus its existing probability mass on the offered singleton or pair. TBS uses its actual processing target, not the fact that both options are named. This scheduling calculation is distinct from the posterior-averaged likelihood used to estimate uptake.
 
-Otherwise usefulness can be attenuated when the upper distance is smaller than the same task/style's common uniform-baseline distance. After six informative exposures, low upper uptake can reduce usefulness, capped at 25\%. If it is at most .25, cooldown increases by three trials. Low uptake alone is not a permanent veto; high uptake earns no automatic bonus. These configurable rules are authored choices requiring assessment.
+Otherwise usefulness can be attenuated when the upper distance is smaller than the same task/style's common uniform-baseline distance. After six informative exposures, an uptake upper bound below the prior mean .5 can reduce usefulness, capped at 25\%. If that upper bound is at most .25, cooldown increases by three trials. Low uptake alone is not a permanent veto of ordinary delivery; high uptake alone earns no bonus. A separate supported-need check can permit an increase, as below. These configurable rules are authored choices requiring assessment.
 
 Versioned forecasts, intervals and event/calibration links enter RDF. A digest binds the model and settings to its scheduling warrant. Decisions retain proofs, estimates, score factors, cost, cooldown and rationale. Validation reconstructs the assessment rather than accepting unrelated substituted values.
+
+\subsection{Bounded increases when supported need remains}
+Policy \texttt{policy-0.8} keeps the learned-uptake and redundancy rules. The \texttt{bounded-delivery-0.1} extension operates in TBS E/F. A willingness to process guidance is insufficient: the candidate must address a supported shortfall under the task's declared criterion.
+
+Before the final TBS choice, the hook returns displayed immediate expected gains normalised by the best displayed expected gain. On the final choice, it returns the public target-attainment probabilities defined above. Write these option values as $v_t(a)$. For each task-observer hypothesis $h$, with unaided forecast $\widehat p_t^{(h)}$ and candidate processing target $\widehat q_t^{(h)}$, the scheduler calculates
+\begin{align*}
+ R_t^{(h)}&=\max_a v_t(a)-\sum_a\widehat p_t^{(h)}(a)v_t(a),\\
+ G_t^{(h)}&=\sum_a\bigl(\widehat q_t^{(h)}(a)-\widehat p_t^{(h)}(a)\bigr)v_t(a).
+\end{align*}
+These are conditional criterion shortfall and processing improvement, not hidden environment regret or measured treatment effects. Before the final choice, neither quantity predicts multi-step target attainment over unknown future offers.
+
+Qualification requires all of the following:
+\begin{itemize}
+\item an accepted versioned forecast-scheduling warrant and permitted content proofs in E/F;
+\item at least six task-choice observations from transferred calibration/current unaided choices and six informative exposures of that style;
+\item lower endpoints of the discrete-model 95\% intervals satisfying $\rho_L\geq .25$, $R_L\geq .10$ and $G_L\geq .025$;
+\item the bounded assignment enabled, no redundancy or low-uptake suppression of the increase, no infrequent preference and no explicit request for fewer prompts.
+\end{itemize}
+When block allowances remain, a qualified candidate receives the .08 bonus, may bypass the every-fourth-trial restriction for periodic schemes, and can shorten standard cooldown from four trials to three. An existing frequent preference's two-trial spacing is not lengthened. The ordinary relevance threshold and accepted content ranking remain necessary; qualification is not a command to deliver.
+
+Availability is computed from acknowledged delivery history. Each eight-trial block permits at most one \emph{actually delivered non-reference opportunity}; the block ceiling is $\lceil 8/c_{\rm base}\rceil+1$, or three total deliveries under standard frequency. A failed or unacknowledged delivery consumes no allowance. Counters reset at the next block. Positive reading exposure is separately required for behavioural uptake learning; a delivery counter is not a measure of comprehension.
+
+Every candidate retains \texttt{reference\_eligible}: whether its unbonused score, ordinary periodic restriction and ordinary cooldown would permit delivery at the \emph{same observed state}. A delivered bounded opportunity outside that eligibility is marked \texttt{proactive\_extra}; this may reflect score or periodic eligibility as well as shorter cooldown. The cap therefore concerns within-trajectory overrides. It is not a guarantee of exactly one net additional prompt compared with a separate reference run, whose choices and later opportunities can diverge.
+
+Decisions retain criterion names/units, shortfall and improvement intervals, qualification/availability, bonus, delivery context, reference eligibility, final timing and extra-delivery status. Validation reconstructs these from public estimates and history. No private actor coefficients, true receptiveness, hidden offers or future outcomes enter the check. Model misspecification and authored thresholds remain explicit limits.
+
+\subsection{Research assignments and count-matched controls}
+Researchers select one of three assignments: \texttt{reference}, \texttt{bounded} or \path{dose_matched}. The \path{delivery_experiment} assignment participates in the immutable session configuration digest. Reference preserves attenuation but disables the upward extension. Bounded is the current default; generic C/D still receive no learned bonus. Participant events and feedback cannot select these assignments, and there is no new more-guidance participant control.
+
+In the dedicated TBS pilot, generic direct or Socratic controls receive the corresponding bounded arm's prompt \emph{count} and a source digest. Nominal slots are regularly paced from that count rather than copied from the source prompt positions. If no valid opportunity is available, delivery can catch up later while retaining graph/content checks, the ordinary score threshold and a minimum three-trial spacing. Exact final counts are audited rather than assumed or forced. This control addresses count differences under its scheduling assumptions; it does not hold prompt timing or content fixed. The later full-cohort five-condition pilot has no such additional arm.
 
 \subsection{Participant feedback}
 \begin{center}
@@ -362,33 +401,59 @@ Both styles share receptiveness/reactance/distraction/omission definitions. Socr
 
 The actor's $\rho_{\rm true}$ is a private generative setting; the assistant's posterior over $\rho$ is an uncertain, potentially misspecified estimate. Neither is inferred from archetype or SFSS labels. Simulations generate choices, outcomes and delivery, not invented helpfulness, disagreement or burden. They test structured guidance/delivery, not language comprehension or human trust.
 
-\section{Experimental progression and current study}
-Earlier pilots explored multiple processing rules and comparison guidance; their frozen results remain separate. The subsequent shared-ranking, performance-gated, single-response MAB sweep completed 144 jobs. C/E and D/F had identical choice/outcome trajectories within each pair. With matched response settings, offered information and effective delivery, personalised wording alone could not change this actor. That structural finding motivated the new online delivery adaptation; it was not evidence that human personalisation is ineffective.
+\section{Experimental progression and completed pilots}
+\subsection{From matched processing to observed-behaviour delivery}
+Earlier pilots explored multiple processing rules and comparison guidance; their frozen results remain separate. The subsequent shared-ranking, performance-gated, single-response MAB sweep completed 144 jobs. C/E and D/F had identical choice/outcome trajectories within each pair. With matched response settings, offered information and effective delivery, personalised wording alone could not change this actor. That structural finding motivated online delivery adaptation; it was not evidence that human personalisation is ineffective.
 
-A new MAB-only experiment launched on 15 November is still running at this note's 16 November revision:
-\begin{itemize}
-\item the same 16 actors, three matched repetitions, receptiveness .25/.5/.75;
-\item all five conditions fresh, with 200 trials per comparison and full MAB calibration;
-\item reset actor experience and assistant interaction history between conditions;
-\item one response rule, zero extra reactance/distraction/omission, offline bounded language;
-\item 144 jobs: 720 comparison sessions plus 144 calibrations, using eight workers.
-\end{itemize}
-No new personalisation outcome is declared here. This tests choice-based adaptation; synthetic feedback reports and language effects are outside its response assumptions.
+The observed-behaviour MAB experiment launched on 15 November completed on 16 November: 16 development actors, three repetitions, receptiveness .25/.5/.75, 144 jobs, 720 fresh comparisons and 144 calibrations. E/F delivered fewer prompts but had lower overall mean reward than their respective C/D counterparts at each tested receptiveness. Group and individual contrasts varied. All 144,000 comparison trials were numerically audited. A subsequent TBS pilot completed on 17 November with the same development-set scenario grid; generic direct C had the largest mean target-attainment gain at each level. These suppression-only results motivated testing a bounded increase rather than assuming that fewer prompts always improve assistance.
 
-Keyed streams match environments and action-specific outcomes without forcing different actions to receive the same reward. Condition/session identifiers and receptiveness do not enter those streams. Calibration is matched across levels. Before launch, 48 independent unassisted trajectories matched 144 historical A checks; each new job must pass its fresh baseline checks before commitment. Historical assisted sessions are not pooled into new estimates.
+\subsection{Dedicated bounded-increase TBS experiment}
+The three-arm TBS pilot completed on 18 November: reference attenuation, bounded increases and count-matched generic controls, using the same 16 development actors, three repetitions and three receptiveness levels. Its 144 jobs contain 2,160 comparisons and 432 calibrations. All 288 direct/Socratic count matches held; all 720 fresh reference sessions reproduced the preceding TBS pilot exactly. Numerical replay covered all 414,720 comparison trials, with public observer/uptake reconstruction and 380,309 candidate need/bonus/timing checks.
 
-The primary outcome is score relative to fresh A. Repetitions are averaged within actors before group means: $n=4$ means four individuals, not twelve people. Report C/E and D/F contrasts, prompt counts, harms, individual variation, uncertainty and receptiveness trends separately. A first-repetition preview is descriptive, not a replacement for matched repetitions. No improvement or style separation is enforced.
+Changes versus reference were small and mixed. At receptiveness .75, bounded direct support gained two targets across 1,152 blocks ($+.174$ percentage points) with 1.833 net additional prompts per session; bounded Socratic support lost two targets ($-.174$ points) with .188 net additional prompts. Direct contrasts against count-matched generic support were positive across the tested scenarios, while Socratic contrasts showed no consistent advantage. These are descriptive simulated outcomes, with individual gains and losses, not evidence of human benefit or a universal benefit from more intervention.
 
-Workers have separate SQLite attempts, progress and evaluator reports. Hash-verified commitments, frozen manifests, leases and preserved interrupted attempts support resumption. Data are under \path{socratic_prototype/data/observed_mab_receptiveness_20261115/}; the specification is \path{docs/simulation/observed-mab-receptiveness.json}. The source package and coordinator stay unchanged while it runs.
+\subsection{Full-cohort MAB/TBS comparison at receptiveness .6}
+The full scientific comparison completed on 19 November. It uses all 62 frozen actors with the export role \path{full_data_reconstruction}, one receptiveness value .6, three matched repetitions, both full task protocols and conditions A/C/D/E/F under \texttt{policy-0.8}. The 46 evaluation actors are primary; development 16 and all 62 are separately labelled supplementary scopes. Evaluation actors were held out from new policy development, but fits and historical profiles used original full-cohort data. This is not independent prospective human validation.
+
+Each of 186 actor/repetition work packages shares two fresh unassisted calibrations across its ten comparisons. This gives 1,860 comparison sessions and 372 calibrations: 364,560 comparison trials plus 72,912 calibration trials. Every comparison starts with the matched calibration and fresh interaction history; no condition inherits another condition's experience. The task-aware generic and personalised conditions use the same declared response assumptions. TBS E/F include the bounded extension; MAB remains suppression-only. There is no extra reference or count-matched arm in this full-cohort grid.
+
+Held-out means relative to fresh A are:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & \shortstack{MAB reward\\change (points)} & \shortstack{TBS attainment\\change (pp)} & \shortstack{MAB prompts\\per session} & \shortstack{TBS prompts\\per session}\\
+\midrule
+C & $+399.275$ & $+3.744$ & 22.659 & 44.935\\
+D & $+225.362$ & $+.121$ & 23.225 & 48.000\\
+E & $+418.841$ & $+1.661$ & 20.688 & 27.667\\
+F & $+268.841$ & $+.091$ & 19.406 & 37.638\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four assisted conditions improve held-out mean MAB reward over A, but incremental personalisation effects E$-$C and F$-$D are mixed across actors and their conditional actor-bootstrap intervals include zero. In TBS, C has the largest mean target-attainment gain. E$-$C is $-2.083$ percentage points with 17.268 fewer prompts per session. D/F are near A in the pooled primary mean. Prompt count and content/timing change together, so these contrasts do not isolate a causal per-prompt benefit or the effect of the upward rule alone.
+
+\subsection{Paired analysis and visual summaries}
+Keyed streams match environments and action-specific outcomes without forcing different actions to receive the same reward. Condition/session identifiers and receptiveness do not enter those streams. Fresh A comparisons must match independent baselines before commitment. Historical assisted sessions are not pooled into new estimates. The full-cohort audit verifies 372 independent A controls, all recorded numerical trajectories, checkpoint/file hashes and the deployed source snapshot. It also reconstructs public participant-model and candidate timing estimates. Recorded native validation results and calibration-cache hashes are checked; full graph reasoning, full SHACL and language quality were not rerun in the local report audit.
+
+Primary outcomes remain task-specific: MAB total reward and TBS target attainment; multiplied TBS score is secondary. Repetitions are averaged within actors before group means. Actor-weighted means and separate equal-profile macro averages account for unequal group sizes. The evaluation Low-expression cell has only three actors. Nine predefined contrasts include C$-$A, D$-$A, E$-$A, F$-$A, E$-$C, F$-$D, D$-$C, F$-$E and $(\mathrm{F}-\mathrm{D})-(\mathrm{E}-\mathrm{C})$.
+
+The report's 10,000-draw percentile bootstrap resamples actors within original profiles, retaining their three repetitions and paired conditions together. These descriptive intervals are conditional on reconstructed actors and fixed group sizes, omit fit uncertainty and have no multiplicity adjustment. Individual-card whiskers instead show the range of three paired repetition effects. Neither a group ranking nor a profile label establishes that an option benefits every actor.
+
+Separate A-to-C/D/E/F score-plane plots pair each actor's mean MAB reward with mean multiplied TBS score. They show four profile-group means or individual paths, using common axis ranges within each view. These are paired comparisons of separate task sessions, not within-session temporal paths or a combined task score. Rank-frequency charts show first through fifth for all five conditions, separately for MAB reward, TBS score and primary TBS attainment. Equal scores share their occupied rank slots equally before display rounding; two joint winners each contribute half a case to first and half to second. Filters show actor means or matched repetitions, whose repeated observations are not additional independent people. Fractional allocations, literal strict/joint best counts and per-case rank intervals are exported. Ranks do not convey effect magnitude or statistical certainty.
+
+Workers use isolated attempts and commit checksummed work packages. The full-cohort runner checkpoints each completed calibration/comparison, preserves its source/calibration lineage and resumes verified sessions without altering completed checkpoints. Export distinguishes incomplete or engineering data from scientifically complete results. Frozen raw archives and deployed bundles remain unchanged; report calculations and visualisations live in separate derived directories.
 
 \section{Implemented stack, verification and remaining work}
 The stack is browser JavaScript, Python's local HTTP server, SQLite/JSON, RDF/OWL/SPARQL through RDFLib, optional pySHACL, optional pgmpy with an equivalent exact-enumeration fallback for the hand-written network, and optional local Ollama. NumPy/SciPy support reconstruction. FastAPI, an external graph server and orchestration frameworks are not required. PyMC and broader domain reasoning remain possible research tools, not completed components.
 
-The 17 new personalisation checks passed in targeted batches: observers, uptake styles, prior transfer/reset, causal order, exposure/timeouts, private-information isolation, feedback, changed schedules, SHACL, tampering and replay. Regressions cover guidance, module extension and condition boundaries. A serial/parallel engineering run matched 240 trial records and six exact F replays. These are software checks, not human-benefit evidence. A live-socket test was unavailable; in-memory routes passed. Mocked language tests do not establish live Ollama quality/latency, and browser harnesses do not calibrate display timing.
+Recorded checks cover observers, uptake styles, prior transfer/reset, causal order, exposure/timeouts, private-information isolation, feedback, changed schedules, graph/SHACL conformance, tampering and replay. The original observed-personalisation checks passed in targeted batches, including a serial/parallel comparison of 240 trial records and six exact F replays. Proactive preflight records 47 passing tests and a native engineering smoke; full-cohort preflight records 43 passing checks, including ten new runner tests and checkpoint/resumption validation. These are distinct from the subsequent completed-run audits and are software evidence, not human-benefit evidence.
+
+Derived-report validation independently checks session arithmetic, exact integer outcome signs, rank ties, profile denominators, paired contrasts, bootstrap draws, plot/table/CSV values and interactive control configurations. Deliberately altered values and controls are rejected. Native browser visual/timing checks were not performed for these reports. The earlier live-socket test was unavailable; in-memory routes passed. Mocked language tests do not establish live Ollama quality/latency, and browser harnesses do not calibrate display timing.
 
 Remaining work is:
 \begin{enumerate}
-\item \textbf{Complete computational evaluation.} Audit the new grid; assess personalisation, observer fit, uptake estimation and harms without forcing differences. Separate development tuning from reserved policy evaluation.
+\item \textbf{Extend computational evaluation.} Use the completed audits as baselines; investigate observer fit, uptake identifiability, harms and sensitivity to thresholds/response assumptions without forcing improvements. New policies need fresh frozen comparisons and reserved evaluation, with fit uncertainty and genuine external generalisation examined separately.
 \item \textbf{Validate participant/response assumptions.} Examine missing TBS offers, coarse grids and parameter uncertainty. Introduce feedback generators only as labelled, matched assumptions. Test time-varying response models explicitly.
 \item \textbf{Prepare the human study.} Harmonise presentations, reading and timing; agree response windows, randomisation/counterbalancing, ethics and preregistration. Assess reasoning, autonomy, burden, reliance and performance.
 \item \textbf{Extend through task modules.} Add mechanics, evidence, schemes, actor/observer adapters and checks. Governance/security scenarios require domain evidence; game scores cannot validate professional effectiveness.
@@ -398,15 +463,24 @@ The design commitment is executable: \emph{represent uncertain evidence, discove
 
 \clearpage
 \section*{Implementation pointers}
-Authoritative settings are in \path{socratic_prototype/policy.json} (\texttt{policy-0.7}) and frozen manifests. Companion guides provide details:
+Authoritative settings are in \path{socratic_prototype/policy.json} (\texttt{policy-0.8}) and frozen manifests. Participant learning remains \texttt{participant-model-0.2}; the upward-delivery context is \texttt{bounded-delivery-0.1}. Companion guides provide details:
 \begin{itemize}
 \item \path{docs/task_modules.md} and \path{docs/graph_argumentation.md}: contracts, layers, proofs and boundaries. Older version statements must be read against current executable configuration.
 \item \path{docs/observed_personalisation.md}: estimates, feedback, delivery calculations and checks (\texttt{participant-model-0.2}).
+\item \path{socratic_prototype/proactive.py} and \path{socratic_prototype/tasks/tbs.py}: public criterion need, eligibility, timing/caps and the TBS-owned hook.
 \item Guidance, gates and response assumptions: \path{docs/socratic_guidance.md};\newline
 \path{docs/simulation/mab-shared-ranking.md}; and\newline
 \path{docs/simulation/single-response.md}.
 \item \path{docs/empirical_profiles.md}: import, reconstruction/prediction roles, missing information and limits.
-\item \path{docs/simulation/observed-mab-receptiveness.md}: the current study, controls, progress and resumption.
+\item \path{docs/simulation/observed-mab-receptiveness.md}: the completed MAB delivery study and its historical runtime.
+\item \path{deployment/tbs-proactive/RUNBOOK.md}: reference, bounded and count-matched experiments and their frozen deployment.
+\item \path{docs/simulation/full-cohort-mab-tbs-design.md},\newline
+\path{docs/simulation/full-cohort-mab-tbs.json} and\newline
+\path{deployment/full-cohort/RUNBOOK.md}: full-cohort design, configuration, checkpoints and export.
+\item Reports and their audit/validation records:\newline
+\path{socratic_prototype/data/tbs_proactive_report_20261118/} and\newline
+\path{socratic_prototype/data/full_cohort_report_20261119/}.\newline
+The latter's \texttt{full\_cohort\_report.html} includes cohort/profile summaries, all 62 actors, score-plane paths and rank frequencies; its tables and original-source metadata accompany it.
 \end{itemize}
 From the repository root, a fresh reviewed-language session can be served with:
 \begin{lstlisting}
@@ -414,6 +488,6 @@ SOCRATIC_LLM=offline SOCRATIC_LANGUAGE_MODE=bounded \
   .venv/bin/python -m socratic_prototype.server \
   --data-dir /tmp/maieusis-design-note-test
 \end{lstlisting}
-The task interface and inspector are at \url{http://127.0.0.1:8765/} and \url{http://127.0.0.1:8765/inspector.html}. Complete required calibrations before comparing assistance. Use fresh sessions for changed runtimes; do not change dependencies or frozen implementation files during the active experiment.
+The task interface and inspector are at \url{http://127.0.0.1:8765/} and \url{http://127.0.0.1:8765/inspector.html}. Complete required calibrations before comparing assistance. Use fresh sessions for changed runtimes; do not change dependencies or frozen implementation files during any active experiment.
 
 \end{document}

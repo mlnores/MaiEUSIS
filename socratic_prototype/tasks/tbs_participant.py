@@ -52,6 +52,9 @@ class Observer:
 
 def assistance_target(ev,base,intervention):
     """Assistant-side processing assumption, not knowledge of the actor's response."""
+    from ..adaptive_support import processing_target
+    focused=processing_target(ev,base,intervention)
+    if focused is not None:return focused
     if intervention['style']=='direct':return conditional_preferences(base,[intervention['recommendation']['option_id']])
     if len(intervention.get('comparisons',[]))<2:return None
     def norm(values):

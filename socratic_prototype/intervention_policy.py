@@ -55,7 +55,6 @@ def candidates(session,event,snapshot):
         if condition not in {'C','D','E','F'}:continue
         if audience=='personalised' and condition not in {'E','F'}:continue
         if audience=='socratic' and not socratic:continue
-        if presentation['schedule']=='periodic' and event['index']%session['policy']['fixed_prompt_interval']:continue
         incoming=[a for a in report['attacks'] if a['target']==argument['id'] or argument['id'] in a['affected']]
         opposition=sorted({a['attacker'] for a in incoming})
         clarification=argument['label']=='undecided'
@@ -95,24 +94,37 @@ def candidates(session,event,snapshot):
             'hypothesis':hypothesis['name'] if hypothesis else None,'schedule':presentation['schedule'],
             'graph_scope':report['scope']})
     from .personalisation import assess
+    from .proactive import candidate_timing,context,dose_due
+    ctx=snapshot.get('delivery_context') or context(session,event)
     for candidate in result:
+        if session.get('support_configuration'):
+            from .adaptive_support import select as select_support,decorate
+            decorate(candidate,select_support(session['task'],event,snapshot),session['task'],'socratic' if socratic else 'direct')
         adaptation=assess(session['task'],condition,event,snapshot,candidate)
         candidate['personalisation']=adaptation
         candidate['effective_usefulness']=round(candidate['usefulness']*adaptation['relevance_factor']*adaptation['uptake_factor'],6)
-        candidate['score']=round(candidate['effective_usefulness']-cost,6)
+        candidate['support_adjustment']=candidate.get('needs_support',{}).get('delivery_adjustment',0.)
+        candidate['score']=round(candidate['effective_usefulness']+adaptation['proactive']['priority_bonus']+candidate['support_adjustment']-cost,6)
+        candidate['timing']=candidate_timing(candidate,event,ctx)
+    result=[c for c in result if c['schedule']!='periodic' or event['index']%ctx['fixed_interval']==0 or
+            c['personalisation']['proactive']['available'] or
+            (ctx['assignment']['mode']=='dose_matched' and dose_due(ctx,event['index']))]
     # Support is a communication fallback, not an inference from missing evidence.
     if any(c['schedule']!='fallback' for c in result):result=[c for c in result if c['schedule']!='fallback']
     return sorted(result,key=lambda c:(-c['score'],c['name'],c['supporting_arguments']))
 
 
 def decide(session,event,snapshot,event_id):
+    from .proactive import dose_due
     opportunities=candidates(session,event,snapshot);p=session['policy']
     gate=assistance_gate(session['task'],snapshot)
     delivered=[e['input'] for e in session['events'] if e['input'].get('kind')=='delivery' and e['input']['delivered']]
     since=event['index']-delivered[-1]['index'] if delivered else None
     cooldown=p['cooldown'][session['preference']]
     selected=next((c for c in opportunities if not c['personalisation']['redundant']),opportunities[0] if opportunities else None)
-    if selected:cooldown+=selected['personalisation']['extra_cooldown']
+    if selected and not selected['timing']['eligible']:
+        selected=next((c for c in opportunities if c['personalisation']['proactive']['available'] and c['timing']['eligible']),selected)
+    if selected:cooldown=selected['timing']['cooldown']
     rationale='No permitted graph-grounded candidate exceeds the relevance and interruption threshold.'
     active=False
     if session['condition'] in {'C','E'} and not opportunities:
@@ -125,11 +137,13 @@ def decide(session,event,snapshot,event_id):
         rationale='Performance gate: '+gate['reason']
     elif selected and selected['personalisation']['redundant']:
         rationale='Personalised delivery: '+selected['personalisation']['reason']+' The shared ranking and argument evaluation are unchanged.'
+    elif snapshot.get('delivery_context',{}).get('assignment',{}).get('mode')=='dose_matched' and not dose_due(snapshot['delivery_context'],event['index']):
+        rationale='Research control: this trial is not yet due under the assigned count and regular schedule.'
     elif since is not None and since<cooldown:
         rationale=f'Cooldown: {since} trials since the last delivered prompt; {cooldown} required for {session["preference"]} frequency.'
-    elif selected and selected['score']>=p['threshold']:
+    elif selected and selected['timing']['eligible']:
         active=True
-        rationale=f'{selected["name"]}: graph warrant {selected["argument_evaluation"]}; delivery usefulness {selected["effective_usefulness"]:.3f} minus interruption cost {selected["interruption_cost"]:.3f}; score {selected["score"]:.3f} meets threshold {p["threshold"]:.3f}.'
+        rationale=f'{selected["name"]}: graph warrant {selected["argument_evaluation"]}; delivery usefulness {selected["effective_usefulness"]:.3f} minus interruption cost {selected["interruption_cost"]:.3f}; priority bonus {selected["personalisation"]["proactive"]["priority_bonus"]:.3f}; score {selected["score"]:.3f} meets threshold {p["threshold"]:.3f}.'
     elif selected and selected['personalisation']['enabled']:
         rationale='Personalised delivery: '+selected['personalisation']['reason']+f' Adjusted score {selected["score"]:.3f} is below threshold {p["threshold"]:.3f}.'
     neutral=[next(c['id'] for c in snapshot['claims'] if c['id'].endswith('_'+name)) for name in ['context','unknown']]
@@ -141,6 +155,7 @@ def decide(session,event,snapshot,event_id):
         'frequency_preference':session['preference'],'eligible_point':get_task(session['task']).ELIGIBLE_POINT,
         'hypothesis':selected['hypothesis'] if active else None,'language':None,
         'reasoning_source':'graph','assistance_gate':gate,'selected_candidate':selected['id'] if active else None,
+        'proactive_extra':bool(active and selected['timing']['extra']),
         'condition':session['condition'],'personalisation':selected['personalisation'] if selected else None,
         'argument_ids':selected['supporting_arguments'] if active else [],
         'opposing_argument_ids':selected['opposing_arguments'] if active else []}
@@ -168,8 +183,19 @@ def validate_decision(snapshot):
                 require(candidate['personalisation']==expected_adaptation,'Delivery adaptation differs from its public model and graph evidence')
             adaptation=candidate['personalisation']
             effective=round(candidate['usefulness']*adaptation['relevance_factor']*adaptation['uptake_factor'],6)
-            require(candidate['effective_usefulness']==effective and candidate['score']==round(effective-candidate['interruption_cost'],6),
+            bonus=adaptation['proactive']['priority_bonus']
+            adjustment=candidate.get('support_adjustment',0.)
+            if candidate.get('needs_support'):
+                from .adaptive_support import select as select_support
+                require(evaluation is not None and candidate['needs_support']==select_support(d['task'],evaluation,snapshot), 'Support focus differs from its public evidence')
+                require(adjustment==candidate['needs_support']['delivery_adjustment'],'Support adjustment differs')
+            else:require(adjustment==0,'Unsupported delivery adjustment')
+            require(candidate['effective_usefulness']==effective and candidate['score']==round(effective+bonus+adjustment-candidate['interruption_cost'],6),
                     'Delivery score differs from its model-based estimate')
+            if evaluation is not None and 'delivery_context' in snapshot:
+                from .proactive import candidate_timing
+                require(candidate['timing']==candidate_timing(candidate,evaluation,snapshot['delivery_context']),
+                        'Delivery timing differs from its recorded public history')
         supports=candidate['supporting_arguments'];opponents=candidate['opposing_arguments']
         require(set(gate['argument_ids'])<=set(supports),'Intervention lacks its performance-gate proof')
         require(bool(supports) and set(supports+opponents)<=arguments.keys(),'Candidate lacks graph provenance')
@@ -226,10 +252,14 @@ def validate_decision(snapshot):
         expected=sorted({a['attacker'] for a in report['attacks'] if a['target'] in supports or set(a['affected'])&set(supports)})
         require(opponents==expected,'Candidate opposition differs from graph attacks')
     if d['action']=='silence':
+        require(not d.get('proactive_extra'),'Silence cannot consume an extra-delivery allowance')
         require(not d['argument_ids'] and not d['opposing_argument_ids'],'Silence cannot claim delivery provenance')
     else:
         selected=next((c for c in d['candidates'] if c['id']==d['selected_candidate']),None)
         require(selected is not None,'Decision lacks a selected graph candidate')
+        require(selected['timing']['eligible'] and d['cooldown']==selected['timing']['cooldown'] and
+                d.get('proactive_extra',False)==selected['timing']['extra'],
+                'Active decision bypasses delivery spacing, assignment or block cap')
         if 'personalisation' in selected:
             require(d['personalisation']==selected['personalisation'] and not selected['personalisation']['redundant'],
                     'Active decision bypasses personalised delivery assessment')
@@ -237,6 +267,7 @@ def validate_decision(snapshot):
         require(d['argument_ids']==selected['supporting_arguments'] and d['opposing_argument_ids']==selected['opposing_arguments'],
                 'Decision proof differs from selected candidate')
         if d.get('intervention') is not None:
+            require(d['intervention'].get('needs_support')==selected.get('needs_support'),'Delivered focus differs from its public assessment')
             require(d['intervention']['recommendation']==selected.get('recommendation') and
                     d['intervention']['supporting_arguments']==selected['supporting_arguments'],
                     'Structured intervention differs from its selected proof')

@@ -36,4 +36,6 @@ def structured(task,condition,candidate):
             'limits':['Interpretations remain provisional.','The participant retains the final choice.']}
     if callable(getattr(get_task(task),'select_comparisons',None)):
         result['comparisons']=candidate.get('comparisons',[])
+    if candidate.get('needs_support'):
+        result['needs_support']=candidate['needs_support']
     return result

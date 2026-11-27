@@ -55,6 +55,9 @@ class Observer:
 
 
 def assistance_target(ev,base,intervention):
+    from ..adaptive_support import processing_target
+    focused=processing_target(ev,base,intervention)
+    if focused is not None:return focused
     if intervention['style']=='direct':return conditional_preferences(base,[intervention['recommendation']['option_id']])
     options=[c['option_id'] for c in intervention.get('comparisons',[])]
     return conditional_preferences(base,options) if len(options)>=2 else None

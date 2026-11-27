@@ -105,6 +105,8 @@ def make_snapshot(session, event, event_id, timestamp, recorded_language=None):
                 c['provenance']='participant-self-report:'+response['id']+'; researcher-review:'+review['id']
     snapshot={'environment':env,'evaluation':copy.deepcopy(ev),'participant':participant,'claims':claims,'previous_claim_ids':sorted({r for c in claims for r in c.get('revises',[]) if r in prior_claims}),
               'arguments':[],'model_version':VERSION,'policy_version':p['version'],'event_kind':event['kind']}
+    from .proactive import context as delivery_context
+    snapshot['delivery_context']=delivery_context(session,ev)
     if event['kind']=='feedback':
         snapshot['policy_status']='Not an eligible intervention point; model update only.'
         snapshot['validation']=validate_snapshot(snapshot,{e['input']['trial_id'] for e in session['events'] if 'trial_id' in e['input']})

@@ -31,6 +31,9 @@ def baseline(history,p,ev):
 def reconsider(history,p,ev,intervention):
     from ..assistance_response import conditional_preferences
     base=baseline(history,p,ev);alternatives=intervention.get('comparisons',[])
+    from ..adaptive_support import processing_target
+    focused=processing_target(ev,base,intervention)
+    if focused is not None:return focused
     if len(alternatives)<2:return base
     ids=[c['option_id'] for c in alternatives]
     require(len(set(ids))==len(ids) and set(ids)<=set(ARMS),'Invalid MAB comparison alternatives')

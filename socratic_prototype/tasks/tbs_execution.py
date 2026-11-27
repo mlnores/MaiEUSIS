@@ -16,12 +16,18 @@ def describe():
     return {**describe_adapter(VERSION,__file__,METRICS),
             'actor_dependencies':{'tbs_empirical.py':hashlib.sha256(Path(tbs_empirical.__file__).read_bytes()).hexdigest()}}
 def validate_actor(p):
+    if isinstance(p,dict) and p.get('model')=='tbs_latent_pair_v1':
+        from .tbs_latent import validate_actor as validate_latent
+        return validate_latent(p)
     if isinstance(p,dict) and 'model' in p:
         from .tbs_empirical import validate_actor as validate_empirical
         return validate_empirical(p)
     fields(p,['intercept','slope']);require(all(number(p[k],-20,20) for k in p),'Invalid TBS actor parameters')
 
 def baseline(history,p,ev):
+    if p.get('model')=='tbs_latent_pair_v1':
+        from .tbs_latent import baseline as latent_baseline
+        return latent_baseline(history,p,ev)
     if 'model' in p:
         from .tbs_empirical import baseline as empirical_baseline
         return empirical_baseline(history,p,ev,RULES['options'])
@@ -29,6 +35,10 @@ def baseline(history,p,ev):
     z=max(-50,min(50,p['intercept']+p['slope']*x));r=1/(1+math.exp(-z));return {'safe':1-r,'risky':r}
 
 def reconsider(history,p,ev,intervention):
+    if (intervention.get('needs_support') or {}).get('focus'):
+        from ..adaptive_support import processing_target
+        focused=processing_target(ev,baseline(history,p,ev),intervention)
+        if focused is not None:return focused
     if 'comparisons' in intervention:
         ids={c['option_id'] for c in intervention['comparisons']}
         if len(ids)<2:return baseline(history,p,ev)

@@ -1,0 +1,386 @@
+\documentclass[aspectratio=169,professionalfonts,11pt,t]{beamer}
+% Self-contained Beamer source. All tables, equations and text remain editable.
+% Compile: latexmk -pdf -interaction=nonstopmode -halt-on-error this-file.tex
+% Content reflects the common-60 protocol frozen on 23 November 2026.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array,amsmath}
+\geometry{paperwidth=320mm,paperheight=180mm}
+\setbeamersize{text margin left=18mm,text margin right=18mm}
+\setbeameroption{hide notes}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Teal}{HTML}{007C83}
+\definecolor{Ink}{HTML}{233341}
+\definecolor{Muted}{HTML}{526573}
+\definecolor{Warm}{HTML}{A34B25}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamercolor{title}{fg=Navy}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Warm}
+\setbeamerfont{normal text}{size*= {18}{24}}
+\setbeamerfont{frametitle}{size*= {30}{35},series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size*= {18}{24}}
+\setbeamerfont{itemize/enumerate subbody}{size*= {17}{22}}
+\setbeamerfont{footnote}{size*= {13}{17}}
+\setbeamertemplate{itemize item}{\raisebox{0.1ex}{\small$\bullet$}}
+\setbeamertemplate{frametitle}{\vspace{7mm}\insertframetitle\par\vspace{5mm}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{normal text}\color{Muted}%
+  \fontsize{12}{15}\selectfont\insertframenumber\,/\,\inserttotalframenumber
+  \hspace{18mm}\vspace{5mm}}
+\AtBeginDocument{\fontsize{18}{24}\selectfont}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\smalltext}[1]{{\fontsize{15}{20}\selectfont\color{Muted}#1\par}}
+\newcommand{\gap}{\par\vspace{4mm}}
+\newcommand{\sourceNote}[1]{\note{Sources and qualifications: #1}}
+\title{AI support for adaptive decision-making}
+\date{26 November 2026}
+\DeclareMathSizes{18}{18}{13}{10}
+\DeclareMathSizes{24}{24}{16}{12}
+\hypersetup{pdftitle={AI support for adaptive decision-making},
+  pdfsubject={Mechanisms and common-60 MAB/TBS experiment design},
+  pdfauthor={},pdfkeywords={Socratic AI, personalization, MAB, TBS, simulation}}
+
+\begin{document}
+
+% 1. Motivation, also serving as the cover.
+\begin{frame}[plain,c]
+\vspace{12mm}
+{\fontsize{42}{48}\selectfont\bfseries\color{Navy}
+AI support for\\adaptive decision-making\par}
+\vspace{7mm}
+{\fontsize{23}{29}\selectfont Personalized assistance across MAB and TBS\par}
+\vspace{10mm}
+{\fontsize{25}{32}\selectfont\color{Teal}
+Can a teammate help where adaptation is weaker\\
+while preserving what already works well?\par}
+\vspace{8mm}
+The same guidance may help, be redundant, or interfere.\\
+The research asks which support helps whom, in which task.
+\vfill
+\smalltext{Research overview \enspace|\enspace 26 November 2026}
+\sourceNote{Research questions: docs/socratic\_ai\_design\_note.tex, introduction.
+This deck describes implemented mechanisms and the revised common-60 protocol;
+no final outcome claim is made for the revised pilot.}
+\end{frame}
+
+% 2. Task mechanics, evidence boundaries and separate primary outcomes.
+\begin{frame}{Two decision regimes}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}L{37mm}YY@{}}
+\toprule
+& \lead{MAB: Multi-Armed Bandit} & \lead{TBS: Target-Based Sequential}\\
+\midrule
+Environment & Six options; reward probabilities are hidden & Two options; gains and win probabilities are displayed\\
+Adaptation & Learn from noisy rewards; respond to changing contingencies & Balance probability, gain, target gap and a shrinking horizon\\
+Protocol & 200 choices: 50 stable, then 150 volatile & 192 choices: 24 blocks of eight\\
+Primary outcome & Total reward points & Target attainment: blocks achieved out of 24\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{TBS final rule:} a final-trial win multiplies the whole accumulated
+block score; no gain means no multiplier.
+\gap
+\smalltext{The assistant sees public history and current task information.
+Hidden probabilities, future outcomes and true actor parameters remain unavailable.}
+\sourceNote{Task mechanics and information holders: docs/socratic\_ai\_design\_note.tex;
+socratic\_prototype/tasks/mab\_execution.py and tbs\_execution.py.
+Immediate TBS expected gain is not multi-step target-attainment probability.}
+\end{frame}
+
+% 3. Native typographic process schematic, not a decorative graphic.
+\begin{frame}{Evidence, arguments and communication}
+\noindent{\fontsize{21}{27}\selectfont
+\lead{Public events}\ $\longrightarrow$\ \lead{Uncertain models}\ $\longrightarrow$\
+\lead{Arguments}\ $\longrightarrow$\ \lead{Assist or stay silent}\par}
+\gap
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}L{57mm}Y@{}}
+\toprule
+Models & Bayesian estimates of rewards/change, unaided choices and response to assistance.\\
+Claims and ontology & Typed claims with observed, inferred, assumed or unknown status;
+retain evidence, scope, versions and uncertainty.\\
+Graph argumentation & Authored SPARQL schemes connect evidence to conclusions; attacks yield
+accepted, rejected or undecided arguments.\\
+Delivery and language & Apply task gates, relevance, interruption cost and spacing;
+then present a permitted recommendation or question.\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{An accepted argument does not require an interruption.}
+Decisions, silence, exposure and feedback are recorded for audit and replay.
+\gap
+\smalltext{Language realizes selected reasons; it does not choose warrants or certify a psychological interpretation.
+Pilots use reviewed wording, without live LLM generation.}
+\sourceNote{Architecture: docs/socratic\_ai\_design\_note.tex; engine.py,
+argumentation/, intervention\_policy.py and grounding.py.
+JSON events are canonical; RDF is a semantic projection. Numerical models do
+not reveal conscious beliefs. An incomplete reasoning graph cannot authorize assistance.}
+\end{frame}
+
+% 4. Distinguish priors, observed estimates and content selection.
+\begin{frame}{Personalization from priors and observed needs}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}L{63mm}Y@{}}
+\toprule
+\lead{Initial profile and scores} & A weak, decaying delivery prior.
+Calibration and online evidence reduce its influence.\\
+\lead{Individual observations} & Task-choice forecasts and recent behavior identify
+provisional opportunities for support.\\
+\lead{Response to prompts} & Style-specific uptake estimates use acknowledged exposure
+and subsequent choices; explicit requests for fewer prompts are respected.\\
+\bottomrule
+\end{tabularx}
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{MAB support focus}\\
+Compare return evidence, review possible change,
+or examine frequent switching.
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{TBS support focus}\\
+Compare probability and gain, review the target gap,
+or check the final conditional multiplier.
+\end{column}
+\end{columns}
+\gap
+\smalltext{Redundant support can be suppressed; supported need and uptake can permit a bounded TBS increase.
+Profiles alone do not diagnose a deficit or select a content focus. Uptake is not trust or proven benefit.}
+\sourceNote{Observed-personalization and bounded-delivery mechanisms:
+docs/observed\_personalisation.md; personalisation.py, participant\_model.py,
+proactive.py and adaptive\_support.py. Current task observer grids are coarse.
+The main pilot shares full calibration; a separately configured cold-start
+sensitivity withholds its posterior from refined arms.}
+\end{frame}
+
+% 5. Nine full-session arms, preserving the original condition labels.
+\begin{frame}{Axes of comparison}
+\textbf{A: unassisted baseline.}\quad Generic assistance is already task-aware.
+\gap
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}Y L{60mm}L{60mm}@{}}
+\toprule
+& \lead{Direct recommendation} & \lead{Socratic guidance}\\
+\midrule
+Generic task-aware support & C & D\\
+Observed personalization & E & F\\
+Observed + profile prior & $E_{\mathrm{prior}}$ & $F_{\mathrm{prior}}$\\
+Prior + needs-focused extension & $E_{\mathrm{needs}}$ & $F_{\mathrm{needs}}$\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{Main contrasts:} assistance versus A; direct versus Socratic;
+personalized versus generic; incremental prior and needs extensions.
+\gap
+\smalltext{Direct guidance recommends an option under a stated criterion.
+Socratic guidance asks the participant to examine supported alternatives.
+In full sessions, both content and delivery may change.}
+\sourceNote{Nine arms and contrasts: docs/simulation/needs-cohort-60-design.md;
+scripts/needs\_cohort\_60\_pilot.py, ARMS and CONTRASTS.
+The needs-minus-prior full-session contrast is not frequency-matched.
+Condition B is retired; it is not an additional arm.}
+\end{frame}
+
+% 6. Fidelity is a separate scientific question from assistance effects.
+\begin{frame}{Checking the reconstructed participants}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{MAB: behavioral fidelity}\\[2mm]
+Task rules and fitted choice likelihoods reproduce,
+but fresh unassisted scores attenuate the empirical profile separation.
+\begin{itemize}
+\item 1,536 fresh runs per actor.
+\item Five additional sensitivity variants.
+\item Check scores, switching, updating and chronological prediction.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{TBS: uncertain displayed pairs}\\[2mm]
+Source confirms uniform draws from eight pairs.
+Fit joint choice/gain likelihood by summing compatible pairs.
+\begin{itemize}
+\item Positive gains constrain candidates.
+\item No-gain trials retain failure weights.
+\item Predict choices before seeing the current gain.
+\end{itemize}
+\end{column}
+\end{columns}
+\gap
+\[
+P_{\theta}(a,g\mid s,H)
+=\sum_{k=1}^{8}\frac{1}{8}\,
+P_{\theta}(a\mid s,H,k)\,P(g\mid a,k)
+\]
+\smalltext{$a$: choice; $g$: gain; $k$: displayed pair; $s,H$: current state and past history.}
+\gap
+\smalltext{No guessed pair labels or forced group ordering.
+Latent TBS fits remain candidates; the primary assistance pilot retains the original actors.}
+\sourceNote{Source contract and numerical audit:
+socratic\_prototype/data/reconstruction\_review\_20261122/;
+scripts/mab\_fidelity\_pilot.py, tbs\_latent\_fit.py;
+socratic\_prototype/tasks/tbs\_latent.py.
+The original three-repeat unassisted MAB comparison reversed Dual-regime and
+Low-expression mean ordering. Larger simulations reduced that reversal but did
+not preserve the empirical gap. Sensitivity substitutions do not quantify all
+parameter uncertainty or select improved actors. Here a is action, g is gain,
+s is pre-choice state, H is past public history, and k is latent pair identity.}
+\end{frame}
+
+% 7. Current cohort and full-session experiment, not the earlier 62-person run.
+\begin{frame}{The common-60 experiment}
+Exclude E002 and E003 from both tasks: all 138 unknown TBS choices came
+from these two participants. Retain the original labels and scores.
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.43\textwidth}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+\lead{Empirical profile} & \lead{Actors}\\
+\midrule
+MAB-specialised & 20\\
+TBS-specialised & 23\\
+Dual-regime & 10\\
+Low-expression & 7\\
+\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{.52\textwidth}
+\lead{Matched repeated measures}\\[2mm]
+60 actors $\times$ 2 tasks $\times$ 9 arms\\
+$\times$ 6 repetitions = \textbf{6,480 comparisons}.\\[3mm]
+\textbf{720 calibrations}; 360 work packages.\\[3mm]
+Shared calibration and keyed random streams;\newline
+actor history resets between sessions.\\[3mm]
+Compute-01 / Proxmox: up to 64 workers,\newline
+frozen manifests and resumable checkpoints.
+\end{column}
+\end{columns}
+\gap
+\smalltext{Development 16 and previously examined evaluation 44 are descriptive subsets,
+not an untouched external validation sample. Dual-regime and Low-expression memberships are unchanged.}
+\sourceNote{Cohort and counts: docs/simulation/needs-cohort-60-design.md;
+deployment/needs-cohort-60/bundle-metadata.json; research\_cohort.py.
+The retained cohort has 11,520 TBS trials and zero unknown choices; actual missed
+responses remain separate. There are 1,411,200 protocol trials including
+calibration. Exclusion does not resolve the MAB gap in the unchanged Dual/Low groups.
+The data owner's SSF/AE balance and refitted-profile stability checks have not
+been independently repeated here.}
+\end{frame}
+
+% 8. Content isolation is a one-step paired probe, not a new full-session arm.
+\begin{frame}{Holding delivery constant to compare content}
+Every fourth unassisted trial: \textbf{one common eligibility decision}.
+All variants deliver or skip together.
+\gap
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\lead{Task-aware content} & \lead{Needs-focused content} & \lead{Untargeted focus}\\
+\midrule
+A fixed task/state focus & Focus selected from observed individual behavior &
+A random focus from the same content library\\
+\bottomrule
+\end{tabularx}
+\gap
+\textbf{Held equal:} pre-choice state and history, alternatives, graph gate,
+delivery count, receptiveness and random draws.
+\gap
+Each branch evaluates \textbf{one choice}; hypothetical outcomes do not update
+the unassisted actor or later states.
+\gap
+\smalltext{Up to 70,560 style-specific paired opportunities.
+These probes estimate local content effects; full-session arms assess longer-run attainment and interference.}
+\sourceNote{Protocol: docs/simulation/needs-cohort-60-design.md;
+socratic\_prototype/content\_probes.py.
+Opportunities occur at intervals of four trials. Actual qualified deliveries
+can be fewer than planned opportunities, but are equal across all three content
+variants at each state. Individualized relevance, uptake, priority bonuses and
+cooldown changes cannot change delivery in these probes. Untargeted focus tests
+selection from a shared library, beyond simply adding richer content.}
+\end{frame}
+
+% 9. Explicit response assumptions; no natural-language understanding claim.
+\begin{frame}{How the simulated participant responds}
+\begingroup\fontsize{24}{30}\selectfont
+\[
+\underbrace{p_{\mathrm{assisted}}}_{\text{choice probabilities}}
+= (1-\rho)\,p_{\mathrm{baseline}}+\rho\,q_{\mathrm{focus}},
+\qquad \rho=0.6
+\]
+\endgroup
+\gap
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{Direct}\\[2mm]
+The target is the common recommended option.\\[2mm]
+Changing wording alone has \textbf{zero effect}
+under this response model.
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{Socratic}\\[2mm]
+Structured focus determines a processing target using public evidence and goals.\\[2mm]
+In matched probes, the \textbf{same mapping} applies to every content label.
+\end{column}
+\end{columns}
+\gap
+\textbf{Negative control:} the reference response ignores new focus distinctions;
+content-only effects must then vanish.
+\gap
+\smalltext{Receptiveness and focus processing are declared assumptions, not fitted human comprehension.
+The personalized label does not itself increase decision ability or responsiveness.}
+\sourceNote{Response mixture: assistance\_response.py. Matched-probe mappings and
+reference control: content\_probes.py. MAB attention uses a softmax over the same
+public ranked pair: temperatures 100 points for evidence comparison, 50 for
+sampling-balance review, 200 for change review. These are authored hypotheses.
+TBS uses displayed EV, the existing gap heuristic, or final attainment.
+Baseline omissions are retained and equal across variants; extra reactance,
+distraction and assistance-induced omission are zero in this pilot.
+Synthetic actors respond to structured fields, not to natural-language meaning.}
+\end{frame}
+
+% 10. Outcomes and limits, with no unverified claim about the November run.
+\begin{frame}{Outcomes and interpretation}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\lead{Benefit and interference}\\[2mm]
+\begin{itemize}
+\item MAB reward-point differences.
+\item TBS attainment differences in percentage points.
+\item Positive, zero and negative effects by actor and profile.
+\item Prompt counts reported alongside outcomes.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\lead{Compensation and preservation}\\[2mm]
+Does the relatively weaker task improve\newline
+while the stronger task is preserved?\\[3mm]
+Keep both effects visible; report trade-offs.\\[3mm]
+Average repetitions within actor;\newline
+never pool raw task units.
+\end{column}
+\end{columns}
+\gap
+\textbf{Interpretation:} an assisted reversal can be a compensation effect.
+An unassisted reconstruction mismatch remains a separate validation question.
+\gap
+\smalltext{Current revised pilot: results await audit.
+Human benefit, comprehension, trust and autonomy require separate human evidence.}
+\sourceNote{Outcome definitions and preservation analysis:
+docs/simulation/needs-cohort-60-design.md; scripts/needs\_cohort\_60\_pilot.py.
+Relative task strength is defined descriptively by the smaller of the two
+supplied core z-scores, not by a diagnosis of incompetence. Matched-probe immediate
+gains and final-trial attainment probabilities are separate from complete-task
+outcomes. Repetitions and probe states are not additional participants; groups
+without eligible probe states must not be treated as zero-effect cases.
+No revised common-60 final results have been supplied or audited in this deck.}
+\end{frame}
+
+\end{document}

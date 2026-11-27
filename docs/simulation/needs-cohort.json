@@ -1,0 +1,59 @@
+{
+  "id": "needs-cohort-r06-r6-v1",
+  "participants_file": "../../socratic_prototype/data/empirical_20261105_v2/participants.all.json",
+  "expected_participants": 62,
+  "cohort_split": "all",
+  "expected_profiles": {
+    "TBS-specialised": 24,
+    "Dual-regime": 10,
+    "Low-expression": 7,
+    "MAB-specialised": 21
+  },
+  "study": {
+    "id": "full-cohort-mab-tbs",
+    "tasks": {
+      "MAB": {
+        "protocol": "full",
+        "calibration_tasks": [
+          "MAB",
+          "TBS"
+        ]
+      },
+      "TBS": {
+        "protocol": "full",
+        "calibration_tasks": [
+          "MAB",
+          "TBS"
+        ]
+      }
+    },
+    "conditions": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  },
+  "response_parameters": {
+    "responsiveness": 0.6,
+    "reactance": 0,
+    "distraction": 0,
+    "omission_probability": 0
+  },
+  "seed": "needs-cohort-r06-v1",
+  "repeats": 6,
+  "primary_outcomes": {
+    "MAB": {
+      "metric": "score",
+      "divisor": 1
+    },
+    "TBS": {
+      "metric": "targets_attained",
+      "divisor": 24
+    }
+  },
+  "profile_registry": "../../socratic_prototype/data/empirical_20261105_v2/cohort.json",
+  "support_processing": "content",
+  "calibration_access": "shared"
+}

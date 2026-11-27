@@ -1,0 +1,29 @@
+\BOOKMARK [1][-]{section.1}{Motivation and current scope}{}% 1
+\BOOKMARK [1][-]{section.2}{Controlled tasks and information boundaries}{}% 2
+\BOOKMARK [1][-]{section.3}{Five assistance conditions}{}% 3
+\BOOKMARK [1][-]{section.4}{Implemented architecture and event loop}{}% 4
+\BOOKMARK [1][-]{section.5}{Layered ontology and extensibility}{}% 5
+\BOOKMARK [1][-]{section.6}{Graph argumentation as the source of reasons}{}% 6
+\BOOKMARK [1][-]{section.7}{Task-aware guidance and delivery policy}{}% 7
+\BOOKMARK [2][-]{subsection.7.1}{MAB: one ranking and a performance gate}{section.7}% 8
+\BOOKMARK [2][-]{subsection.7.2}{TBS: gains, goals and conditional attainment}{section.7}% 9
+\BOOKMARK [2][-]{subsection.7.3}{Scheduling and silence}{section.7}% 10
+\BOOKMARK [1][-]{section.8}{Personalisation from task and interaction behaviour}{}% 11
+\BOOKMARK [2][-]{subsection.8.1}{Task calibration and online observation}{section.8}% 12
+\BOOKMARK [2][-]{subsection.8.2}{Separate direct and Socratic uptake estimates}{section.8}% 13
+\BOOKMARK [2][-]{subsection.8.3}{What the personalised policy changes}{section.8}% 14
+\BOOKMARK [2][-]{subsection.8.4}{Bounded increases when supported need remains}{section.8}% 15
+\BOOKMARK [2][-]{subsection.8.5}{Research assignments and count-matched controls}{section.8}% 16
+\BOOKMARK [2][-]{subsection.8.6}{Participant feedback}{section.8}% 17
+\BOOKMARK [1][-]{section.9}{Language, presentation and validation}{}% 18
+\BOOKMARK [2][-]{subsection.9.1}{Local language with bounded authority}{section.9}% 19
+\BOOKMARK [2][-]{subsection.9.2}{Participant and researcher interfaces}{section.9}% 20
+\BOOKMARK [2][-]{subsection.9.3}{Structural validity and reproducibility}{section.9}% 21
+\BOOKMARK [1][-]{section.10}{Synthetic participants and empirical reconstruction}{}% 22
+\BOOKMARK [2][-]{subsection.10.1}{How synthetic participants process assistance}{section.10}% 23
+\BOOKMARK [1][-]{section.11}{Experimental progression and completed pilots}{}% 24
+\BOOKMARK [2][-]{subsection.11.1}{From matched processing to observed-behaviour delivery}{section.11}% 25
+\BOOKMARK [2][-]{subsection.11.2}{Dedicated bounded-increase TBS experiment}{section.11}% 26
+\BOOKMARK [2][-]{subsection.11.3}{Full-cohort MAB/TBS comparison at receptiveness .6}{section.11}% 27
+\BOOKMARK [2][-]{subsection.11.4}{Paired analysis and visual summaries}{section.11}% 28
+\BOOKMARK [1][-]{section.12}{Implemented stack, verification and remaining work}{}% 29

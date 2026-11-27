@@ -1,5 +1,5 @@
 {
-  "version": "policy-0.7",
+  "version": "policy-0.8",
   "window_trials": 12,
   "min_evidence": 6,
   "threshold": 0.38,
@@ -32,5 +32,15 @@
     "min_remaining": 3,
     "min_gap_points": 20.0,
     "decline_points": 30.0
+  },
+  "proactive": {
+    "enabled": true,
+    "priority_bonus": 0.08,
+    "minimum_uptake_lower": 0.25,
+    "minimum_need_lower": 0.1,
+    "minimum_improvement_lower": 0.025,
+    "cooldown_reduction": 1,
+    "minimum_cooldown": 3,
+    "extra_per_block": 1
   }
 }

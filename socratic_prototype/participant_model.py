@@ -134,6 +134,9 @@ def estimate(session,history):
     person['model_version']=VERSION
     from .personalisation import settings
     person['delivery_settings']=settings(session.get('policy',{}))
+    if session.get('support_configuration'):
+        from .adaptive_support import context
+        person['support_context']=context(session,history)
     person['unknown']=['Intent','Subjective confidence','Trust, comprehension and causal assistance benefit',
         'Overconfidence (confidence not elicited)','Hesitation (response time alone is insufficient)']
     return person

@@ -179,7 +179,12 @@ class GraphPolicyTest(unittest.TestCase):
         s,e=self.mab();_,snap=self.choice(s,e)
         bad=copy.deepcopy(snap);bad['decision']['argument_ids']=['urn:invented']
         with self.assertRaisesRegex(ValidationError,'proof differs'):validate_decision(bad)
-        bad=copy.deepcopy(snap);c=bad['decision']['candidates'][0]
-        target=next(a for a in bad['graph_argumentation']['arguments'] if a['id']==c['supporting_arguments'][0])
-        target['label']='rejected'
-        with self.assertRaisesRegex(ValidationError,'rejected'):validate_decision(bad)
+        # Proof IDs include the random session scope. Check every supporting
+        # proof rather than assuming the first sorted ID is an intervention:
+        # a rejected gate/ranking proof can fail an earlier consistency check.
+        for identifier in snap['decision']['candidates'][0]['supporting_arguments']:
+            with self.subTest(proof=identifier):
+                bad=copy.deepcopy(snap)
+                target=next(a for a in bad['graph_argumentation']['arguments'] if a['id']==identifier)
+                target['label']='rejected'
+                with self.assertRaises(ValidationError):validate_decision(bad)

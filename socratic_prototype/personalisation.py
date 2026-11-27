@@ -5,7 +5,7 @@ from .records import require,fields,number
 import hashlib
 import json
 
-VERSION='observed-personalisation-0.1'
+VERSION='observed-personalisation-0.2'
 DEFAULTS={'min_task_choices':6,'min_informative_exposures':6,'redundancy_probability':.85,
           'low_uptake_upper':.25,'low_uptake_extra_cooldown':3,'uptake_discount_limit':.25}
 
@@ -48,6 +48,7 @@ def assess(task,condition,evaluation,snapshot,candidate):
     """
     common={'version':VERSION,'enabled':False,'relevance_factor':1.,'uptake_factor':1.,
             'redundant':False,'extra_cooldown':0,'argument_ids':[],
+            'proactive':{'qualified':False,'available':False,'priority_bonus':0.,'need':None},
             'reason':'Common delivery defaults; no usable participant forecast.'}
     hook=getattr(get_task(task),'assistance_target',None)
     model=snapshot['participant'].get('online_task',{})
@@ -76,20 +77,27 @@ def assess(task,condition,evaluation,snapshot,candidate):
     redundant=enough and upper<=1-config['redundancy_probability']
     uptake=snapshot['participant']['interaction'][intervention['style']]
     identified=uptake['informative']>=config['min_informative_exposures']
-    # High inferred uptake never earns an automatic personalisation bonus.
+    # Uptake alone never earns a bonus; the separate need check must also pass.
     uptake_factor=1-config['uptake_discount_limit']*(1-min(1.,uptake['interval'][1]/.5)) if identified else 1.
     low=identified and uptake['interval'][1]<=config['low_uptake_upper']
-    return {**common,'enabled':True,'argument_ids':proofs,'relevance_factor':relevance,
+    from .proactive import assess as proactive_assess
+    proactive=proactive_assess(task,evaluation,snapshot,intervention,enough,uptake)
+    if redundant or low:proactive.update(qualified=False,available=False,priority_bonus=0.)
+    result={**common,'proactive':proactive,'enabled':True,'argument_ids':proofs,'relevance_factor':relevance,
             'uptake_factor':uptake_factor,'redundant':redundant,
             'extra_cooldown':config['low_uptake_extra_cooldown'] if low else 0,
             'task_choice_samples':samples,'task_model_sufficient':enough,'response_distance':movement,
             'common_response_distance':reference,'uptake_sufficient':identified,
             'uptake_mean':uptake['mean'],'uptake_interval':uptake['interval'],
             'evidence':sorted(set(model['choice_evidence']+model['outcome_evidence']+uptake['evidence'])),
-            'reason':'Likely redundant under the task model.' if redundant else
+            'reason':'Supported criterion need and style-specific uptake permit a bounded scheduling increase.' if proactive['available'] else
+                     'Likely redundant under the task model.' if redundant else
                      'Low model-based uptake: wait longer for a stronger opportunity.' if low else
                      'Delivery relevance uses conservative response-distance and uptake bounds.',
             'limits':'Conditional on coarse task/processing models; neither acceptance of the argument nor causal assistance benefit.'}
+    if candidate.get('needs_support'):
+        result['needs_support']=candidate['needs_support']
+    return result
 
 
 def project_forecast(add,writer,state,session,snapshot):

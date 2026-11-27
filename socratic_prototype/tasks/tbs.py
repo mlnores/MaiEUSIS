@@ -278,3 +278,19 @@ def comparison_evaluation(env):
 
 def browser_adapter():
     return {'help':'TBS probabilities and possible gains are displayed. The final multiplier applies only after a final-trial win.','script':'task-adapters/tbs.js','title':'Target-Based Sequential (TBS)','start_id':'startTbs','calibration_id':'tbsCalibration'}
+
+
+def delivery_need(evaluation):
+    """Public criterion values for delivery only; never a recommendation warrant."""
+    if evaluation['remaining']==1:
+        # comparison_evaluation can carry already calculated final probabilities.
+        if all('final_trial_target_probability' in o for o in evaluation['options']):
+            values={o['id']:o['final_trial_target_probability'] for o in evaluation['options']}
+        else:
+            values={o['id']:o['probability']*float((evaluation['points']+o['amount'])*evaluation['multiplier']>=evaluation['target'])+
+                    (1-o['probability'])*float(evaluation['points']>=evaluation['target']) for o in evaluation['options']}
+        return {'criterion':'final_target_attainment','unit':'probability','values':values}
+    values={o['id']:o['probability']*o['amount'] for o in evaluation['options']}
+    scale=max(values.values())
+    return {'criterion':'immediate_expected_gain','unit':'fraction_of_best_displayed_EV',
+            'values':{a:v/scale for a,v in values.items()}}
