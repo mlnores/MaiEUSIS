@@ -395,6 +395,48 @@ prefix. The slide claims traceability and reproducibility mechanisms, not a
 completed independent audit of every session or semantic correctness.}
 \end{frame}
 
+\begin{frame}{From observations to justified support}
+\textbf{Both direct and Socratic modes follow the same reasoning pipeline.}
+\gap
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}L{57mm}Y@{}}
+\toprule
+\lead{Stage} & \lead{What happens}\\
+\midrule
+Observe & Record available choices, outcomes, task state and participant
+feedback; respect the public-information boundary.\\
+Estimate & Numerical models estimate rewards, target-attainment probabilities
+and participant tendencies, retaining uncertainty.\\
+Represent & The ontology connects observations, estimates, claims and rules;
+records sources and whether a claim is observed, inferred or contested.\\
+Argue & Explicit rules construct supporting reasons and objections;
+arguments become accepted, rejected or unresolved.\\
+Select and schedule & Choose a permitted intervention; assess relevance,
+estimated uptake and interruption cost before delivery.\\
+\bottomrule
+\end{tabularx}
+\gap
+\smalltext{The ontology structures evidence; numerical models calculate estimates;
+explicit rules justify inferences.}
+\sourceNote{Implementation: docs/graph_argumentation.md;
+socratic_prototype/engine.py, make_snapshot;
+socratic_prototype/argumentation/discovery.py and evaluation.py;
+socratic_prototype/intervention_policy.py, candidates and decide.
+The engine computes task/participant models and annotated claims before
+argument discovery. The ontology supplies a typed RDF representation with
+state, source and uncertainty links; it does not itself calculate Bayesian
+probabilities or discover arbitrary new rules. Locally authored, versioned
+SPARQL schemes construct a bounded argument graph and explicit attacks.
+Grounded evaluation labels the arguments. Only complete reasoning can
+authorize a live candidate; unavailable or limited reasoning stays silent.
+Candidate usefulness and delivery adjustments do not change argument
+acceptance or restore rejected reasons. Direct and Socratic styles share
+this architecture; generic versus personalized conditions determine which
+participant-related reasons are permitted. The assistant receives public task
+events and its own calibration estimates, not private actor parameters,
+hidden reward probabilities or future outcomes.}
+\end{frame}
+
 % Mode comparison and illustrations added from Illustrative interventions.docx.
 \begin{frame}{Direct and Socratic modes}
 \textbf{Both observe} public choices, outcomes and task state; acknowledged
@@ -736,6 +778,52 @@ Responses to AI, receptiveness and guidance-processing rules are additional
 assumptions because the original human trials contained no AI assistance.}
 \end{frame}
 
+\begin{frame}{Parameters in each reconstructed user model}
+The latest switching-content pilot uses \textbf{individual parameter sets},
+with the following counts for each person.
+\gap
+\begingroup
+\colorlet{DirectTint}{MABTint}
+\colorlet{SocraticTint}{TBSTint}
+\examplecolumns{%
+\raggedright
+\lead{MAB H: 10 fitted parameters}
+\gap
+H adds \textbf{choice history} to reward learning.
+\gap
+\textbf{3} for learning from positive/negative feedback and following learned values.\par
+\textbf{3} for repetition/switching, its relation to reward, and sampling history.\par
+\textbf{1} for omissions and \textbf{3} for response times.
+}{%
+\raggedright
+\lead{TBS: 9 fitted parameters}
+\gap
+\textbf{8 choice coefficients:} an intercept plus seven effects for target
+pressure, remaining choices, the final choice, required final gain, previous
+risky choice, whether the previous choice is known, and previous gain.
+\gap
+\textbf{1} for omission probability.
+}
+\endgroup
+\gap
+\smalltext{MAB OH adds two response-state transition parameters: 12 per person,
+plus four shared population parameters. Normalisation statistics, fixed settings
+and assumed receptiveness are outside these individual counts.}
+\sourceNote{Current frozen switching-content inputs and source definitions:
+reconstruction/mab_dynamic.py, COMMON and EXTENSIONS; tasks/tbs_empirical.py,
+FEATURES; empirical/fitting.py; inputs/MAB-H-full.json, MAB-OH-full.json and
+participants.json. H has seven common individual parameters and three history
+coefficients. Its response-time parameters are location, log scale and conflict
+effect. OH adds onset and recovery logits, with four fitted population response-
+state parameters shared across participants. TBS has one intercept and seven
+logistic slopes, plus a separately estimated baseline omission probability.
+Its seven feature means and scales are standardisation statistics, and offer
+sensitivity is a fixed assumption (zero in this pilot), not another fitted
+individual behavioural coefficient. These are generative actor parameters,
+distinct from the assistant's public calibration estimates and the four
+specialisation labels. No one parameter set is shared by an entire profile.}
+\end{frame}
+
 % 9. The limitation explicitly raised by the colleague; no hidden improvement
 % of responsiveness or natural-language understanding in personalized cells.
 \begin{frame}{Simulated responses to guidance}
@@ -803,9 +891,12 @@ The new dynamic MAB reconstruction comparison has not yet run on the full cohort
 \lead{In our simulations, AI support usually improves performance.}
 \gap
 \begin{itemize}
-\item \textbf{This largely validates the task-aware ontological modeling and argumentation.}
 \item Most assisted settings improve average outcomes relative to no assistance,
 although some individuals do worse.
+\begin{itemize}
+\item \textbf{This largely validates the task-aware ontological modeling and argumentation.}
+
+\end{itemize}
 \item Giving more weight to useful guidance often increases its benefit.
 \item Increases are most significant in direct mode, but that may be seen as \underline{the AI assistant entirely replacing} \underline{the human decision making} towards optimal performance in relatively simple games with random variables.
 \end{itemize}
@@ -874,38 +965,23 @@ claim is made that these additions already repair the reconstruction or improve
 personalization.}
 \end{frame}
 
-\begin{frame}{Main current limitations}
-\begin{itemize}
-\item \textbf{Assistance responses are assumed.} Receptiveness and the effects
-of guidance have not been estimated from assisted human behavior.
-\item \textbf{User models preserve only part of the evidence.} A profile label
-does not establish a person's needs, and a good fit need not reproduce fresh behavior.
-\item \textbf{The value of personalization remains mixed.} Content and delivery
-need cleaner separation; immediate gains need not improve the final task outcome.
-\item \textbf{Several human outcomes are outside the simulation.} The actors do
-not interpret wording, and prompt counts do not measure burden, trust or agency.
-\end{itemize}
-\sourceNote{Sources: reports/needs-cohort-60/report.html and its repaired TBS
-content follow-up; docs/empirical\_profiles.md; deployment/mab-dynamic/DESIGN.md.
-The common cohort contains 60 reconstructed actors; the development/evaluation
-subsets are previously examined internal groups. The current full-session arms
-do not implement the clean proposed content-by-delivery-by-style factorial.
-Matched TBS content probes repair opportunity coverage but do not establish an
-aggregate block-attainment advantage for needs targeting. Original actor fits
-and profile classifications do not establish psychological mechanisms, and the
-assumed structured-cue response does not validate human comprehension or uptake.
-The essay's wider claims about responsible judgment and interpretive plurality
-require additional forms of evaluation.}
-\end{frame}
-
 \begin{frame}{Strengthening the proof of concept}
 \begin{enumerate}
-\item \textbf{Check the reconstructed participants.} Compare the eight MAB
+\item \textbf{Refine the reconstructed participants to better reproduce unassisted behavior.} Keep testing MAB
 variants, refine TBS models with uncertain displayed pairs, and test which
 behavioral mechanisms can actually be recovered.
-\item \textbf{Check robustness and interference.} Vary receptiveness and response
-assumptions; examine who improves, who deteriorates and what happens in each task.
-\item \textbf{Ground personalization and intervention policies on ontological modeling and argumentation.} The way to evolve profiles and policies may be highly task-dependent; a generic probabilistic model may be insufficient.
+\item \textbf{Check robustness and interference.} Vary receptiveness and response assumptions; examine who improves, who deteriorates and what happens in each task.
+\item \textbf{Ground personalization and intervention policies on ontological modeling and argumentation, too.} Represent task-specific behavior and its evidence, then combine next-action forecasts with reasons for intervening before a likely poor choice.
+\begin{itemize}
+\item \textbf{Anticipating the next decision.} Combine an \textbf{established user
+profile}, learned across as many observed runs as available, with a \textbf{recent
+observation window} capturing temporary shifts in strategy, switching, response
+times or omissions. Forecast likely actions from both and favor intervention
+when a poor choice is likely, its avoidable cost matters, and guidance justifies
+interruption.\par
+\textbf{Observation only:} use public behavior and separately calibrated
+estimates, never synthetic actor parameters, private values or latent states.
+\end{itemize}
 \end{enumerate}
 \sourceNote{The new MAB reconstruction workflow implements adaptive learning,
 persistent response states and choice-history/exploration terms, with eight
@@ -917,5 +993,37 @@ proposed nine-condition factorial comes from Irena's email and should retain
 an unassisted baseline, common opportunities for content-only contrasts and
 explicit response-model controls. Sensitivity checks and repetitions do not
 identify actual human receptiveness or establish causal profile differences.}
+\sourceNote{New research direction requested by the user. This is a proposal,
+not a claim that an ontology alone predicts actions or establishes error.
+Represent attributed observations, temporal/context relations, provisional
+behavioral hypotheses and defeasible reasons explicitly. A fitted/calibrated
+probabilistic component supplies uncertain next-action distributions using only
+public history and usable calibration information, not the private synthetic
+actor parameters or evaluator-only outcome probabilities. Distinguish an
+established user profile, accumulated over as many prior observed runs as
+available, from a recent observation window for transitional or temporary
+behavior. Retain uncertainty, task/context provenance and recency so that new
+evidence can qualify rather than automatically overwrite long-term tendencies.
+The long-term profile can contain observed performance, continuous scores,
+behavioral summaries and assistant-side estimates learned from accessible data;
+it is not a copy of the generative synthetic actor. Neither historical
+calibration nor online anticipation may read the actor's fitted coefficients,
+private learned values, simulated latent response state, simulator reward
+probabilities, random draws or future outcomes. Any inferred strategy or
+attention state belongs to the assistant's own uncertain observer and must be
+estimated from observable events, such as choices, feedback, response times and
+omissions. Assess choice quality
+against an explicit criterion, such as expected reward for MAB or target
+attainment with the remaining horizon for TBS. Retain uncertainty about values,
+the user's objective and whether switching is justified exploration. Candidate
+intervention priority should account for the probability and magnitude of
+avoidable loss, expected response to support and interruption costs. A forecast
+of a poor action alone does not establish positive intervention value. Consider
+clarification or withholding when evidence is weak. Compare this proposed policy
+with the current evidence-triggered policy on common opportunities, prospective
+prediction/calibration and task-specific benefit/interference. Validate it with
+humans before claiming that it anticipates or prevents their errors.}
 \end{frame}
+
+
 \end{document}

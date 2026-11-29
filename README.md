@@ -816,3 +816,23 @@ snapshot, partial pooling, analytic gradients, preflight gates, checkpointed fit
 a joint sampler and are intentionally not installed into the legacy assistance
 interface. The full-cohort comparison must establish predictive fidelity and
 mechanism recoverability before interpreting the new models or rerunning support.
+
+### Switching-focused content pilot (27 November 2026)
+
+The [new pilot design](deployment/switching-content/DESIGN.md) tests whether a cue
+addressing observed MAB switching adds value at common prompt opportunities.
+Frozen H actors are primary, OH supplies a sensitivity analysis, and the original
+TBS actors remain separate. Each branch receives one cue and then completes the
+task unaided; this isolates content and its downstream consequences without
+changing later prompt delivery. It is not a repeated-assistance policy experiment.
+
+Generic, individual-targeted and untargeted review cues share evidence, accepted
+graph reasons, exposure, receptiveness and total review budget. Targeted focus
+requires both an attributed historical prefix and current public observations;
+the assistant never receives fitted actor coefficients. Response strengths
+include a focus-ignored control and can yield benefit or interference. Direct
+content contrasts and TBS targeted-versus-generic contrasts are structural zeros,
+while assistance-versus-A outcomes are evaluated in both tasks. The
+[compute-01 runbook](deployment/switching-content/RUNBOOK.md) describes a new
+360-package frozen run, development preflight, measured start, 64-worker launch,
+replay verification and export. Previous experiments and actors are preserved.

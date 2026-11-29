@@ -1,0 +1,5 @@
+numpy==2.5.4
+scipy==1.18.1
+rdflib==7.6.0
+pgmpy==1.1.2
+pyshacl==0.40.1

@@ -21,5 +21,14 @@ deployment/mab-dynamic/*
 !deployment/mab-dynamic/*.md
 !deployment/mab-dynamic/*.sh
 !deployment/mab-dynamic/requirements-vm.txt
+!deployment/switching-content/
+deployment/switching-content/*
+!deployment/switching-content/*.py
+!deployment/switching-content/*.md
+!deployment/switching-content/*.sh
+!deployment/switching-content/requirements-vm.txt
+switching-content-received/
+switching-content-results.tar.gz
+switching-content-results.tar.gz.sha256
 tbs-content-coverage-results/
 tmp/

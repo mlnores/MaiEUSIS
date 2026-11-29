@@ -1,2 +1,2 @@
 \beamer@sectionintoc {1}{Our prototype}{9}{0}{1}
-\beamer@sectionintoc {2}{Some early findings}{22}{0}{2}
+\beamer@sectionintoc {2}{Some early findings}{24}{0}{2}
