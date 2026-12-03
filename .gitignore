@@ -110,3 +110,23 @@ switching-content-results.tar.gz
 switching-content-results.tar.gz.sha256
 tbs-content-coverage-results/
 tmp/
+
+# Keep pilot code and protocols in Git, with generated data and runs excluded.
+!deployment/dual-participant-support/
+deployment/dual-participant-support/*
+!deployment/dual-participant-support/*.py
+!deployment/dual-participant-support/*.md
+!deployment/dual-participant-support/*.sh
+!deployment/dual-participant-support/requirements-vm.txt
+!deployment/participant-reconsideration/
+deployment/participant-reconsideration/*
+!deployment/participant-reconsideration/*.py
+!deployment/participant-reconsideration/*.md
+!deployment/participant-reconsideration/*.sh
+!deployment/participant-reconsideration/requirements-vm.txt
+!deployment/proactive-style-pilot/
+deployment/proactive-style-pilot/*
+!deployment/proactive-style-pilot/*.py
+!deployment/proactive-style-pilot/*.md
+!deployment/proactive-style-pilot/*.sh
+!deployment/proactive-style-pilot/requirements-vm.txt
