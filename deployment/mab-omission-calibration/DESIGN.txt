@@ -1,0 +1,79 @@
+MAB shared omission calibration: frozen follow-up, 1 December 2026
+
+Motivation: a post-hoc identity in the preceding verified common-60 study split
+the +181.615 late value statistic into +98.911 for responded choices and +82.704
+for omission calibration. The present comparison prospectively freezes the
+following numerical procedure within this already examined cohort. It is not
+independent human validation and cannot establish a causal human mechanism.
+
+Common 60, same E002/E003 exclusions. Three conditions: archived H; a dedicated
+constant omission refit; and a shared time-varying omission refit. Only omission
+parameters change. All other H choice and recorded-RT parameters remain frozen
+at the matching verified source cutoff: 100,125,150,175,200. Full-200 fits are
+for reconstruction/generation only, never observed future forecasts.
+
+logit P(timeout_i,t)=a_i + b*((t-1)/199-.5). Known task length fixes the scale.
+One b is shared by the cohort; it is not 60 separately estimated slopes.
+Prior b~N(0,2^2), bounds [-8,8], with both signs allowed. Individual intercepts
+have the original bounds [-10,-.05] and prior SD 1. The source prefix-only base
+logit((misses+.5)/(trials+1)) is retained. Two pooled-intercept location updates
+(sum individual intercepts + base)/(N+1), three fitting rounds. The global
+slope prior stays centered at zero and is not empirically recentered.
+
+At each fixed prior this is a strictly convex logistic head. Solve individual
+bounded roots by 70 vectorized bisections; solve the monotone shared profile
+derivative by Brent's method on [-8,8], xtol1e-11/rtol1e-12/maxiter100. Check
+projected gradients <1e-7 and an independent scalar NLL on every round. No
+empirical result triggers new starts, altered bounds or participant exclusions.
+Independent joint optimization and finite differences are checked in tests.
+The constant refit exposes differences from the old full-model optimizer.
+
+Primary train 1-150/forecast 151-200 and four separate nonoverlapping next-25
+rolling folds after 100,125,150,175. Primary and rolling overlap each other.
+Primary endpoints: omission NLL/Brier, expected versus observed timeout count,
+omission contribution to conditional value bias, total signed/absolute value
+error. Choice/Brier/RT losses and responded-choice value component must stay
+exactly invariant on the same actual history. Participant-first averages and
+20,000 fixed-head paired bootstrap draws, seed 20261201, are exploratory.
+
+Shared-parameter uncertainty: 256 participant cluster bootstrap refits of the
+1-150 omission data, including duplicated people as resampled clusters. Refit
+intercepts, pooled location and shared slope. No suffix observations enter
+these refits or their next-50 expected-count predictions. This conditions on
+the frozen H choice/RT policies and is not a full-policy bootstrap.
+
+Fresh reconstruction: 256 full tasks per person/condition, 46,080 sessions.
+Same original task/reversal/reward law and matched keyed random streams. Save
+all choice/reward/RT/mask arrays and hashes, check four full scalar paths per
+person/condition, and exactly reproduce every archived H source fresh array.
+First 64 runs support eight 25-trial window summaries. Changes in sampled
+omissions legitimately change later learning and choices. Historical timing
+availability masks and the original conditional lognormal RT model are retained.
+No RT exceeding a deadline is automatically counted as an extra timeout.
+
+Recovery: 64 full cohorts for each of four generating families: constant H,
+shared b=-2, shared b=+2, and the empirical full-200 shared head. Known signed
+generators shift each individual's intercept to preserve its full-H expected
+total timeout count, using a monotone solve. Both signs remain comparably sparse.
+Empirical generator uses its fitted intercepts/slope. All families use the same
+per-person/repeat noise. Fixed full-H choice/RT point estimates generate the
+15,360 full recovery sessions. Refit constant and shared omission heads through
+150, forecast 151-200, and compare with known-process forecasts only for these
+synthetic data. Report shared-slope bias/RMSE/sign, future probability RMSE,
+future timeout NLL/calibration, and constant-null spurious time effects. Whole
+cohorts, rather than individual trials or repeated copies of people, are units
+for conditional recovery references. This is omission-head recovery, not
+recovery of the complete H policy-estimation procedure.
+
+Five empirical fit jobs + sixty evaluation jobs + four recovery-array jobs +
+256 recovery refit jobs + 256 cluster-bootstrap jobs = 581 checkpoints.
+778 head-fitting procedures, three rounds each = 2334 cohort optimization
+rounds, with 140,040 individual-intercept solution records (not independent
+participants). Engineering uses four fixed development fixtures, four fresh
+runs, two recovery cohorts/family and four bootstrap refits: 25 checkpoints.
+
+Completed sources are read-only and hash checked. All heads, forecasts, full
+arrays/hashes, source projections, synthetic and bootstrap refits and aggregates
+must replay exactly before complete/verified status. No assistance study or
+actor promotion is authorized by this protocol. The shared linear time form,
+sparse-event prior and point-estimate/task/timing assumptions are limitations.

@@ -1,0 +1,90 @@
+MAB SET EPISODE DURATION AND MEMBER CREDIT, 2 DECEMBER 2026
+
+Frozen comparison authorised after the set-persistence experiment: preserve H
+as reference and compare archived current_streak, duration, duration_streak and
+duration_member. Main questions: does outcome-run information add beyond set
+episode duration, and does member-specific reinforcement improve on set-wide?
+Do not select a candidate using only the desired Dual-minus-Low score gap.
+No live actors, assistance policy, original task or earlier studies are changed.
+
+Retain the source sets:1/2/3 most-recent-distinct options within20 preceding trial
+positions and a contiguous eligible-response episode. Sets are unordered/nested
+and frozen before each choice. Zero reward resets reward runs but not the set.
+Timeout, unknown or choice/model-ineligible response clears all episode memory.
+Member expiry or an outside choice can change membership and start a new episode.
+
+Episode age is the number of eligible choices since this exact set formed,
+including the formation trial, regardless of reward. Increment only while its
+membership remains unchanged; neutral and negative outcomes do not reset age.
+An unavailable set has age0. Use fixed age bins1,2,3,4-7,8-15,16+; age1 is the
+reference. Per set, five nonreference age indicators plus membership provide
+a flexible duration control, rather than forcing a linear age effect.
+
+duration:3 membership +15 age coefficients=18 residual coefficients.
+duration_streak:duration +18 sign/run coefficients=36. Set-level reward runs
+are identical to the archived model: consecutive equal-sign outcomes across
+members, capped at3; neutral resets the set run.
+duration_member:duration +18 member-sign/run coefficients=36. For each member
+inside each unchanged set keep its own consecutive outcome run on that member's
+visits, capped at3. Another member's outcome does not reset it; its own opposite
+sign starts a new run, its own zero resets it. Set change clears all member runs
+then counts the formation-trial feedback on the chosen member. Coefficients
+affect only the member with that run, not every option in the set. This changes
+both the memory unit and credit location; it is not a pure causal identification
+of credit location. For singleton sets the member and set runs must coincide.
+
+All policies add signed residual features to fixed H log probabilities in one
+six-option softmax. H and archived current_streak retain source fits exactly.
+Zero new coefficients nest H; zero age coefficients embed current_streak in
+duration_streak; zero outcome coefficients nest duration in either36-parameter
+family. No monotonic win-stay/lose-shift or duration effect is forced.
+
+For new variants keep the same prior SDs .5 pooled/.25 individual and bounds
+[-3,3] as the source set experiment. Five whole-person folds:48 training people,
+12 held out. At each cutoff pool new coefficients from training48 prefixes with
+fixed matching H offsets; adapt target coefficients from its own prefix only.
+Original H/timeout heads and archived current_streak are copied from verified
+source receipts, with no refits or changed hyperparameters. No demographic or
+profile-label predictors. Source training offsets are in-sample within the
+training prefix; fold exclusion and next-block targets prevent target leakage.
+
+Use the protected source strictly convex choice NLL plus quadratic prior fitter:
+one prior-mean start, L-BFGS-B max1000/ftol1e-13, convergence/gradient rescue
+max3000/ftol1e-15, at most50 bounded Newton polishing steps. Require projected
+gradient <=1e-5. Record numerical rescue/bounds; do not rescue on effect size.
+Timing follows new choice entropy with frozen H nuisance parameters; new terms
+fit choice only. Shared-time omission heads and matched draws fixed throughout.
+
+Cutoffs25/50/75/100/125/150/175/200. Primary forecast151-200 using prefix150;
+rolling next25 forecasts cover26-200. All target fit inputs are sliced before
+feature construction; current feedback enters only after its own prediction.
+Full-history reconstruction and raw cell tables are separately labelled.
+Report choice NLL/Brier, RT/omission/value diagnostics, all18 source outcome
+cells and18 duration cells with opportunities/participant coverage/uncertainty.
+Descriptive duration/streak associations are not causal reward effects.
+
+Fresh reconstruction:256 matched full200-trial tasks/person/condition=76800
+condition trajectories. All states start empty and evolve only from their own
+generated feedback. Do not inject empirical future or group targets. Preserve
+source H/current_streak choice/reward/RT/mask/set/run arrays exactly. Save also
+pre-choice episode ages and per-member runs; scalar and vector implementations
+must match. Report full-score/behaviour MAE and Dual-minus-Low gap separately.
+
+Scientific scope40 fold/cutoff jobs (120 new pooled fits),60 target jobs (1440
+new individual fits)=100 checkpoints. H/current_streak are source reuse, not new
+fits. Engineering uses cutoffs25/150/200, four fixed development targets and four
+fresh draws:19 jobs,45 pooled/36 individual new fits. Numerical gradients and
+nests, age/reward separation, credit allocation, future-input exclusion and
+full scalar/batch/source paths must pass before scientific freezing.
+All jobs, fits, forecasts/cells, fresh arrays/hashes and aggregates replay exactly
+before complete/verified status. Independent audit reconstructs age/member
+episodes, priors/objectives/optimality, source bindings, probabilities and cells.
+
+Main contrasts:duration_streak minus duration (incremental streak beyond age),
+duration_member minus duration_streak (member versus set package). Also compare
+all new variants with archived current_streak and H. Participant bootstrap20000,
+seed20261201, conditional on fits and exploratory/unadjusted. Primary/rolling
+overlap; cohort previously examined; age-bin/credit definitions are authored
+restrictions, not a test of every duration or memory representation. Fixed H
+and population uncertainty are not propagated. No actor promotion or independent
+human/assistance claim follows automatically from a lower loss or changed gap.

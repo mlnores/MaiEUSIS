@@ -1,0 +1,87 @@
+Repeated generic versus individually targeted Socratic review
+
+This is a new conditional simulation over both full tasks for the retained 60
+people. Each condition is a complete sequential session. Earlier support changes
+choices and feedback, which enter subsequent actor updates and later review
+decisions. No effects from isolated single-cue continuations are added together.
+
+Actors and sources
+Primary MAB: frozen H full-history reconstruction from fidelity v2.
+MAB sensitivity: OH, reported separately.
+Primary TBS: frozen goal_previous_gain/state_ridge10 research candidate.
+TBS sensitivity: legacy, reported separately.
+Six paired repetitions per person share the task/choice/outcome random streams
+across arms and actor sensitivities. These repetitions are not new people.
+
+Common delivery policy
+All supported arms receive ten reviews at fixed 10%,20%,...,100% preparation
+points: MAB 20,40,...,200; TBS 19,38,58,77,96,115,134,154,173,192. No performance,
+forecast-risk, personalization or arm-specific gate changes timing or dose.
+Unassisted A receives no reviews. A is independently checked against the original
+unassisted sampler. This scheduled-review policy does not invoke or override the
+old native deficit/delivery gate; its RDF dossiers record public review grounds.
+
+Arms
+generic: spread a fixed review coefficient budget over three public signals.
+targeted: allocate that same budget to an individually selected focus, with a
+balanced generic fallback when the public evidence does not justify a focus.
+untargeted: choose a focus using a frozen outcome-independent key.
+focus_ignored: display targeted wording but execute the generic review response.
+history_shuffled: target with another person's attributed historical prefix,
+assigned by a fixed rotation, while retaining the actual current public history.
+
+Targeting boundary
+The selector sees only the first 150 historical MAB or 128 historical TBS trials,
+the arm's current observed prefix, and currently visible task options. It never
+sees actor coefficients, private learned values, profile labels, hidden reward
+probabilities, latent states or future outcomes. Task-specific histories stay
+separate. MAB focuses require both historical and recent switching evidence and
+current public reward estimates. TBS focus uses a person-specific contextual
+forecast against an explicitly normative target-attainment criterion. Historical
+offers remain missing; future offers are integrated under the public task law.
+
+Declared response assumption
+At a review, full-action-space preferences are reweighted by exp(kappa * signal)
+and mixed with the baseline distribution using receptiveness .6 and kappa .5.
+Both are fixed, common across people and arms, and are not estimated human cue
+responses. Generic coefficients sum to the same total budget as a focused cue.
+Signals retain bounded public magnitudes; identical two-choice rankings are not
+automatically normalized to identical responses. Omissions, actor parameters,
+task rewards and learning coefficients are unchanged. Ordinary task learning and
+feedback carry effects forward; persistent reflective learning is not modeled.
+
+Response scenarios and exact controls
+review: execute the declared bounded review.
+misdirected: reverse the evidence signal; an assumption stress test.
+ignored: execute no response; every complete trajectory must exactly match A.
+focus_ignored must exactly match generic in every scenario. Supported arms must
+retain the same ten delivery indices. Reading time, fatigue and physical deadline
+effects are not modeled. MAB timing follows its recorded-time model and TBS uses
+placeholder times.
+
+Primary analysis
+Compare targeted minus generic final MAB points and TBS attained-target fraction
+(24 blocks). Also report assistance minus A, targeted minus untargeted, targeted
+minus focus_ignored, and targeted minus shuffled history. Average repetitions
+within person, then people equally; bootstrap the 60 people, not prompts or
+repetitions. Report harm/help and all four historical profiles, without using
+profiles to select cues. Keep task units and actor sensitivities separate.
+Focus and attribution coverage can be zero and must be reported as such.
+
+Engineering and freezing
+Four development fixtures cover qualifying and fallback historical cases, chosen
+without treatment-outcome inspection. Preflight requires an active targeted versus
+generic response contrast in each primary task, exact controls and equal delivery.
+The first engineering pass identified nonqualifying fixtures and a two-choice
+normalization degeneracy. Both were corrected before scientific freezing, using
+historical coverage and response activation rather than favourable task effects.
+Input, code, package and manifest hashes prevent changed resumes. Full verification
+replays every trajectory, response, question, public dossier and aggregation.
+
+Interpretation
+Results describe this authored response mechanism under the frozen actors. The
+source people, actor choices and target-selection ideas have already been examined.
+The TBS candidate has internal validation only. Assisted states can differ from
+its unassisted training states. Neither simulated gains nor targeted-versus-generic
+differences establish human efficacy or a personalization benefit without the
+specificity controls. Existing studies and active application actors are preserved.

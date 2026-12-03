@@ -1,0 +1,74 @@
+MAB TASK-STRUCTURED BELIEF/LEARNING TEST, 2 DECEMBER 2026
+
+Frozen question: does a learned reward-value signal with colour-coupled change
+beliefs improve future choice prediction AND complete-task reconstruction?
+Compare H, arm_belief and colour_belief on the common 60 people. No demographics,
+profile labels, desired score gaps or realised hidden reversals enter fitting.
+
+The protocol-conditioned inductive bias is the supplied task's stable first 50
+trials followed by gain/zero probability swaps with blue hazard 1/16 and red
+hazard 1/4. These fixed hazards and the phase boundary are model assumptions,
+not evidence that participants knew them. Loss probability is unchanged by a
+swap. The actor never receives the actual simulator parity or initial payoff
+probabilities. Displayed blue/red reward magnitudes are known (100/200 points).
+
+For each arm, start gain/zero/loss counts at (1,1,1). Before each of the first
+50 choices, predict using its current Dirichlet mean. Add only eligible chosen
+feedback to those counts; timeouts supply no payoff evidence. At the end of
+trial 50, freeze these learned emission templates. Later trials maintain parity
+beliefs: six independent option states in arm_belief, or two shared colour
+states in colour_belief. Before each choice apply the declared hazard; after
+feedback update only the chosen option/colour by Bayes' rule. A loss leaves
+parity unchanged relative to the predicted prior. Shared colour beliefs can
+therefore transfer evidence to unchosen same-colour options, but cannot update
+an option's payoff template from privileged probabilities or future outcomes.
+
+Expected reward /100 forms one additional choice-logit feature. Its coefficient
+has signed bounds [-4,4], zero-centred SD-1 prior; either sign is allowed.
+H plus coefficient zero is exactly the original H policy. Refitting allows
+all original ten H parameters plus that coefficient, with existing bounds and
+SDs. RT depends on the resulting choice entropy using the existing lognormal
+head. The separately improved shared-time omission head is identical across
+conditions; its source intercept/slope is frozen at each matching prefix.
+The independently fitted constant omission nuisance parameter in the H joint
+objective is retained for exact model nesting but never replaces that head.
+
+Use the verified demographic-study participant-heldout pooled H priors and
+five folds. Every target-fold person is excluded from all population priors
+and omission-slope training. Test-person priors contain only those fixed H
+means and the new zero mean; no candidate-specific population refits or tuned
+hyperparameters. Individual fits read only that person's prefix. Three starts:
+source prefix H fit, and two shared seeded prior perturbations; H coordinates
+and budgets are matched across models. L-BFGS-B 500 iterations, convergence-
+only rescue to 2000 if no start succeeds. No effect-size-triggered rescue.
+
+Prefixes 100/125/150/175/200. Primary forecast 151-200 after fitting through
+150. Four disjoint next-25 rolling forecasts cover 101-200, separately reported
+because they overlap the primary scope. Choice NLL/Brier are policy outcomes;
+RT, omissions and conditional expected-value components remain separate.
+Arm-versus-colour comparison isolates evidence sharing with the same one extra
+coefficient. Frozen H comparison tests the whole added belief-value mechanism.
+
+Full-history individual refits generate 256 matched fresh 200-trial tasks per
+person/condition: 46080 sessions. Learned templates and beliefs start afresh
+inside each generated trajectory; no historical template or future real
+feedback is injected. Original task law, scalar random keys and historical
+RT-availability mask are retained. Measure individual mean-score MAE, behaviour
+errors and Dual-minus-Low gap without optimizing any of them. These full-history
+reconstructions are not future forecasts or new human participants.
+
+Five folds/60 independent participant jobs contain 900 individual fitting
+procedures. Four fixed development fixtures, four fresh runs, form engineering
+mode (60 fits/48 full tasks). All scalar probabilities/RT predictions are
+checked against independently updated belief states; numerical gradients and
+zero-coefficient H nesting are tested. Full array/scalar paths and all jobs,
+fits and aggregates must replay exactly before complete/verified status.
+Independent audit verifies folds, priors, objectives, future losses, learned
+templates and fresh scores/hashes. No assistance pilot or actor promotion.
+
+Uncertainty: 20000 paired participant bootstrap resamples, fixed seed 20261201,
+conditional on fitted models. Report internal exploratory/unadjusted intervals,
+not causal or independent-population evidence. Full fresh cohort intervals
+measure conditional simulation noise only. The first-50 template freeze and
+known transition law are specific restrictions, not a general test of every
+belief learner. Existing studies are preserved unchanged.

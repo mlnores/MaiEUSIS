@@ -1,0 +1,99 @@
+H fitting objective comparison, 30 November 2026
+
+Question
+Does fitting choices alone improve H's prospective choice prediction and late-
+session choice-value calibration relative to joint choice/recorded-RT fitting?
+This is a controlled internal comparison on the common 60 previously examined
+people. No score targets, profile predictors, assistance or actor promotion.
+
+Conditions
+source_joint: original fully verified H parameters and saved simulations.
+joint_refit: optimize six policy parameters with choice plus recorded-RT loss.
+choice_only: optimize the same six parameters with choice loss only.
+Policy parameters: positive/negative learning-rate logits, log choice sensitivity,
+repetition, reward-modulated repetition, and discounted-count exploration.
+
+Within each participant and fit role, both refits retain exactly the original
+joint fit's omission logit, RT location, log RT scale and RT conflict coefficient.
+Use the same original joint-derived prior means and scales, bounds and starts.
+Thus the primary choice_only minus joint_refit contrast changes RT weight 1 to 0
+conditional on common priors/nuisances. This is not a separately repooled choice-
+only pipeline. If no benefit is found, it does not rule out other prior or
+nuisance-estimation procedures. source_joint remains a distinct reference so
+optimization changes are not mislabelled as objective effects.
+
+Fit protocol
+Train on trials 1-150 and score 151-200; full-history fitting is a separate
+reconstruction role and never supplies prospective prediction. Source training
+prior and nuisance estimates were computed using fitting prefixes only.
+Each refit uses three identical starting vectors across objectives: the source
+policy parameters, the common prior, and a deterministic .35-scale perturbation
+of that prior, clipped to bounds. L-BFGS-B: 500 iterations, ftol 1e-12, gtol 1e-7,
+maxls 40. Choose the lowest converged objective; reject failure to converge or
+an objective worse than the source initialization. Retain all convergence and
+boundary diagnostics. Seeds depend on identity and role, never objective.
+No prior repooling, model-family changes or outcome-driven hyperparameter tuning.
+
+Implementation checks
+An H-specific vectorized likelihood differentiates the six policy parameters.
+Check its full probability matrix, choice/RT likelihood components and joint
+gradient against the archived runtime at every source and fitted point. Check
+both objectives by independent finite differences. A choice-only objective must
+be invariant to recorded RT. Fitting projects the prefix before reading rows;
+poisoned future observations must not change a fitted result. Preserve nuisance
+parameters exactly. No changes to existing runtime files or completed studies.
+
+Evaluation
+Primary: participant-mean held-out choice log loss (lower improves).
+Also: multiclass Brier score, held-out RT loss, signed accumulated choice-value
+residual and its participant-level absolute error over trials 151-200.
+The value residual is observed action expected reward minus model expected reward
+on the SAME observed prefix, with reward probabilities inferred before the trial
+by the audited exact four-state environment filter. It includes omission status.
+Do not use the current gain or future states to compute choice values. A reduced
+signed bias alone can conceal worse individual calibration; retain absolute
+errors and person-level harm/help. Compare all four original profiles as reports.
+
+Full-history fresh reconstruction: 256 matched full 200-trial sessions per
+person/condition, with existing source task, choice, omission, outcome and timing
+streams. Reuse fully verified source_joint draws. Generate and hash every new
+joint_refit/choice_only path; derive eight 25-trial windows from the first 64.
+Preserve the source empirical RT-availability mask for this reconstruction
+comparison. Report score distributions, observed-score errors beside conditional
+model-noise references, switching, post-gain staying, omissions and red choices.
+Report Dual-minus-Low gaps descriptively; neither gap nor score enters fitting.
+
+Held-out continuations: reuse the verified discrepancy study's anchors 151,161,
+176 and horizons 1/5/10/25/50 where available. Generate 128 branches per anchor
+for the new fits using the SAME streams and exact prefix-conditional environment
+distribution. Retain the prior fully verified source_joint branches. Only actual
+earlier feedback initializes a branch. Future RT availability uses the training
+prefix missing fraction, not actual future recording availability. Endpoint
+mixtures weight by response probability. Retain expected feedback-conditioning
+advantages calibrated through leave-one-out synthetic forecasts. Report free
+and conditioned absolute losses, excess gap and score calibration. One-step
+free/conditioned equality is enforced. A smaller gap alone does not choose a fit.
+
+Analysis, freezing and verification
+Average draws/anchors within participant, then participants equally. Compare
+choice_only-joint_refit (primary), choice_only-source_joint and joint_refit-
+source_joint. Bootstrap participants 20,000 times with seed 20261130; retain
+individual gains/harms and signed versus absolute error distinctions.
+All intervals are exploratory and omit fitting, shared-prior, model-selection
+and task-version uncertainty. Existing cohort and original profile solution
+have already been examined; no external or new-human validation is supplied.
+
+Engineering: four development fixtures, one per profile; same fitting procedure,
+four fresh draws, four window draws and 16 continuation branches. Scientific:
+all 60, 256 fresh draws, 64 window draws, 128 branches. Four workers with one
+numerical thread each. Freeze code, runtime, dependencies, inputs and protocol;
+reject changed resumes. Replay all NEW fits, predictions and generated paths,
+source projection checks and final aggregation before verified completion.
+Source baseline data remain backed by the prior full numerical verifications.
+
+Decision
+Assess prospective losses, signed and absolute value calibration, behavioural
+errors and outcome distributions coherently. Improved raw score matching or a
+restored original ranking alone is insufficient. A loss/RT tradeoff is evidence
+about the fitting procedure, not an identified human mechanism. Keep the
+resulting candidates as research fits; make no automatic production replacement.

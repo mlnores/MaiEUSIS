@@ -1,0 +1,70 @@
+Demographic-conditioned profile test, frozen 2 December 2026
+
+Question: do age/recorded Sex improve replication of the retained 60 people's
+MAB/TBS runs, beyond the same population-only priors and original references?
+Both tasks are tested. This is exploratory internal validation after examining
+the original cohort; no demographic coefficient is a causal explanation.
+
+Inputs: audited demographics, original 60 actors/histories, verified MAB H with
+shared time-varying omissions and verified TBS previous-gain/state-ridge10.
+Age is continuous, centered within training people, per ten years. Recorded
+Sex is f=1/m=0, centered within training people. Five deterministic sex-balanced
+participant folds exclude the whole test fold from population fitting, prior
+regression, centering and omission-coefficient estimation. Test participants
+may supply only their own past prefixes for individual adaptation.
+
+Conditions: reference, pooled (no demographics), age, sex, both, shuffled.
+Reference is the existing all-60-prefix MAB model or individually fitted TBS
+candidate; only pooled/age/sex/both/shuffled form the participant-heldout test.
+Shuffled jointly permutes age/Sex using a fixed hashed ring derangement across
+people, preserving joint demographics. This single diagnostic is not a formal
+permutation test. Original profile labels and SSF/AE groups are not predictors.
+
+For each fold/prefix, fit original H to training people with original bounds,
+prior scales, two population updates, three starts/500 iterations and the
+existing convergence-only rescue. In units of each original prior SD, regress
+the nine non-omission parameter estimates around their pooled prior on the
+selected centered demographics, ridge penalty 10. The resulting bounded prior
+mean adapts each heldout person using that person's prefix. No prior width or
+hyperparameter is tuned to test loss or full-score ordering.
+
+MAB omissions are fit separately: individual intercept SD 1 and two population
+updates, plus shared time coefficient SD 2 and signed age/Sex time modifiers SD
+1. Shared bounds [-8,8], modifier bounds [-4,4]. Progress=(trial-1)/199-.5.
+Use the existing exact intercept roots and a convex profiled coefficient fit,
+three starts/500 iterations. Projected coefficient gradients must be <2e-5.
+Heldout-person omission intercepts adapt only to their prefix with the frozen
+training prior and demographic time slope. No current/future RT enters timeout
+predictions, and this remains a Bernoulli model rather than a physical deadline.
+
+TBS training-person parameters use the existing independent state-ridge10 fits.
+Learn pooled/conditional priors in their original participant-specific feature
+standardization, with original prior widths (including the .001 intercept and
+state penalties 10). Refit each heldout person in that person's prefix-only
+standardization with the new prior mean and original three starts/1500 budget.
+Offers remain latent, uniform over the supplied eight pairs; observed current
+gain constrains training likelihood only, never current-choice prediction.
+These standardized prior associations are not unbiased cognitive coefficients.
+
+Cutoffs: MAB 100,125,150,175,200; TBS 64,96,128,160,192. Next-25 MAB and next-32
+TBS rolling blocks do not overlap within each series. Primary MAB 150-to-200
+and TBS 128-to-192 are reported separately because they overlap rolling data.
+Choice NLL/Brier are primary policy outcomes; separate RT, omission and value
+components prevent timing gains from being mislabeled choice improvements.
+Paired participant bootstrap intervals use 20,000 resamples/seed20261201,
+conditional on fitted fold models, excluding fitting/model-selection uncertainty.
+
+Full-history test-person refits produce 256 matched fresh tasks per person,
+task and condition: 184,320 full tasks. Population priors still exclude the
+target fold. Full reconstruction is not heldout future prediction. Save all
+arrays/hashes, and check full scalar source paths against both task samplers.
+MAB task law/RT masks and TBS displayed-offer/target/multiplier law are unchanged.
+No assistance pilot is run and no demographic response stereotypes are imposed.
+
+Scientific checkpoints: 60 independent TBS point-fit jobs; 25 training jobs
+per task (five folds/five prefixes); 60 test-person jobs per task = 230 jobs.
+Engineering: four fixed development fixtures, two folds and four fresh runs,
+32 checkpoints. Full fitting/forecast/simulation/aggregate replay is mandatory.
+Prior completed studies and source workbooks are never modified. No actor is
+automatically promoted; a demographic-conditioned profile must improve future
+prediction and reconstruction before being treated as an advance in fidelity.

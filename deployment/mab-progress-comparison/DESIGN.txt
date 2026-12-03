@@ -1,0 +1,70 @@
+MAB progress/pooling comparison, frozen 1 December 2026
+
+Question: Does a minimal change in choice sensitivity account for the late
+conditional expected-value discrepancy, compared with weaker pooling and a
+timing trend? This is internal exploratory evaluation, not independent human
+validation or an assistance trial. Profile ordering is never optimized.
+
+Common 60 participants, source exclusions E002/E003 unchanged. Five candidates:
+H; weak_H (double prior SD for six policy coefficients only); choice_trend;
+rt_trend; both_trends. Weak H retains all original nuisance prior SDs. Every
+model estimates all original ten H parameters. No attention extensions.
+
+Public progress s(t)=(t-1)/199-.5; full task length 200 is known in advance.
+log beta(t)=log beta0+gamma*s(t). Recorded log-RT location(t)=location0+
+rt_conflict*(choice entropy-.5)+eta*s(t). Extra coefficients gamma/eta have
+initial shared mean zero, SD .5, bounds [-2,2]. Both signs are permitted.
+No RT-to-deadline omission mechanism is added. RT trends can change policy
+parameter estimates through joint fitting, even though a fixed RT trend does
+not directly change the choice process. No future observations normalize s.
+
+Original prior scales/bounds for all ten H parameters, original population
+location update (sum individual estimates + base mean)/(N+1), two updates and
+three fitting rounds. Extra-coefficient locations update by the same rule.
+Three L-BFGS-B starts, 500 iterations, ftol1e-10, gtol1e-5, maxls30; if none
+converges, rerun the same starts at 2000/maxls60 and record the rescue. Same
+base-parameter start noise across candidates, independently keyed extra noise.
+No empirical outcome triggers extra starts or exclusions. Gradient/scalar
+projection checks on every fit. Same source seed rules at cutoffs 150/200.
+
+Fit each whole cohort through 100,125,150,175,200, with no suffix read by fits
+or pooled-prior initialization. Four disjoint next-25 conditional forecasts
+cover 101-200. Average folds within person before participant bootstrap.
+Report original 150-to-200 evaluation separately; it overlaps rolling data.
+Primary choice NLL and Brier; separately report recorded RT NLL, joint NLL,
+signed conditional expected-value residual and absolute participant residual.
+20,000 paired participant bootstrap resamples, seed 20261201. Comparisons:
+each candidate vs H; choice vs RT; both vs choice; both vs RT. No multiplicity
+adjustment, independent validation, or shared-fitting uncertainty claimed.
+
+Full-200 fits reconstruct 256 fresh complete tasks per participant/candidate,
+using common keyed randomness and exact audited swap/reward law. Preserve
+historical RT-availability masks. Save every choice/reward/RT/mask array and
+trajectory hash, compare four predetermined full paths with the independent
+scalar runtime, and replay every array bit exactly. First 64 draws support
+eight 25-trial window summaries. Reconstruction is separate from forecasting.
+
+Recovery: four generating structures (H, choice, RT, both), two regimes and
+two whole-cohort replicates/regime/structure = 16 cohorts, 960 full sessions.
+Empirical regime uses corresponding full-fit parameters; fixed-signal regime
+uses full-fit H base parameters and signed .75 coefficients. Sign assignment
+is independently hashed/balanced across all 60 for each coefficient, constant
+across repeats, with no profile labels. Same noise across structures. Refit
+all five candidates on trials 1-150 and evaluate 151-200. Report selection
+confusion separately by choice and joint NLL, merging H/weak_H as static family.
+Assess parameter recovery and cross-contamination in both-trends fits, average
+repeat estimates within person before correlation/RMSE. No binomial inference
+from repeated datasets. Weak H is a fitting procedure, not a fifth mechanism.
+
+Engineering scope: four fixed development fixtures (one/profile), four fresh
+draws and one recovery replicate per regime/structure. Engineering verifies
+plumbing only; it cannot change the above scientific settings based on effects.
+Full scope: 4,500 empirical fits + 14,400 recovery fits = 18,900 unique fits,
+excluding full replay. Five scope jobs, sixty evaluation jobs, sixteen recovery
+jobs = 81 checkpoints. Completed-study sources are read-only and hash checked.
+Completion requires all 81 jobs and aggregate to replay exactly before sealing.
+
+Limits: conditional point-estimate recovery and task/RT law; historical hidden
+swap paths unavailable; linear trends describe rather than identify a mechanism;
+finite optimization does not establish global optima; same examined people;
+raw score-gap plausibility and conditional choice/value calibration are distinct.

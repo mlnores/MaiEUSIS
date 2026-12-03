@@ -1,0 +1,96 @@
+MAB COMBINED ACTOR, 2 DECEMBER 2026
+
+Authorised test of combining demographic, learned-belief and window-observer
+components on the retained duration_member policy. No promise that separate
+gains add; preserve all earlier studies and application actors unchanged.
+
+Use common60, the source five whole-person folds and source matching seeds.
+Factorial eight member-based conditions cross D/B/W on/off:
+member, demo, belief, window, demo_belief, demo_window, belief_window, combined.
+D means age/recorded-sex conditioned H policy/RT priors; B means learned colour
+belief value; W means bounded correction only26-100/151-175 when flagged.
+Also H archived reference, combined_always (same gains, all flagged periods),
+and combined_demo_head (full combined plus demographic omission moderation).
+Primary eight conditions and H/always keep common omission heads/masks, so
+policy demographic effects are separated from response-status effects. The
+head sensitivity uses matched uniforms, not forced identical timeout outcomes.
+No gender identity or causal demographic attribution is inferred.
+
+Use source age/sex ridge10 and H target fits from the verified demographic
+study, matched to source duration H fits/folds. For training48, refit H under
+that fold's age/sex prior regression, learned only from those48. Warm start at
+source pooled H; old three-start500/convergence-only2000 rescue and original
+bounds/SDs retained. All nine non-omission H prior locations shift, clipped to
+original bounds; constant omission nuisance stays source pooled prior. Source
+training demographics and H point fits may be in-sample within the prefix, but
+no person in the target fold enters them. Target demographic H is exact source
+reuse. No new demographic regressions or target-informed centring.
+
+Maintain source recent unordered sets1/2/3,20-position membership history,
+exact-set episode ages1/2/3/4-7/8-15/16+, and member own outcome runs capped3.
+Retain member36 features and SDs .5 pooled/.25 individual, bounds +/-3.
+No outcomes from another member erase its own run; set changes/invalid trials
+reset memory. Feedback updates only after prediction.
+
+Reuse source colour-belief dynamics: learned per-option Dirichlet(1,1,1)
+templates through50, freeze thereafter; blue/red parity hazards1/16 and1/4,
+updates only chosen feedback. No simulator parity or true payoff templates.
+Belief expected reward/100 adds one signed logit term, physical bound +/-4,
+zero prior SD1. For the shared convex fitter represent its feature as4/3 times
+value and coefficient bound +/-3, SD .75. This is equivalent to physical bound
++/-4/SD1. Jointly fit36 member terms plus this value term with H fixed. Unlike
+the earlier belief study, H is not jointly refitted with the new belief term;
+this tests the combined residual representation, not exact summation of old
+belief-fit parameters. At population training use member SD .5, belief SD1;
+at individual adaptation use pooled member36 means/SD .25 and belief mean0/SD1.
+Zero belief/member/correction coefficients nest their component-free policies.
+No monotonicity or desired profile gap is imposed.
+
+For each fold/cutoff, reuse archived pooled member36 fit for D0B0; fit new
+pooled residuals for D1B0,D0B1,D1B1. Then fit matching residuals for all48
+training people, using their own prefixes, to calibrate the observer against
+individually adapted composite policies. Fit shared two-gain observer for each
+of four D/B families with old starts/bounds/SD .5 and budgets. Observe actual
+choice one-hot minus the UNCOrrected composite probability, not H alone; retain
+reward/100 minus pre-feedback H Q. Need8 eligible choices in previous20
+positions and choice-residual L2>=1. Centre reward features; tanh shift bounded
++/-1 per action. Learn generic gains from all flagged training choices, then
+use the same gains for calendar-limited and always-eligible deployment. The
+monitor never feeds corrected predictions into its baseline residual buffer.
+No target future or actual hidden task state enters correction.
+
+Cutoffs100/125/150/175/200, where all verified demographic source fits exist.
+Primary151-200; four next25 rolling forecasts101-200. Report late151-175 and
+outside101-150/176-200 separately. Early26-100 is tested in fresh full tasks
+only, not claimed as a held-out early-window forecast result. Keep this scope
+restriction explicit; do not compare rolling means to prior26-200 means.
+
+Fresh256 matched full200-trial tasks/person/condition:168960 trajectories in
+660 files. H/member source eight arrays must match exactly; passively added
+belief/observer annotations cannot alter reference behaviour. All online states
+start empty, learn from their own generated feedback, and can affect later
+choices. Head sensitivity alone can change common timeout masks. Full scores,
+switching, post-gain stay, colour, RT, omissions and Dual-minus-Low gap are
+separate outcomes; no score/gap/label is a fitting target. Full-history fitted
+reconstruction is distinct from prefix-only future validation.
+
+Scientific25 training+60 evaluation=85 checkpoints. New fits:1200 demographic
+training H,75 pooled residual,4800 training-person residual,100 observer gains,
+900 target residual=7075 fitting procedures. Archived H/member target fits
+and target demographic H fits are reuse, not new fits. Engineering uses
+fold0 only, cutoffs150/200, first three development people in that fold,
+four fresh runs/condition:2 training+3 evaluation=5 jobs,96 H+6 pooled+
+384 training residual+8 gain+18 target=512 new procedures. No engineering
+outcome selects definitions, coefficients, windows or hyperparameters.
+
+Run meaningful nesting/gradient/state/prefix/scalar-vector tests, then engineering
+and its replay/audit before scientific freezing. Replay every fit/checkpoint,
+forecast, trace/cell, full array/hash and aggregate exactly. Independent audit
+checks source bindings/fold exclusion, demographic priors/H objectives, convex
+objectives/KKT, observer buffer arithmetic/gain objectives, corrected forecasts,
+all fresh hashes/scores/source controls and independently reconstructed paths.
+Main comparisons combined-member and three leave-one-component-out contrasts;
+report all factor combinations and sensitivity controls without effect-based
+selection. 20000 participant bootstraps seed20261201, conditional on fits,
+exploratory/unadjusted. No independent new humans, parameter-selection
+uncertainty, psychological identification, assistance efficacy or promotion.

@@ -1,0 +1,105 @@
+Fixed-actor MAB discrepancy and drift study, 30 November 2026
+
+Purpose
+Distinguish discrepancies in expected full-session scores from variability in a
+single observed session, local choice/reward calibration, and accumulated
+continuation drift. This diagnostic does not refit actors, provide assistance,
+force empirical scores/rankings, or treat simulation repetitions as new people.
+
+Inputs and scope
+Use all common 60 people from the fully verified MAB fidelity-v2 archive. H is
+primary, OH a sensitivity. Both full-history reconstruction and train-through-150
+parameters are retained unchanged. Historical labels enter reporting only.
+The cohort and labels have been examined before; no external validation claim.
+No changes to the task runtime or earlier studies are necessary.
+
+Environment evidence
+Read, never execute, the supplied audited PsychoPy source. Its MAB CSV header
+contains trial, stage, chosen arm, reward, total, penalty and RT, but no saved
+random seed, RNG state, reward-probability vector or actual swap sequence. The
+audited source agrees with the simulator's initial probabilities, first 50 stable
+trials, next 150 volatile trials, colour-wide swaps before choices, hazards
+blue=1/16 and red=1/4, positive/neutral exchange, and -200 timeout penalty.
+This agreement does not certify the collection version for every historical row.
+Other collection records could exist outside the supplied material.
+
+Exact four-state filtering
+Each colour has one parity bit: initial or positive/neutral swapped. Their pair
+forms four hidden states. Start at (0,0); propagate independent known hazards
+before volatile choices. Update using the chosen-arm categorical reward. An
+omission has a fixed penalty and supplies no swap evidence. Negative-outcome
+probabilities are unchanged by swaps. Do not insert an observed/future reversal.
+The result is an exact prefix-conditional distribution under this task law,
+not recovery of the realised historical environment or random seed.
+
+Score discrepancy
+Reuse all 256 archived score draws per person/model. Repeat index r defines one
+fresh complete session for each person, yielding 256 generated cohort means and
+Dual-minus-Low gaps. Report intervals, negative-gap frequencies and the fraction
+of generated gaps at least as large as observed. These are conditional model
+checks, not p-values or confidence intervals for group ability.
+Place observed person-level absolute score errors beside leave-one-out synthetic
+score errors under the same fitted models. Keep every participant/profile.
+
+Temporal reconstruction
+Replay the first 64 archived fresh seeds per person/model, requiring exact total
+score agreement. Retain full trajectory hashes. Partition each full history into
+eight fixed 25-trial windows, covering stable trials 1-50 and volatile 51-200.
+Report observed versus fresh scores, switching, post-gain staying, omissions and
+red-choice rates, with window-level generated cohort distributions.
+
+Historical-state decomposition
+At each observed trial, infer reward probabilities from previous feedback only.
+Compare the actual chosen arm's expected reward with the fitted actor's expected
+reward on that same historical prefix (including its omission probability).
+Observed reward minus actor expectation equals:
+  observed reward minus chosen-arm expectation (reward residual), plus
+  chosen-arm expectation minus actor expectation (choice-value residual).
+This identity is descriptive on observed histories. It is not a causal or exact
+decomposition of fresh full-session score error. Full fits are reconstruction;
+train-fit local prediction is evaluated only at trials 151-200. No current RT is
+used before prediction; previous observed RT enters OH filtering as designed.
+
+Held-out continuation drift
+Use ONLY train-through-150 H/OH actors. Anchors are trials 151,161,176.
+Horizons are 1,5,10,25,50 at 151 and 1,5,10,25 at the other anchors.
+At an anchor, filter actor and environment using actual observations before it.
+Sample 128 branches from the environment distribution and the actor's attention
+prior. Future swaps, choices, omissions, rewards and RT are new draws. Every
+branch develops its own policy state. No actual suffix enters branch generation.
+Future RT availability is independently sampled at the fitting-prefix missing
+fraction among responses; no future observed RT availability mask is used.
+Compare endpoint forecasts and accumulated reward with observed endpoints.
+
+The labelled conditioned comparator updates on actual intermediate observations.
+It therefore has a legitimate information advantage even under a correct model.
+Calibrate this using generated endpoint choices and leave-one-out mixtures of
+other branches' endpoint forecasts. Endpoint forecasts condition on response,
+so mixture components must be weighted by their response probability; actual
+generated omissions still affect subsequent states. Report observed information
+gap, expected gap, and their difference, plus absolute losses/Brier/score errors.
+One-step free and conditioned forecasts and expected gap must agree exactly.
+Do not choose a winner merely because its free/conditioned gap is smaller.
+
+Analysis and validation
+Average anchors within person before people equally. Participant bootstrap:
+20,000 replicates, seed 20261130, exploratory unadjusted 95% intervals. Do not
+bootstrap trials/branches as independent people. No fitted-parameter, shared-
+parameter or model-selection uncertainty is propagated. Predictive intervals
+contain generated task/choice/timing variation only.
+Engineering: one development fixture per original profile, four fresh replays
+and 16 branches. Scientific: all 60, 64 fresh replays and 128 branches, fixed
+before inspecting diagnostic results. Four workers, one numerical thread each.
+Check exact HMM enumeration, timeout semantics, no suffix/private-field inputs,
+original H/OH sampler equivalence, response-weighted forecasts, one-step identity,
+local reward identity, source predictions/scores and summary aggregation.
+Freeze inputs, code/runtime, package versions and environment evidence. Replay
+every scientific job and summary before completion. Matching completed runs
+resume without mutation; changed inputs/code/configuration must be rejected.
+
+Decision after diagnosis
+First ask whether observed score discrepancies exceed the model-generated noise
+reference and whether temporal/local/drift diagnostics agree on systematic errors.
+Only then consider adaptive learning, pooling or fitting-objective changes.
+Any refit is a new comparison and must improve held-out prediction, behavioural
+calibration and uncertainty coherently; desired profile ranking is not a target.

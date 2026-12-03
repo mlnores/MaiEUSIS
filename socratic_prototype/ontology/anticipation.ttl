@@ -1,0 +1,29 @@
+@prefix ant: <https://example.org/socratic/anticipation/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ant: a owl:Ontology ; rdfs:comment "Research-only public-observation anticipation vocabulary. Types and provenance do not establish a cognitive diagnosis or calibrated causal benefit." .
+ant:InterventionReasoning a owl:Class .
+ant:EstablishedProfile a owl:Class ; rdfs:comment "An attributed observer profile accumulated from available observed runs, not the generative participant model." .
+ant:RecentObservationWindow a owl:Class .
+ant:NextActionForecast a owl:Class ; rdfs:comment "An uncertain observer estimate whose calibration must be checked." .
+ant:PredictedAction a owl:Class .
+ant:TaskCriterion a owl:Class .
+ant:ProvisionalIssue a owl:Class .
+ant:basedOn a owl:ObjectProperty .
+ant:hasAction a owl:ObjectProperty .
+ant:nativeAcceptedReason a owl:ObjectProperty .
+ant:action a owl:DatatypeProperty .
+ant:probability a owl:DatatypeProperty .
+ant:observedRuns a owl:DatatypeProperty .
+ant:observations a owl:DatatypeProperty .
+ant:recentWeight a owl:DatatypeProperty .
+ant:criterion a owl:DatatypeProperty .
+ant:focus a owl:DatatypeProperty .
+ant:reason a owl:DatatypeProperty .
+ant:expectedRegret a owl:DatatypeProperty .
+ant:assumedDirectBenefit a owl:DatatypeProperty .
+ant:interruptionCost a owl:DatatypeProperty .
+ant:anticipationEligible a owl:DatatypeProperty .
+ant:evidenceDigest a owl:DatatypeProperty .
+ant:alternativeExplanation a owl:DatatypeProperty .

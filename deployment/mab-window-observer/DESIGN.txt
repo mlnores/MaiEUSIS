@@ -1,0 +1,91 @@
+MAB WINDOW OBSERVER AND BOUNDED CORRECTION, 2 DECEMBER 2026
+
+Question: can observing reconstructed behaviour around trials 26-100 and
+151-175 support a correction that improves future prediction and fresh tasks?
+This changes a research reconstruction policy, not the empirical task, rewards,
+group assignments or live assistant. No prompts or human assistance effects.
+Windows were identified post hoc in this same cohort. This is exploratory
+internal evaluation, not independent validation of their special status.
+
+Keep the H learning/choice parameters and shared-time timeout head as controls.
+An observer tracks the preceding 20 trial positions (including missed trials).
+For eligible known responses, retain action one-hot minus the baseline H
+probability vector. For model-eligible feedback, retain (reward/100 - H Q before
+feedback) on the chosen option. Before a new choice, sum each feature over the
+buffer and divide by sqrt(max(1, eligible response count)); centre reward
+residuals across options. Need at least eight eligible responses. Flag when the
+L2 norm of the choice-residual vector is at least one. This is a fixed heuristic
+mismatch flag, not a significance test, diagnosis or proof of a policy change.
+Reward luck alone cannot activate it. Current choice/reward/RT enter only after
+the prediction. All quantities use observed feedback and the fitted H forecast,
+never actual reward probabilities, hidden reversals, profile labels or scores.
+
+Two shared signed gains multiply the choice-residual and reward-residual
+features. Each action's logit correction is tanh(gain dot features), bounded
+within +/-1. Gains have zero-centred SD .5 priors, bounds [-2,2]. Fit conditional
+choice NLL with the H probabilities as fixed offsets, three starts (0,0),
+(.25,-.25),(-.25,.25), L-BFGS-B max500; convergence-only rescue max2000. No
+effect-size tuning of gains, thresholds, windows, bounds or H parameters.
+
+Conditions: baseline, observe_only, window_correction, always_correction.
+Observation-only must reproduce all baseline choices/rewards/RT/masks exactly.
+The two correction conditions use exactly the same learned gains and mismatch
+flag. Window correction permits action only in 26-100 or151-175; always permits
+action whenever flagged. Both retain learning and subsequent feedback effects.
+Observation continues outside correction periods. Diagnostics on baseline are
+passive assessor calculations with no action feedback. Gains zero or no flag
+must nest baseline; first25 window-corrected simulation rows match baseline.
+Shared omissions remain identical for all conditions and all fresh runs.
+
+Five source folds exclude the whole target fold (48 training/12 test people).
+At cutoffs25/50/75, fit H training cohorts with the existing ten-parameter
+algorithm: three starts500, two population updates/three rounds, convergence-
+only rescue. Use original H bounds/scales. Target early H fits use only their
+own prefix and fixed training-fold prior. At100/125/150/175/200 reuse the verified
+demographic-study pooled H cohort fits and target fits, unchanged. No demographic
+conditioning. Shared-time heads at new early cutoffs use training48 statuses
+and adapt the target intercept from its prefix only; later heads match source.
+
+At each fold/cutoff, learn the correction gains only from the training48's
+records up to that cutoff, with each person's fixed matching-prefix H offset.
+Training offsets are fitted within that training prefix (not out-of-sample
+within-prefix forecasts); no target-fold records enter gain learning. At cutoff
+25 there are already training observations for the ungated generic correction;
+the target-period calendar restricts deployment, not its training likelihood.
+The same generic learned gains make the always/window comparison meaningful.
+
+For target forecasts, reinitialise H and observer from the observed prefix using
+that matching-prefix H fit, then predict the next25 trials sequentially. New
+feedback enters the observer only after its own prediction. At the next forecast
+cutoff a new prefix fit may refresh those historical forecasts. Seven blocks
+cover26-200. Primary targeted blocks:26-100 and151-175; report early/late and
+outside101-150/176-200 separately. A conventional151-200 aggregate is secondary.
+No target future is supplied to fitting or a current-choice trigger. In contrast
+full-history trace records are explicitly labelled reconstruction, not forecasts.
+
+Generate256 full200-trial tasks per person/condition with original matched
+streams, task law and RT-availability masks. H parameters come from full200
+source fits; gains from the other48 full200 records. The observer starts empty
+and consumes only its own generated history. No empirical future or desired
+score is injected into fresh tasks. All full traces, flags/strength/shift arrays
+and hashes retained; full paths checked against an independent scalar sampler.
+61440 condition trajectories include the exact observe-only baseline duplicates.
+These are60 people, not61440 independent human observations.
+
+Scientific scope:40 fold/cutoff training jobs plus60 participant jobs=100.
+2160 new individual H population fits (15 cohorts x48 x3 rounds),180 early
+target H fits and40 two-gain fits. Later H fits are source receipts, not newly
+refitted. Engineering uses the same full training folds but only cutoffs25/150/
+200 and four fixed development targets:15+4=19 jobs, four fresh runs/condition.
+Full replay of training fits, gains, forecasts, full empirical observations,
+fresh arrays/hashes and aggregates required before complete/verified status.
+Independent audit checks source priors, target exclusion, observer lag/window
+arithmetic, gain objectives, losses, exact controls, bounds and fresh hashes.
+
+Measure participant-first choice NLL/Brier and separate RT/omission/value
+components, actual flags/actions by period, fresh score/behaviour MAE and
+Dual-minus-Low gap. Aggregate bootstrap20000 people, fixedseed20261201,
+conditional on fitted models, unadjusted/exploratory. Windows/scopes overlap
+and observations are not independent human replications. Full-history fidelity
+is separate from future prediction. A gap change alone cannot promote a model.
+No live actors or earlier frozen studies are modified, regardless of outcome.

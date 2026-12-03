@@ -1,0 +1,107 @@
+Whole-cohort parametric H refit calibration, 30 November 2026
+
+Question
+Can finite training histories and the original H estimation/pooling procedure
+produce a late-session expected-value bias as large as the observed bias?
+This is a conditional parametric refit calibration, not another intervention
+experiment and not external validation of the actors.
+
+Generating null
+Use the common 60 participants and their verified full-history JOINT H point
+estimates, not the choice-only candidate. Parameters are constant within a task;
+ordinary reward learning, repetition/count effects, omissions and recorded RT
+remain active. The original task is still stable for 50 trials and volatile for
+150 trials. A stationary actor does not imply stationary reward probabilities
+or constant choice probabilities. No time-varying coefficient is introduced.
+Generate 64 independent complete cohorts, with one new 200-trial session per
+person per cohort. Preserve the source historical RT-availability masks as in
+the existing reconstruction protocol. Seeds depend on cohort/person, never on
+the subsequent refitting procedure or its result.
+
+Matched observed and synthetic estimation
+Refit the actual cohort as well as every generated cohort with the same rules.
+Fit only trials 1-150, then evaluate 151-200. Re-estimate ALL TEN individual H
+parameters, including omission and the three RT parameters. Recompute the base
+initializer from fitting-prefix data and perform two shared-prior updates plus
+the final fitting round (three rounds total), with original fixed prior scales.
+H has no active population attention-state parameters; those remain at the same
+disabled defaults as the source H procedure. Profile labels enter reporting only.
+
+Each individual round retains the source three starts: current prior/warm start,
+then two .35-scale prior perturbations, clipped to source bounds. Use the original
+identity/H/train optimizer seed, fixed across procedures and cohorts, source
+L-BFGS-B budget 500, ftol 1e-10, gtol 1e-5 and maxls 30. If no start converges,
+retry exactly those starts with maxiter 2000 and maxls 60. Report every numerical
+rescue; never remove a participant/cohort because its statistic is inconvenient.
+Failure after rescue stops completion rather than silently dropping a cohort.
+
+Two fitting procedures
+pooled: reproduce the original iterative shared-prior location updates, including
+the same one-pseudo-observation base-prior contribution.
+fixed_base: retain the same prefix-derived base initializer and regularization,
+three rounds, starts and budget, but skip iterative location updates. This is a
+fixed-base-prior sensitivity, not an unpooled maximum-likelihood analysis. The
+identical first round is computed once and reused; tests enforce equivalence.
+Both procedures receive exactly the same generated histories.
+
+Acceleration and reference checks
+Use a vectorized H joint likelihood to make cohort-level refitting feasible.
+Its probabilities, choice/omission/RT components and all ten derivatives must
+match the archived runtime at every fitted point. Finite differences independently
+check the gradient. Fit all nuisance parameters; none is frozen at a source fit.
+At observed round 0 and final pooled round, compare four development fixtures
+with the original unaccelerated solver using identical priors/seeds/initials.
+Record objective and probability differences. Floating-point differences at
+nonsmooth zero-prediction-error boundaries may change optimizer trajectories;
+the actual cohort is therefore refitted with the SAME accelerated procedure as
+the null cohorts. Retain the original archived observed H statistic separately.
+
+Matched late-session statistic
+Before each trial, infer a distribution over the task's four colour-swap states
+using past chosen-arm rewards only. Use those probabilities to calculate each
+arm's expected reward. Compare the expected reward of the actual action (or
+fixed omission penalty) with the actor's expectation over actions and omissions.
+Sum their difference over trials 151-200; average participants equally within
+each complete cohort. Positive bias means actual choices have higher expected
+reward than the actor forecast on those same observed prefixes. Current rewards,
+future swaps and actual simulator probabilities never enter the pre-choice value.
+Also retain choice loss, multiclass Brier score and absolute individual bias.
+
+Known-generating-parameter oracle
+For synthetic data ONLY, repeat the same forecast with the known generating H
+parameters. Its cohort bias measures action-sampling variability without parameter
+estimation. Refit bias minus oracle bias cancels the realized action-value term
+and measures the effect of using estimated parameters on those histories. Compare
+pooled minus fixed_base on the same synthetic histories to assess shared-prior
+update effects. There is no true-parameter oracle for the actual human cohort.
+
+Analysis
+The primary reference compares the ACTUAL RE-FITTED pooled statistic with the
+distribution of 64 whole-cohort re-fitted pooled statistics. Do not compare it
+only with known-parameter oracle noise or bootstrap trials as independent people.
+Report null mean, 95% reference interval, observed-minus-null mean, Monte Carlo
+SE of the null mean, exceedance count/fraction and exact binomial Monte Carlo
+interval for that fraction. A zero count does not imply probability zero.
+Keep all four original profiles and the fixed-base sensitivity separate.
+These are conditional model checks, not formal human-stationarity p-values.
+
+Compute and reproducibility
+Engineering: four development people, two generated cohorts; same fitting budget.
+Scientific: all 60, 64 generated cohorts, four workers, one numerical thread each.
+Preflight observed and synthetic cohort 0; reuse their sealed jobs unchanged.
+Resumable checkpoints are at complete cohort level. Freeze raw inputs, generating
+parameters, code/runtime, packages and protocol. Replay the observed refit and
+every synthetic cohort, all fitting rounds and statistics, then replay aggregation.
+Do not declare verified completion from numerical source checks alone.
+
+Limits and decision
+The null conditions on generating point estimates obtained from this same,
+previously examined cohort. Repeating estimation propagates finite-data estimator
+variation under that null; it does not integrate uncertainty over the true human
+parameters, model family or collection version. Original RT/missingness/task-law
+assumptions remain. Convergence flags do not establish global optima.
+If the observed bias is typical under the full refit reference, the statistic
+alone does not require changing human policy parameters over time. If it remains
+unusual, this identifies additional model/data mismatch, not a unique mechanism:
+policy dynamics, observation assumptions, priors or task-version differences can
+all matter. No actor is promoted and no score/group ranking is a fitting target.

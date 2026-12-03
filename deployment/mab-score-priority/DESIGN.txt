@@ -1,0 +1,85 @@
+MAB SCORE-FIRST CALIBRATION, 3 DECEMBER 2026
+
+Authorised question: improve full-score fidelity even at the expense of other
+behavioural aspects. This deliberately fits each person's OBSERVED full total.
+It is conditional reconstruction, not prediction of an unknown person's score,
+new-human validation or recovery of psychological ability separate from luck.
+Keep retained behaviour-oriented actors and earlier studies unchanged.
+
+Use common60 and fixed full-history H/member36 fits and shared-time omission
+heads from verified duration study. Do not refit those parameters. New policy:
+P_score(a|history)=(1-w)*P_member(a|history)+w*I(a=anchor).
+The single fixed anchor is one of six task options, selected using calibration
+rollouts, not profile labels or a desired group gap. Weight is constant over a
+session, not a live terminal-score deficit controller. Baseline learning still
+updates from generated chosen feedback. No actor receives hidden parity,
+unchosen payoffs or future observations at runtime. Environment outcome law,
+reward magnitudes, phase/hazards and timeout penalties remain exact.
+
+Five variants:member(w0),mild(cap.25),moderate(cap.5),score_mean(cap.99),
+score_run(cap.99). First three calibrated variants minimise ABS(mean simulated
+final score-observed final score); score_run minimises MEAN ABS(per-run final
+score-observed final score). Ties prefer smaller w, then lower anchor index.
+Caps bound one-step total-variation change from member by w; feedback can
+amplify full-trajectory differences. Weight<=.99 keeps all probabilities positive.
+
+Calibration uses256 fixed common streams/person, key score-calibration-20261203.
+Coarse grid:baseline(arm0,w0) plus all six anchors crossed with
+.05,.1,.15,.2,.25,.35,.5,.65,.8,.9,.95,.99. For each of four variants select
+its coarse best, add nine evenly spaced weights on that anchor over best+/-
+.05 clipped to[0,cap]. Deduplicate the union. Rescore all added candidates on
+EXACTLY the same256 streams. Re-select each variant over the full eligible
+union using its stated objective. No effect-based extra refinement, prior or
+window tuning. This is optimal over the authored finite candidate grid only.
+Record every calibration score draw, candidate and selected loss/parameter.
+
+Use a score-only C simulator for grid calibration; it implements the same
+H/member updates and task. Pre-generated environment payoff tables may be read
+ONLY at the selected arm for the current trial; they never enter policy logits.
+Freeze source/compiler/flags/architecture/binary hash; no fast-math. Verify all
+anchor/weight choices against independent Python vector/scalar complete paths,
+zero-weight source controls and exact sampled calibration choices/scores.
+
+Evaluation is a separate stage AFTER all calibration jobs are sealed. Generate
+1024 fresh full200-trial tasks/person/condition on DISJOINT seeds with key
+score-validation-20261203. Never use evaluation scores to choose parameters.
+Every evaluation seed/run is retained, no rejection of inconvenient outcomes,
+no favourable seed selection, no reward/score rescaling, no hidden oracle policy.
+Source H/member fits stay fixed; evaluation baseline uses the same new streams
+as calibrated variants. Do not directly compare its Monte Carlo point estimates
+to the earlier256-stream baseline as if seed differences were model changes.
+
+Primary endpoint:individual full-score MAE=mean_people ABS(mean_runs score -
+observed score). Also report per-run score MAE, within-person score SD, coverage
+within500/1000 points, pooled cohort score SD/Wasserstein distance and Dual-Low
+gap. Matching the gap after fitting individual totals is a calibration outcome,
+not an independent reversal repair. One observed total per person cannot identify
+their true repeated-run mean/variance; this can fit reward luck into a profile.
+
+Tradeoffs:full-history empirical choice NLL/Brier, fresh switching, post-gain
+stay, red choice, RT and omission MAE. These are reconstruction diagnostics,
+NOT prospective forecasts, since the total and source parameters use all200
+human trials. Never describe them as held-out human choice prediction. Fit no
+choice/RT likelihood term in score objectives. Strong static preferences may
+sacrifice adaptive responding and usefulness for assistance modelling.
+
+Scientific60 calibration+60 evaluation=120 checkpoints. Evaluation5*60*1024=
+307200 condition trajectories in300 files. Calibration trajectory count depends
+on deterministic candidate deduplication and is reported exactly; no new H/
+member population/individual refits. Engineering uses first development person
+per original reporting profile,16 calibration/16 evaluation streams:4+4=8 jobs,
+320 evaluation trajectories. Profile labels select engineering coverage and
+report outcomes only, never parameters. Different target people are independent
+reconstruction problems; source folds remain provenance, not new held-out-person
+validation of target-score fitting.
+
+Require meaningful independent native/vector/scalar and source tests, full
+engineering replay/audit and all MAB tests before scientific freezing. Replay
+all calibration draws/selections, evaluation arrays/hashes, choice diagnostics
+and aggregates exactly. Independently audit source targets/parameters, candidate
+grid/ties/caps/objectives, disjoint seed roles, every fresh score/hash, sampled
+native calibration paths and backward episode/empirical probability diagnostics.
+Matching verified resume and input/code/native/package/mode mutations guarded.
+Uncertainty:20000 complete-person paired bootstraps seed20261203, conditional on
+fitted calibration, exploratory/unadjusted and omitting parameter/selection/luck
+uncertainty. No actor promotion or assistance efficacy claim follows automatically.

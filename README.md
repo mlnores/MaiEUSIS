@@ -50,6 +50,24 @@ immediately, enter that pseudonym and select Comparison session. The synthetic
 calibrations exercise the software; they are not fitted human data. Use a separate
 `--data-dir` for actual participants.
 
+## Research profile design
+
+The [synthetic participant profile design](docs/synthetic_profile_design.md)
+documents the common 60-person research cohort, separate MAB and TBS actors,
+learning and choice equations, timing and timeout processes, latent TBS offers,
+fitting priors, validation roles, demographic variants and assistance-response
+assumptions. Each person has individual task parameters; the four original
+profile labels are reporting groups rather than four scripted actor policies.
+The illustrative UI fixtures below and the assistant's calibration models have
+separate purposes and schemas.
+
+**Retained status on 2 December 2026:** keep the existing research baselines and
+preserve the demographic and task-structured belief variants for research.
+The latest belief experiment moved the MAB Dual–Low gap toward the observed
+value but did not establish better future-choice prediction or individual score
+fidelity. It has not replaced the baseline or changed the interactive actors.
+The dated pilot records below retain their original actor and policy versions.
+
 ## Synthetic prototype profiles
 
 Create five clearly labelled synthetic pseudonyms with completed MAB and TBS
@@ -152,13 +170,15 @@ Irena handover importer, frozen 62-person registry and 16/46 split, original MAB
 actor, provisional TBS state/feedback actor, held-out prediction and fresh-run
 checks. Missing historical TBS offers remain unknown; offer responsiveness and
 AI-response assumptions are recorded explicitly in each generated cohort bundle.
+The [current design](docs/synthetic_profile_design.md) explains the later common
+60-person cohort and research refinements separately from that legacy pipeline.
 
 The historical [reconsideration sensitivity pilot](docs/simulation/reconsideration.md)
 compared no strategic revision, the current heuristic and a recent-feedback rule
 under fixed response coefficients. Its development-16 full-protocol specification
 supported frozen inputs, checkpointed jobs, matched controls and paired analysis.
 
-### Current experimental status
+### Development pilot status on 10 November 2026
 
 Status checked on **10 November 2026**: the first development-16 pilot is complete,
 with **48/48 jobs, 480 comparison sessions and 96 calibration sessions**. All 96
@@ -836,3 +856,590 @@ while assistance-versus-A outcomes are evaluated in both tasks. The
 [compute-01 runbook](deployment/switching-content/RUNBOOK.md) describes a new
 360-package frozen run, development preflight, measured start, 64-worker launch,
 replay verification and export. Previous experiments and actors are preserved.
+
+### TBS feature ablation diagnostics (30 November 2026)
+
+The separate [diagnostic runner](scripts/tbs_feature_ablation.py) uses the received,
+verified fidelity-v2 TBS export and its archived runtime. Nine candidates isolate
+previous-risky-choice × gain, lag-two risky choice and session progress; a fixed
+tenfold progress penalty is a sensitivity check. Prefixes end at trials 64, 96 and
+128, and each forecasts the next 64 trials. Feature scaling uses training data
+only; profile labels are reporting metadata. The overlapping forecast windows
+are exploratory checks on the previously examined cohort, not independent
+replications or untouched validation.
+
+With `profile-fidelity-v2-received/fidelity-v2-tbs-results` available, run:
+
+```bash
+.venv/bin/python -B scripts/tbs_feature_ablation.py --workers 4
+.venv/bin/python -B scripts/tbs_feature_ablation_report.py
+```
+
+The environment must match the source manifest's NumPy/SciPy versions. The runner
+resumes sealed participant checkpoints only when code, inputs and configuration
+match. It checks the original four candidates against the saved v2 forecasts at
+cutoff 128. Results, paired participant bootstrap intervals, per-trial forecasts,
+`REPORT.txt` and `PARTICIPANTS.txt` are written under
+`reports/profile-fidelity-v2/tbs-ablation/`. This diagnostic does not change the
+v2 exports, install actors, run score simulations or launch assistance studies.
+
+The follow-up [fresh-task runner](scripts/tbs_fresh_fidelity.py) compares the
+shortlisted `goal_previous_gain` candidate with legacy, `latent_pair` and
+`goal_pair`. After the full ablation completes, run:
+
+```bash
+.venv/bin/python -B scripts/tbs_fresh_fidelity.py --workers 4
+```
+
+It fits the new candidate on full histories for reconstruction and generates
+256 fresh sessions per person using the same v2 task/choice/outcome streams.
+Verified baseline draws are reused with deterministic spot replays. The sampler
+embeds the selected feature set with zero coefficients for omitted features;
+the candidate objective and prospective probabilities are checked. Reports under
+`reports/profile-fidelity-v2/tbs-fresh/` include score, attainment and behavioural
+errors, paired participant bootstrap intervals, profile comparisons and interval
+coverage. Held-out choice losses remain from the separate prefix fits. Simulation
+intervals condition on point estimates; this follow-up does not establish
+mechanistic recovery, independent validation or an actor replacement.
+
+The [estimation and drift comparison](scripts/tbs_estimation_drift.py) holds
+`goal_pair` and `goal_previous_gain` features fixed while comparing joint
+choice/gain likelihood with marginal choice-only likelihood. After those earlier
+comparisons complete, run:
+
+```bash
+.venv/bin/python -B scripts/tbs_estimation_drift.py --workers 4
+```
+
+Both objectives retain uniform marginalization over missing offers, identical
+ridge penalties and training-only scaling. Prefixes end at trials 64/96/128.
+Conditional continuations start at positions 1 and 5 of held-out blocks, retain
+the observed target, and generate future offers, actions and feedback. Horizons
+are 1/2/4/8 trials at position 1 and 1/2/4 at position 5, with 128 replicas per
+anchor. The conditioned comparator sees intermediate human feedback; a synthetic
+leave-one-out calibration estimates the information advantage expected under the
+fitted model. An observed free/conditioned gap alone is not evidence of drift.
+
+Separate full-history fits generate 256 fresh sessions per participant and model;
+joint-objective draws are reused and spot-replayed. Sealed checkpoints, reports,
+all profile/cutoff comparisons and per-participant diagnostics are saved under
+`reports/profile-fidelity-v2/tbs-estimation-drift/`. The analysis remains
+exploratory, omits fitting uncertainty, and does not install new actors.
+
+To place score errors beside the variability generated by those fitted models:
+
+```bash
+.venv/bin/python -B scripts/tbs_fidelity_noise_reference.py
+```
+
+`NOISE_REFERENCE.txt` and its sealed JSON compare empirical errors with
+leave-one-out replica errors. This conditional reference is not an empirical
+repeat-session estimate, a refit bootstrap, or proof of adequate fidelity.
+
+The [final-state refinement](scripts/tbs_final_state_refinement.py) compares three
+fixed changes in both goal-model families under joint choice/gain fitting:
+remove `final_required_gain`, apply a tenfold ridge penalty to it, or apply that
+penalty to pressure, final required gain and the horizon-aware goal contrast.
+The reference models are reproduced before reusing their simulation results.
+
+```bash
+.venv/bin/python -B scripts/tbs_final_state_refinement.py --workers 4
+```
+
+Results under `reports/profile-fidelity-v2/tbs-final-state/` distinguish final and
+nonfinal prefix prediction, Brier scores and fixed probability-bin calibration.
+Matched fresh simulations and recorded-state continuation checks accompany the
+paired participant comparisons. The wider state penalty affects earlier trials
+as well as final trials. A smaller free/conditioned gap alone is not a success
+criterion: absolute prediction and behavioural errors must improve coherently.
+The ridge value is a fixed sensitivity, not a tuned or independently validated
+hyperparameter; no actor is installed automatically.
+
+The [candidate validation runner](scripts/tbs_candidate_validation.py) freezes
+`goal_previous_gain/state_ridge10`, its parameters and source-code snapshots:
+
+```bash
+.venv/bin/python -B scripts/tbs_candidate_validation.py --workers 4
+```
+
+It fully replays the selected candidate's saved fits, predictions, fresh draws
+and conditional continuations. Fixed two-block forecasts after cutoffs
+48,64,...,176 assess time sensitivity; person/profile influence checks retain
+everyone in the primary analysis. Five fixed fitting procedures receive 256
+new-seed fresh runs per person and four synthetic recovery datasets per generating
+procedure/person. Recovery refits each procedure on the first 128 trials and
+evaluates the last 64. Coefficients are aligned to the generating standardization
+before comparison, and policy recovery is reported separately from coefficient
+recovery. Different ridge penalties do not define different psychological
+mechanisms, so synthetic predictive selection counts must not be interpreted
+as mechanism identification.
+
+`reports/profile-fidelity-v2/tbs-candidate-validation/` contains `CANDIDATE.json`,
+the fixed protocol, reports, checkpoints and code provenance. This is internal
+validation on previously examined people; new seeds and forecast windows do not
+supply independent human data. Numerical replay completion does not promote an
+actor or launch assistance experiments.
+
+### Direct/Socratic support with anticipation (29 November 2026)
+
+This support experiment is deferred while the unassisted reconstruction is
+refined. Start with [profile fidelity v2](deployment/profile-fidelity-v2/DESIGN.md)
+and its [server runbook](deployment/profile-fidelity-v2/RUNBOOK.md). No replacement
+actor is promoted or assistance study launched automatically.
+
+The [anticipation pilot](deployment/anticipation/DESIGN.md) compares direct
+advice with generic, individual-targeted and untargeted Socratic review, retaining
+ignored-focus and ignored/misdirected-processing controls. An independent public
+observer combines historical human-prefix evidence with a recent observation
+window. Its typed reasoning trace records forecast uncertainty, task criteria,
+provisional issues and native argument links. It never receives the generative
+actor's coefficients, learned values, latent states or future outcomes.
+
+Common opportunities isolate style/content; an additional anticipation gate and
+an offline count-matched control test selection separately from exposure. The
+study retains 60 people, six repetitions, H/OH sensitivity and one TBS evaluation,
+with single-cue continuations and separate immediate/final outcomes. Chronological
+human prediction assesses the observer rather than assuming calibration. The
+[compute-01 runbook](deployment/anticipation/RUNBOOK.md) supplies a measured start,
+64-worker launch, checkpointing, full replay and export. Engineering validation
+and the portable bundle do not launch or establish scientific benefits.
+
+### Repeated Socratic support over full tasks (30 November 2026)
+
+The [repeated-support protocol](deployment/repeated-socratic/DESIGN.txt) is a
+separate conditional simulation for the common 60 people, with six paired
+repetitions of the complete 200-trial MAB and 192-trial TBS tasks. Generic and
+individually targeted review receive the same ten fixed delivery slots. Each
+arm continues on its own choices and feedback; later targeting uses that arm's
+evolving public history. Unassisted, untargeted-focus, shuffled-history,
+focus-ignored and ignored/misdirected-response controls qualify the comparison.
+
+Primary actors are frozen MAB H and the internally validated shrunk TBS candidate;
+OH and legacy TBS are separate sensitivity analyses. A common authored response
+mechanism makes this a test of the declared simulation assumptions, not an
+estimate of human support efficacy. Source actors and earlier studies are retained.
+
+Run `bash deployment/repeated-socratic/run_study.sh`. The default output is
+`reports/repeated-socratic/run-20261130/`, with frozen inputs, executable source,
+per-cue public reasoning dossiers, complete trajectories, participant-level
+contrasts, and `REPORT.txt`. Completion requires exact replay of every job and
+the summary, recorded in `VERIFICATION.json`; rerunning reuses matching verified
+results. The default launcher uses the repository `.venv` and four workers.
+
+### MAB discrepancy and drift diagnostic (30 November 2026)
+
+The [fixed-actor diagnostic protocol](deployment/mab-discrepancy-drift/DESIGN.txt)
+tests score discrepancies against generated task variation, examines eight
+25-trial windows, and compares held-out continuations of 1–50 trials with
+forecasts conditioned on actual intermediate feedback. An exact four-state
+environment filter uses only earlier chosen-arm outcomes and the audited swap
+law; it does not reconstruct historical seeds or actual reversal sequences.
+H and OH remain frozen, profile labels enter reporting only, and full-history
+reconstruction is kept separate from train-through-150 prediction.
+
+Run `bash deployment/mab-discrepancy-drift/run_study.sh`. Outputs under
+`reports/profile-fidelity-v2/mab-discrepancy-drift/` retain the frozen protocol,
+runtime, source draws, environment evidence, local reward decomposition,
+continuation endpoint replicas and trajectory hashes. The runner uses `.venv`,
+four workers, 64 fresh trajectory replays and 128 branches per anchor/model.
+`VERIFICATION.json` requires exact replay of every participant and the summary.
+The diagnostic does not fit new actors or launch assistance experiments.
+After verification, `python scripts/mab_discrepancy_figures.py` renders standalone
+Plotly figures from the sealed summary; that renderer requires Plotly and does
+not import the numerical actor runtime. `FINDINGS.txt` records the interpretation.
+
+### H choice-only versus joint fitting (30 November 2026)
+
+The [controlled objective comparison](deployment/mab-objective-comparison/DESIGN.txt)
+refits H's six policy parameters with and without the recorded-RT likelihood.
+Both conditions use the same source prior and fixed omission/RT nuisance
+parameters. The original joint fit is retained separately from the controlled
+joint refit to expose optimizer changes. This is a conditional objective test,
+not a separately repooled choice-only pipeline or an automatic actor replacement.
+
+Run `bash deployment/mab-objective-comparison/run_study.sh`. The default output
+is `reports/profile-fidelity-v2/mab-objective-comparison/`. It includes held-out
+choice/Brier/RT losses, signed and absolute late-session value calibration,
+256 matched fresh runs per person/condition, temporal windows, and calibrated
+continuation checks. Fits, priors, runtime and source baselines are frozen;
+verified completion requires replay of all new fits, simulations and summaries.
+After verification, `python scripts/mab_objective_figures.py` creates standalone
+Plotly figures. `.venv/bin/python scripts/mab_objective_audit.py` independently
+checks aggregation and omission controls; the optimizer-probe script records
+local checks for H's near-zero prediction-error boundaries. `FINDINGS.txt`
+summarizes the comparison and its limitations.
+
+### Whole-cohort H refit calibration (30 November 2026)
+
+The [parametric refit protocol](deployment/mab-refit-calibration/DESIGN.txt)
+generates 64 complete cohorts from the 60 fixed full-history H actors, with the
+original volatile task and ordinary learning. Each cohort and the actual data
+are refitted through trial 150, including all ten individual parameters and two
+shared-prior updates. A fixed-base-prior sensitivity keeps regularization but
+skips those iterative updates. Synthetic known-parameter forecasts distinguish
+action-sampling variation from estimation effects; no oracle is assumed for
+the observed human data.
+
+Run `bash deployment/mab-refit-calibration/run_study.sh`. Results under
+`reports/profile-fidelity-v2/mab-refit-calibration/` include whole-cohort null
+references for late-session value bias, Monte Carlo uncertainty, original-solver
+checks, complete fitting traces and generated histories. The observed and all
+64 synthetic cohort jobs and the aggregation must replay before verified
+completion. The calibration is conditional on the generating point estimates
+and task/RT assumptions; it does not promote an actor or establish stationarity.
+After verification, `python scripts/mab_refit_figures.py` renders standalone
+Plotly figures. `.venv/bin/python scripts/mab_refit_audit.py` independently checks
+prefix-only priors, shared-location updates, ten-parameter fits and value
+statistics; the secondary-check script retains the separate raw-score-gap
+description. `FINDINGS.txt` records the interpretation and limitations.
+
+### Five-model MAB progress comparison (1 December 2026)
+
+The [frozen protocol](deployment/mab-progress-comparison/DESIGN.txt) compares H,
+weaker policy pooling, one signed linear choice-sensitivity trend, one signed
+linear recorded-RT trend, and both trends. Whole-cohort fits use prefixes only.
+Four rolling next-25 forecasts and the original 150-to-200 comparison are
+reported separately, along with full-task reconstruction and synthetic recovery
+of choice versus RT trends. Weaker H is a fitting sensitivity, not a distinct
+generating mechanism. This comparison does not promote a replacement actor.
+
+Run `bash deployment/mab-progress-comparison/run_study.sh`. The output is
+`reports/profile-fidelity-v2/mab-progress-comparison/`. All 81 checkpoints,
+18,900 fits, 76,800 complete fresh trajectories and aggregate summaries must
+replay before `VERIFICATION.json` and complete/verified status are issued.
+The 16 recovery cohorts add 960 simulated sessions, rather than new human
+participants. After verification, `.venv/bin/python -B scripts/mab_trend_audit.py`
+independently checks priors, loss components, conditional values, saved arrays
+and participant-level aggregation. `python scripts/mab_trend_figures.py`
+renders standalone Plotly figures without importing the fitting runtime.
+`mab_trend_descriptive.py`, `mab_trend_timing_audit.py` and
+`mab_trend_value_components.py` retain separate post-hoc profile/boundary,
+source-timing and choice-versus-timeout diagnostics. `FINDINGS.txt` distinguishes
+those diagnostics from the frozen five-model comparison and proposes the next
+omission-calibration test; it does not claim that repair has already succeeded.
+
+### Shared MAB omission calibration (1 December 2026)
+
+The [frozen protocol](deployment/mab-omission-calibration/DESIGN.txt) tests one
+shared linear change in timeout log odds, keeping H's conditional choice/RT
+parameters fixed at each training cutoff. Archived H and a dedicated constant
+omission refit provide controls. Chronological forecasts, value-component
+calibration, 256 participant bootstrap refits, sparse-event recovery under four
+generators and full fresh tasks are reported separately. This does not identify
+a causal attention mechanism or promote a replacement actor.
+
+Run `bash deployment/mab-omission-calibration/run_study.sh`. Results under
+`reports/profile-fidelity-v2/mab-omission-calibration/` require exact replay of
+all 581 checkpoints and the summary before complete/verified status is issued.
+After verification, `.venv/bin/python -B scripts/mab_omission_audit.py` checks
+priors, convex-head optimality, independent task values, source policy/array
+projections, recovery data and cluster refits. `python scripts/mab_omission_figures.py`
+creates standalone Plotly figures; `FINDINGS.txt` interprets the partial repair.
+
+### Demographic-conditioned profiles (2 December 2026)
+
+The [frozen protocol](deployment/demographic-profiles/DESIGN.txt) compares age,
+recorded Sex, both, and one jointly shuffled-demographics control against the
+same pooled priors. Five participant folds exclude the whole target fold from
+population fitting and demographic centering/regression. Each individual uses
+only their own prefix for chronological forecasts. Full-history reconstruction
+is reported separately, including the MAB Dual-minus-Low score gap.
+
+Run `bash deployment/demographic-profiles/run_study.sh`. Results under
+`reports/profile-fidelity-v2/demographic-profiles-20261202/` require exact replay
+of all 230 checkpoints, 6,900 individual fits, 184,320 full-task trajectories
+and aggregate summaries before complete/verified status is issued. These
+trajectories are simulations of the same 60 people, not additional participants.
+After verification, `.venv/bin/python -B scripts/demographic_profile_audit.py`
+independently checks heldout-fold separation, priors, loss components and saved
+trajectories. `python scripts/demographic_profile_figures.py` creates standalone
+Plotly figures without importing the fitting runtime. The separate
+`.venv/bin/python -B scripts/demographic_profile_reference_check.py` retains
+post-hoc comparison with the previous pipeline; `FINDINGS.txt` interprets the
+small MAB reconstruction gain and absent general repair. This is exploratory
+internal validation, with fixed regularization and conditional bootstrap
+intervals; it does not establish causal demographic effects or assisted gains.
+
+### Learned task-structured MAB beliefs (2 December 2026)
+
+The [frozen protocol](deployment/mab-belief-learning/DESIGN.txt) compares H with
+option-specific and colour-shared parity beliefs. Belief learners estimate
+payoff templates only from eligible chosen feedback in their first 50 trials,
+then filter gain/zero swaps using the declared task phase and hazards. Those
+transition assumptions do not establish participant knowledge of the protocol;
+no realised hidden parity or initial payoff probabilities enter the actor.
+One signed expected-reward coefficient extends H; the zero setting nests H.
+All H parameters can refit under the same target-fold-excluding H-derived
+priors, with the shared timeout head fixed across conditions.
+
+Run `bash deployment/mab-belief-learning/run_study.sh`. Results under
+`reports/profile-fidelity-v2/mab-belief-learning-20261202/` require exact replay
+of 60 participant jobs, 900 individual fits and 46,080 complete fresh tasks
+before complete/verified status. Learned payoff templates start afresh inside
+every simulation, and primary/rolling prediction and full-task reconstruction
+are separate. `.venv/bin/python -B scripts/mab_belief_audit.py` independently
+checks source-bound priors, a log-odds belief implementation, fit objectives,
+forecasts, omission controls and fresh arrays. `python scripts/mab_belief_figures.py`
+creates standalone Plotly figures; `FINDINGS.txt` interprets the results.
+`mab_belief_diagnostics.py` retains separate post-hoc profile shifts, learned
+coefficient signs and stable-phase feedback coverage without additional fits.
+This is internal exploratory validation of a restricted belief learner, with
+conditional bootstrap intervals; no assistance pilot or actor promotion.
+
+The full comparison is complete and verified, with an independent audit and
+93 passing MAB tests. Colour beliefs move the generated Dual–Low gap from
+440.5 to 756.1 points, versus 2,070 observed, but individual score MAE increases
+from 1,709.8 to 1,753.7 points at the point estimate. Future-choice NLL changes
+by +0.001655 nats/choice, with conditional 95% interval [-0.006705, +0.011691].
+Option-specific beliefs produce nearly the same gap movement. The retained
+decision is to keep the current actors and preserve these as research variants;
+see the [findings](reports/profile-fidelity-v2/mab-belief-learning-20261202/FINDINGS.txt)
+and [detailed design](docs/synthetic_profile_design.md#retained-task-structured-belief-experiment).
+
+### MAB window observation and bounded correction
+
+The [observer guide](docs/mab_window_observer.md) and
+[frozen protocol](deployment/mab-window-observer/DESIGN.txt) implement observation
+around trials 26–100 and 151–175. A 20-trial buffer compares observed choices
+with H forecasts and records reward-prediction errors. Past-only mismatch flags
+can activate bounded corrections learned from other participants. Baseline,
+observation-only, window-limited and always-eligible conditions share H parameters,
+omission heads and matched streams; labels and desired scores never trigger a
+correction. This is reconstruction research, with no live assistant changes.
+
+Run `bash deployment/mab-window-observer/run_study.sh`; results are under
+`reports/profile-fidelity-v2/mab-window-observer-20261202/`. The scientific scope
+contains 100 checkpoints and 61,440 condition trajectories, including exact
+observation-only baseline duplicates. `.venv/bin/python -B scripts/mab_window_audit.py`
+checks lagged arithmetic, training exclusion, objectives, future losses and exact
+controls. `python scripts/mab_window_figures.py` creates aggregate figures and a
+standalone participant-level `OBSERVER.html` viewer. The periods were selected
+from this same cohort, so any improvement remains exploratory internal evidence.
+
+The completed, replayed and independently audited study improves choice NLL in
+151–175 from 1.425872 to 1.417083, paired change -0.008789 with conditional 95%
+interval [-0.018908, -0.001650]. The early-period gain is uncertain, and the
+always-eligible control also helps outside these windows. Full-task score MAE
+and the Dual–Low gap are essentially unchanged, so this is a forecast-correction
+result rather than a reversal repair. See the
+[findings](reports/profile-fidelity-v2/mab-window-observer-20261202/FINDINGS.txt)
+and [observer viewer](reports/profile-fidelity-v2/mab-window-observer-20261202/OBSERVER.html).
+
+### Recent choice sets and outcome streaks
+
+The [set persistence guide](docs/mab_set_persistence.md) and
+[frozen protocol](deployment/mab-set-persistence/DESIGN.txt) compare H, recent
+set membership, the latest success/failure, and runs of 1/2/3-or-more outcomes.
+Sets of sizes 1–3 are defined before the next choice, with a 20-position history;
+zero reward resets a run and timeouts clear episodes. Joint action probabilities
+and fold-trained shrinkage keep nested sets coherent and sparse cells pooled.
+H parameters and the shared-time timeout head remain fixed controls.
+
+Run `bash deployment/mab-set-persistence/run_study.sh`. All 100 checkpoints and
+61,440 full-task sessions replayed; the independent audit and 107 MAB tests
+passed. Primary choice NLL improves from 1.431178 to 1.406103. Streak length
+adds a conditional -0.007153 nats/choice beyond the latest outcome alone,
+95% interval [-0.015722, -0.000168], with a consistent rolling gain. Fresh
+conditional persistence after long success runs is closer to observed, but
+full-score improvement is uncertain and the Dual–Low gap remains compressed.
+This remains internal research evidence, with no live actor promotion.
+
+The [18-cell tables](reports/profile-fidelity-v2/mab-set-persistence-20261202/STAY_CELLS.html)
+report opportunities and uncertainty, including sparse three-failure cells;
+[findings](reports/profile-fidelity-v2/mab-set-persistence-20261202/FINDINGS.txt)
+separate prediction, behavioural reconstruction and the unresolved reversal.
+
+### Set duration and member-specific reinforcement
+
+The [duration guide](docs/mab_set_duration.md) and
+[frozen protocol](deployment/mab-set-duration/DESIGN.txt) compare the archived
+H/streak references with episode duration, duration plus set-wide streaks, and
+duration plus each member's own outcome run. Ages count eligible choices while
+exact set membership stays unchanged, including neutral and negative rewards.
+The member variant changes both the memory unit and where credit is applied.
+
+Run `bash deployment/mab-set-duration/run_study.sh`. All 100 checkpoints and
+76,800 full-task condition trajectories replayed; the independent audit and
+116 MAB tests passed. Duration alone improves primary choice NLL from 1.406103
+under the previous streak model to 1.387154; adding set-wide streaks reaches
+1.379641, and member-specific runs reach 1.372635. The member-versus-set NLL
+interval narrowly includes zero in the primary window, while rolling NLL and
+primary Brier improve. Score MAE falls from 1,679.4 under the archived streak
+model to 1,641.4, paired conditional 95% change [-69.8, -7.6] points.
+
+This is partial progress: switching-rate fidelity worsens versus H and the
+Dual–Low gap is still only 631 versus 2,070 observed. No live actor is promoted.
+The user confirmed retaining `duration` as the simpler research comparator and
+`duration_member` as the leading prediction candidate on 2 December 2026.
+[Findings](reports/profile-fidelity-v2/mab-set-duration-20261202/FINDINGS.txt),
+[figures](reports/profile-fidelity-v2/mab-set-duration-20261202/FIGURES.html) and
+[outcome/duration tables](reports/profile-fidelity-v2/mab-set-duration-20261202/STAY_CELLS.html)
+separate future prediction, fitted reconstruction and the remaining mismatch.
+
+### Combined MAB actors: demographics, belief and correction
+
+The [combined-actor guide](docs/mab_combined_actor.md) and
+[protocol](deployment/mab-combined/DESIGN.txt) test all eight combinations of
+age/recorded-sex conditioned H priors, learned colour-belief value and window
+correction on the retained member-specific actor. H, always-eligible correction
+and demographic timeout moderation provide three further controls. Member and
+belief terms are fitted together; correction observes the uncorrected composite
+policy. No held-out fold enters its population calibration.
+
+Run `bash deployment/mab-combined/run_study.sh`. All 85 checkpoints and 168,960
+full-task condition trajectories replayed exactly; all 122 MAB tests passed.
+The independent audit passed all 7,075 new fitting procedures, 4,620 forecast
+records, 2,640 cell records and all trajectory hash/score checks.
+Shared cutoffs start at 100, so rolling forecasts cover 101–200. Early-window
+correction is evaluated in generated full tasks, not held-out early forecasts.
+
+The gains are not additive. Always-eligible combined improves primary NLL from
+1.372635 member to 1.367146, paired conditional 95% change
+[-0.010908, -0.000424]. Its full-score MAE is 1,730.3 versus 1,641.4 member,
+without a demonstrated score improvement. Demographics add very little beyond
+persistence; belief-containing actors increase score error at the point estimate
+while moving the profile gap. The full window combination's gap is still only
+831 versus 2,070 observed. Keep the retained duration/member candidates; no
+replacement actor or assistance study is promoted.
+
+[Findings](reports/profile-fidelity-v2/mab-combined-20261202/FINDINGS.txt) and
+[standalone figures](reports/profile-fidelity-v2/mab-combined-20261202/FIGURES.html)
+separate future prediction, component contributions and full-task fidelity.
+
+### Recoverable engagement: fatigue/distraction proxies
+
+The [engagement guide](docs/mab_engagement.md) and
+[protocol](deployment/mab-engagement/DESIGN.txt) test random versus habitual
+lapse choices, each with constant or signed time-dependent entry, on the
+retained member actor. A timing/status-only control and archived H/member
+references separate choice gains from response-model gains. Current RT updates
+only subsequent state inference. Rewards still update learning in both states;
+latent regimes are not measured fatigue or distraction labels.
+
+Run `bash deployment/mab-engagement/run_study.sh`. All 100 checkpoints and
+107,520 condition trajectories replayed exactly. The independent audit passed
+all 4,520 new fit objectives, 3,360 forecasts and all saved trajectory checks;
+all 130 MAB tests passed. Native C analytic sensitivities are checked against
+an independent Python filter, finite differences and complete scalar samplers;
+the compiler/source/binary and numerical packages are frozen.
+
+Habit-time rolling choice NLL improves from 1.472391 member to 1.468676,
+conditional change interval [-0.006158, -0.001154]. Primary RT NLL improves
+from 0.828724 to 0.680341. Full-score MAE is essentially unchanged (1,641.4 to
+1,637.9), while generated mean-RT MAE worsens (73.1 to 231.5 ms). Most fitted
+time slopes decrease lapse entry and hit their negative bound; they do not
+establish steadily increasing fatigue. Keep the retained duration/member actors
+unchanged. [Findings](reports/profile-fidelity-v2/mab-engagement-20261202/FINDINGS.txt)
+and [figures](reports/profile-fidelity-v2/mab-engagement-20261202/FIGURES.html)
+separate timing gains, modest choice gains and unresolved full-task mismatch.
+
+### Score-prioritised MAB reconstruction
+
+The [score-priority guide](docs/mab_score_priority.md) and
+[protocol](deployment/mab-score-priority/DESIGN.txt) fit each known participant's
+full score explicitly, accepting behavioural costs. A fixed preference mixes
+the retained member policy with one option. Weight caps 0.25/0.50/0.99 provide
+mean-score variants; a separate variant optimises per-run absolute score error.
+Rewards, task dynamics and score arithmetic remain original. Calibration uses
+256 streams; evaluation retains all 1,024 disjoint new streams per person.
+
+Run `bash deployment/mab-score-priority/run_study.sh`. All 120 checkpoints,
+1,398,272 calibration trajectories and 307,200 evaluation trajectories replayed
+exactly. The independent audit passed and all 135 MAB tests passed.
+
+The moderate variant reduces individual mean-score MAE from 1,643.1 to 200.8
+points (87.8%) and per-run MAE from 2,509.2 to 1,782.3 (29.0%). Historical
+choice NLL worsens from 1.3585 to 1.4558, switching-rate MAE from 0.0257 to
+0.0695, and pooled score SD from 2,663 to 3,339 versus 2,609 observed. Stronger
+mean fitting reaches 140.2 points with much greater behavioural distortion.
+
+These are known-score conditional emulators, not prospective human forecasts.
+Closer group gaps after fitting individual totals do not independently repair
+the reversal mechanism. Keep the behaviour-oriented actor as a separate
+reference; application and assistance-pilot actors are unchanged.
+[Findings](reports/profile-fidelity-v2/mab-score-priority-20261203/FINDINGS.txt)
+and [figures](reports/profile-fidelity-v2/mab-score-priority-20261203/FIGURES.html)
+report all score, behavioural, population-distribution and temporal tradeoffs.
+
+## Dual participant support experiment for compute-01
+
+Both MAB participant variants are retained: **member** for behavioural
+reconstruction and **score_moderate** for the selected compromise in full-score
+fidelity. The latter uses the frozen cap-0.50 score calibration, as selected for
+this experiment; the stronger score-only alternatives remain in their original
+study. These are separate research profiles, not replacements of the interactive
+application actor.
+
+The new [server experiment](deployment/dual-participant-support/DESIGN.md)
+crosses both participants with two independent, prefix-150-fitted observers:
+**combined_always** (best primary held-out choice NLL in the combined comparison)
+and **member** as the simpler control. The assistant sees public history and its
+own fitted estimates, never the participant's private full-fit parameters,
+anchor, target total or future rewards. TBS retains one common state_ridge10
+participant and its public contextual observer.
+
+The full design has 60 people, six paired repetitions, 360 resumable jobs and
+28,800 complete task sessions. Ten common review points compare generic,
+targeted, untargeted, focus-ignored and shuffled-history support, with ignored
+and misdirected response controls. A forecast-based intervention gate is logged
+in shadow mode; it does not change delivery. Simulated response to support
+remains an authored assumption, not measured human efficacy.
+
+Use the [compute-01 runbook](deployment/dual-participant-support/RUNBOOK.md) and
+the new bundle in `deployment/dual-participant-support/`. Transfer into a fresh
+Linux guest directory, verify checksums, run preflight and a two-job measured
+batch, then resume inside tmux. The bundle contains the selected verified inputs
+and portable Python execution; no refitting chain, native compiler or external
+model service is required. Completion requires full replay and `verified=true`.
+
+
+## Participant-driven reconsideration experiment
+
+The new [recipient response study](deployment/participant-reconsideration/DESIGN.md)
+keeps **score_moderate** as the MAB participant and **combined_always** as the
+prefix-fitted assistant observer. It compares the previous response mechanism
+with reconsideration based on the recipient's own learned reward estimates,
+repetition evidence and sampling uncertainty. Review is immediate or decays with
+a half-life of 5 or 20 trial positions, while new feedback updates the evidence.
+TBS keeps its retained actor and uses displayed-offer/target arithmetic for its
+own review. Uptake 0.6, initial strength 0.5, review timing and generic/targeted
+processing budgets remain common. All unassisted and legacy paths must exactly
+reproduce the completed dual-participant study; assisted scores are not forced
+back toward the known unassisted totals.
+
+The full study has 60 people, six paired repetitions and 360 jobs (43,920 full
+task sessions). Its [local runbook](deployment/participant-reconsideration/RUNBOOK.md)
+provides a separate run pointer and an archived-code resume command. The new
+research code sits outside the previous studies' frozen script set. Response
+and persistence remain authored assumptions; carryover also increases cumulative
+processing exposure, which is reported alongside outcomes. This exposure is a
+unitless diagnostic; no additional reading-time or physical deadline cost is
+estimated.
+
+## Proactive A/C/D/E/F direct and Socratic pilot
+
+The [new full-task pilot](deployment/proactive-style-pilot/DESIGN.md) compares
+A unassisted, C generic direct, D generic Socratic, E personal direct and F
+personal Socratic. It retains the moderate score-calibrated MAB participant,
+prefix-fitted combined observer and own-evidence review with half-life 20.
+MAB E/F predict the next response if no new advice arrives, including earlier
+advice carryover, and intervene only when a public, recent-reward risk screen
+passes evidence, cooldown and ten-prompt limits. Generic C/D and all TBS support
+retain ten scheduled opportunities. Winning/losing means relative expected
+points, not foreknowledge of the next random payoff.
+
+The direct response combines instruction and own review within the same bounded
+budget, with instruction-share sensitivities 0 and 1. Literal TBS advice applies
+to its current offer only; the review focus persists into later offers. The
+pilot includes exact-timing generic and style yokes, shuffled history, ignored
+focus, ignored support and reversed-signal controls. It records evaluator-only
+gate accuracy and grades forecasts against observed choices only on silent
+trials. No hidden simulator values enter the intervention policy.
+
+Use the [local/compute-01 runbook](deployment/proactive-style-pilot/RUNBOOK.md)
+and `deployment/proactive-style-pilot/proactive-style-pilot-bundle.tar.gz`.
+The scope is 60 people, six paired repeats, 360 resumable jobs, 3,600 primary
+full-task sessions and 18,000 including controls. Preparation and engineering
+validation do not launch the scientific pilot. Run from a normal terminal;
+the saved running flag alone is insufficient to establish activity. Direct
+response and gate thresholds remain authored assumptions, not human efficacy.

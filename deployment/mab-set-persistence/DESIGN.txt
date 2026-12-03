@@ -1,0 +1,104 @@
+MAB CHOICE SET PERSISTENCE AND OUTCOME STREAKS, 2 DECEMBER 2026
+
+Frozen question: do unordered recent choice sets and successive positive or
+negative outcomes improve person-specific MAB reconstruction beyond H?
+Compare H, set_only, last_outcome and streak. The primary incremental comparison
+is streak versus last_outcome, which tests memory of streak length rather than
+the latest sign alone. Also compare every candidate with H and set_only.
+No profile labels, demographics, desired scores or hidden environment states
+enter fitting. Existing actors, tasks and completed studies remain unchanged.
+
+At prediction t define S_k(t), k=1,2,3, as the k most recently chosen distinct
+options within the preceding20 trial positions, within the current contiguous
+eligible-response episode. If fewer than k exist, that set is unavailable.
+Sets are unordered and nested. Freeze them BEFORE seeing the next choice;
+staying means the known next response belongs to that frozen set. A new outside
+option is an exit even though it will appear in the subsequent updated set.
+
+After feedback form next-trial sets. If a set's membership changes, begin a new
+episode, counting the current outcome as its first when a set is available.
+If membership is unchanged, successive outcomes of the same nonzero sign
+increment its run. Success means positive reward; failure means negative reward.
+Zero is neutral and resets run to0 while retaining the set. Timeout, unknown
+or choice/model-ineligible response clears recent set history and all runs.
+Expiry at20 positions can remove members; unavailable sets have no run.
+Cap absolute runs at3 (three OR MORE). Switching between members preserves an
+unchanged set. No actual current reward enters its own pre-choice feature.
+
+Measure18 cells (three set sizes x success/failure x1/2/3+) on observed full
+histories and separately the primary heldout50. Retain opportunities, stays,
+participant coverage, baseline H set mass and observed-minus-H differences.
+No observation means unavailable, not zero persistence. Report pooled-opportunity
+rates and participant-bootstrap intervals, resampling people with their complete
+cell counts; episodes and nested set observations are not independent trials.
+
+Policies use one coherent six-action softmax with fixed H log probabilities as
+offsets. set_only adds three membership indicators; last_outcome adds those plus
+six size/sign indicators; streak adds those plus eighteen size/sign/run cells.
+Neutral state activates membership only. New coefficients adjust action logits
+when action belongs to the available set. They can be signed; there is no forced
+win-stay/lose-shift or monotonicity. Joint probabilities ensure consistent masses
+for nested sets and control the trivial higher probability of larger sets.
+All-zero coefficients exactly recover H; repeated equal sign/run coefficients
+nest last_outcome inside streak. Coefficients describe residual effects beyond
+H's existing repetition/reward-repetition terms, not identified human traits.
+
+Use the verified window-observer study's H fits and shared-time heads, including
+early25/50/75 and later100/125/150/175/200 roles. H parameters are fixed in every
+condition; its reward learning, count decay, original task and omissions are
+unchanged. No observer correction from that study is applied. Recorded RT mean
+uses the entropy of the new choice distribution; nuisance scales stay fixed.
+New coefficients are fitted by choice likelihood only, with timing reported
+separately. This is a fixed-H residual-policy comparison, not a fully refitted
+joint H/choice/timing hierarchy.
+
+Five folds hold out the whole target fold (48 train/12 test). For each fold,
+cutoff and candidate learn a pooled residual vector from the training48 matching
+prefix records and H offsets, zero-centred prior SD .5. Adapt the target vector
+using only that person's prefix with prior mean equal to the training vector
+and SD .25. Coefficient bounds [-3,3]. These fixed authored empirical-Bayes
+shrinkage rules borrow across people, not eighteen unconstrained frequencies
+per person. Inactive columns remain at their prior. No SD or bound tuned to
+outcomes; population fit uncertainty is not propagated.
+
+Each fixed-prior objective is summed conditional-choice NLL plus quadratic
+penalty: strictly convex. One deterministic prior-mean start, L-BFGS-B max1000,
+ftol1e-13/gtol1e-7. Convergence or projected-gradient failure alone triggers a
+max3000/ftol1e-15 rescue. Require projected gradient <=1e-5. Record objective, active
+columns, bounds and scalar-policy projections. No scientific-effect rescue.
+If needed, at most50 bounded Newton polishing steps with exact Hessian and
+backtracking verify the same projected-gradient criterion. This numerical step
+was added after the initial engineering optimiser stopped short of tolerance,
+before the successful fresh engineering scope and any scientific comparison.
+
+Primary forecast: fit through150, sequentially predict151-200. Rolling next25
+after25/50/75/100/125/150/175 covers26-200. Report26-100 and151-175 separately,
+without gating policy to those periods; scopes overlap. All fits, shrinkage and
+standardisation-free features use the appropriate prefixes only. Training H
+offsets are in-sample within the matching training prefix; target-fold exclusion
+and chronological test blocks are the predictive safeguards. Full-history
+observed traces and cell rates are reconstruction diagnostics, not forecasts.
+
+Generate256 matched full200-trial tasks per person/condition:61440 condition
+sessions. Sets and runs start empty and evolve only from their own generated
+feedback, including timeouts and neutral rewards. Source task law, random keys,
+shared omissions and RT masks retained. Save choices, rewards, RT/mask and
+pre-choice set/run arrays and complete hashes. Compare score/behaviour MAE and
+Dual-minus-Low gap without optimizing them. Repeats do not add human subjects.
+
+Scientific scope40 fold/cutoff jobs (120 pooled coefficient fits) plus60 target
+jobs (1440 individual coefficient fits)=100 checkpoints. H fits are source
+receipts, not new fits. Engineering uses cutoffs25/150/200, four fixed source
+development fixtures and four fresh runs:19 checkpoints,45 pooled/36 individual
+coefficient fits. Exact scalar/batch state tests, gradients, nested models and
+prefix-leak checks precede freezing. All checkpoints, fits, observed-cell counts,
+forecasts, fresh arrays and summaries must replay before verified completion.
+Independent audit recomputes sets/runs via a separate algorithm, shrinkage
+objectives, target exclusion, cells, probabilities, exact controls and hashes.
+
+Report primary and rolling choice NLL/Brier, RT/omission/value components,
+full-task outcomes and group diagnostics separately. Bootstrap20000 people,
+seed20261201, conditional on fitted models, exploratory/unadjusted. Sparse cells,
+same-cohort prior inspection, overlapping scopes, in-sample training offsets,
+point H fits and unpropagated hierarchy uncertainty limit interpretation.
+No causal effect of success/failure, actor promotion or assistance claim.

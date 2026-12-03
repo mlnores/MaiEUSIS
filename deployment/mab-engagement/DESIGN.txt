@@ -1,0 +1,108 @@
+MAB RECOVERABLE ENGAGEMENT, 2 DECEMBER 2026
+
+Authorised follow-up to retained member actor: test recoverable distraction,
+time-dependent entry and habitual versus random lapse choices. State labels
+are authored latent model variables, not observed fatigue/brain states. No
+new demographic, belief, window correction or assistance-response mechanism.
+Preserve retained references and earlier studies unchanged.
+
+Conditions: H, member, status_timing, random_constant, random_time,
+habit_constant, habit_time. The four state models form a2x2 emission/time
+comparison. Status_timing is a one-state nuisance control with common RT mean
+shift and personal omission-intercept adjustment, no new choice policy.
+H/member use exact source fits/heads/arrays from verified duration study.
+Common60, original five whole-person folds, cutoffs25/50/75/100/125/150/175/200.
+Primary151-200 using prefix150; seven next25 forecasts cover26-200. Report
+choice/Brier, RT, status and joint losses separately. Full-history fitted
+reconstruction and source group score gaps are separate outcomes, never targets.
+
+Engaged choice policy is the fixed H+member36 policy, or H for that reference.
+Rewards update H and member memory normally in BOTH engagement states. This
+experiment changes action/status/RT emissions, not feedback encoding or learning.
+Random lapse policy=(1-lambda)*engaged+lambda*uniform6. Habit lapse policy=
+(1-lambda)*engaged+lambda*previous-choice onehot, falling back to uniform if
+no eligible previous response. Source repetition and set persistence remain;
+new state effects are residual descriptions and may be weakly identified.
+
+P(entry at t)=sigmoid(g_on+individual_on+g_time*((t-1)/199-.5)).
+P(recovery)=sigmoid(g_rec+individual_rec). Initialise lapse probability as
+entry1/(entry1+recovery), then filter by exact two-state recursion. Constant
+models fix g_time=0; time models allow either sign, not forced deterioration.
+Engaged omission logit=a_i+b*x+individual_om, lapsed adds delta>=0. Source
+shared-time b and a_i are fixed offsets; individual_om can recalibrate their
+level so adding a state need not mechanically increase all marginal timeouts.
+Engaged RT log-mean is source RT head applied to ENGAGED member-policy entropy;
+lapsed adds signed rho. Common source lognormal sigma stays fixed. Status_timing
+uses rho on every response, individual_om on every status, and no latent state.
+
+Shared globals order: g_on,g_rec,lambda,delta,rho,g_time.
+Prior means:logit(.02),logit(.2),0,0,0,0. SDs:1,1,.3,1,.35,1.
+Bounds:[-8,0],[-5,2],[0,.95],[0,4],[-1.5,1.5],[-4,4].
+Person offsets:entry,recovery,omission, each bound[-2.5,2.5], zero priors with
+SDs1,1,.5. Transition logits sum shared+individual offsets. State label is
+anchored by nonnegative lapse mixture and omission shift; RT can speed or slow.
+Zero observable shifts/mixtures and omission adjustment nest the member policy.
+No attention parameter or predictor uses actual simulator reversals/profile
+labels, current RT before its own choice, future records or desired scores.
+
+At each fold/cutoff train on other48 prefixes only. Reuse fixed source H offsets,
+source source-head intercepts/slope and pooled member coefficients. Adapt member
+coefficients to each training person's prefix with old SD.25 convex fitter;
+these1920 fits calibrate new state models to individual composite policies.
+Fit shared globals AND48 personal offset vectors jointly with stated priors.
+Targets retain source member/H fits; adapt only their three state offsets with
+other-fold globals fixed. Status_timing has only rho and omission offsets free.
+No target-fold person enters population calibration or its source priors.
+
+Likelihood includes status, eligible choice and available recorded RT. Predict
+choice conditional on responding, integrating the state prior and state-specific
+response probability. Only AFTER predicting the current choice use its response,
+choice and RT to update the state posterior for next trial. Reward itself is
+not a state emission, but affects subsequent H/member policy through learning.
+Missing RT is marginalised. Exact joint decomposition prevents an RT-only gain
+being mistaken for better choice prediction. No current RT leaks into its own
+pre-choice forecast. No smoothing over future observations.
+
+Native C forward likelihood with analytic sensitivities (9 local coordinates)
+is used for feasible hierarchical optimization; freeze source/compiler/flags/
+binary SHA alongside Python/NumPy/SciPy. Independently validate against a pure
+Python probability-space filter, finite-difference gradients and full scalar
+samplers. Compiler flags:-O3 -dynamiclib -Wl,-no_uuid; no fast-math.
+Three fixed starts for attention, one for convex nuisance control, L-BFGS-B
+max500/ftol1e-11/gtol1e-6. If no start converges, rerun max2000/ftol1e-13.
+Choose minimum converged objective only. If projected gradient>1e-4, numerical
+polish from best max2000/ftol1e-15, then at most20 bounded Newton steps using
+finite-difference analytic-gradient Hessians and eigenvalue damping/backtracking.
+This changes only numerical convergence, never uses effect size. Require projected
+gradient<=1e-4, record starts/rescues/bounds and priors. Target starts zero and
+two opposite onset/recovery perturbations. No hyperparameter/result tuning.
+
+Fresh256 complete200-trial tasks/person/condition=107520 trajectories,420 files.
+Reset H/member/attention states. Sample one true latent Markov state, then
+joint state-specific status/choice/RT emissions; update the observable filter
+from generated observations only. Common task/choice/omission/RT uniforms and
+additional matched attention-initial/transition uniforms. New models may have
+different timeout masks; do not force independent state/choice/status draws.
+Source H/member eight arrays must remain exact. Save true simulated state,
+filtered priors/posteriors, conditional choices and omission probabilities.
+These true states are evaluator diagnostics, never observable human labels or
+assistant inputs. Assess scores, switching, reward persistence, colour, RT,
+misses and Dual-Low gap; also latent occupancy/bursts, labelled as model-derived.
+
+Scientific40 training+60 evaluation=100 checkpoints. New procedures:1920
+training-member calibrations+200 population engagement/control+2400 target
+engagement/control=4520. No new H/source target-member fits. Engineering:
+fold0,cutoffs150/200,first three development actors there,four fresh tasks,
+2training+3evaluation=5 jobs,96+10+30=136 procedures. Missing Low-expression
+engineering stratum means its gap is unavailable, not zero.
+
+All jobs/fits, forecasts, full histories/filters, arrays/hashes and aggregates
+must replay exactly before complete/verified. Independent audit reconstructs
+H/member states, likelihood/penalties/priors/fold exclusion and predicted state
+filters, checks gradients/forecasts/cells where applicable and all fresh hashes/
+scores/source controls plus sampled independent full fresh filters and states.
+122 existing MAB tests plus new engagement tests must pass before interpretation.
+20000 whole-person bootstrap draws, seed20261201, conditional on fits;
+exploratory/unadjusted same-cohort evidence, omitting parameter/model-selection
+uncertainty. Early/late/rolling overlap. State recovery or fitted time slopes
+are not direct fatigue measurement. No actor promotion or assistance efficacy.
