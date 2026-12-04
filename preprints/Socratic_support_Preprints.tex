@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\title{\normalsize\textit{Essay}\\[0.6em]\LARGE The Sophist Machine Needs Productive Ignorance}
+\author{Martín López Nores\textsuperscript{1}\qquad Irena C. Danilovska\textsuperscript{2}\\[0.6em]
+{\small \textsuperscript{1}Department of Telematics Engineering, University of Vigo, Vigo, Spain}\\
+{\small \textsuperscript{2}Department of Psychology, University of York, Heslington, York, United Kingdom}\\[0.6em]{\small Correspondence: \href{mailto:mlnores@det.uvigo.es}{mlnores@det.uvigo.es}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Large language models can produce fluent answers even when the evidence is incomplete, contradictory or insufficient. This essay proposes productive ignorance as a design virtue for artificial intelligence: the disciplined recognition of what remains unknown and its consequences for inquiry and action. Retrieval and uncertainty expression alone are insufficient unless epistemic limitations constrain system behavior. We outline a conceptual direction for hybrid systems combining language models with explicit knowledge representations capable of preserving inconsistency, uncertainty, provenance, revisability and cultural plurality. Such systems could make the grounds and limitations of answers inspectable and auditable, while supporting Socratic questioning that exposes assumptions without imposing unnecessary demands on users. Crucially, a Socratic system must remain open to correction about the person it questions, since the value of a question depends on what that person already understands, what the decision requires and the time available. Productive ignorance must also accommodate provisional decisions when uncertainty cannot be resolved and delay carries costs. The aim is not merely to encourage AI to acknowledge ignorance, but to make that acknowledgement practically useful in human–AI collaboration.
+\end{abstract}
+
+\textbf{Keywords:} productive ignorance; epistemic humility; artificial intelligence; large language models; knowledge representation; neuro-symbolic AI; Socratic questioning; human--AI collaboration; epistemic responsibility
+
+\medskip
+
+The sentence usually placed in Socrates' mouth \citep[cf.]{plato1997}, ``I know that I know nothing,'' is not a celebration of ignorance. It is a discipline for making ignorance productive. Intelligence begins not with the possession of answers, but with the capacity to recognize the insufficiency of an answer, expose the assumptions beneath it, and let that insufficiency drive inquiry. This is a discipline that our most celebrated artificial systems do not yet practice reliably, or make sufficiently auditable.
+
+The contemporary large language model is not stupid in any simple sense. It can summarize, translate, classify, compare, imitate, generate code, draft arguments and retrieve sources with astonishing fluency. Nor is it simply ignorant. It has absorbed patterns from more text than any person could read and, when connected to search or databases, can consult external material at speed. Yet the central defect remains: it does not reliably know what it does not know \citep{yin2023,kapoor2024}. Worse, fluent continuation can conceal the point at which the grounds for an answer have run out.
+
+This is not a technical quibble, but potentially a civic and cultural problem. A system that can answer every question acquires authority even when it should acquire hesitation. It turns gaps into bridges, contradictions into syntheses, and contested matters into smooth paragraphs. When asked about law, medicine, history, science, politics, art, religion or a person's life, it often speaks in the posture of closure. The answer may be hedged, footnoted and politely caveated, but the basic form remains: here is the answer. Language-model training and evaluation can reward guessing over acknowledging uncertainty \citep{kalai2025}. Socratic discipline, by contrast, begins where premature completion becomes suspect.
+
+The fashionable response is to add grounding. Retrieval-augmented generation promises that the system will look things up, cite documents and anchor its claims in sources. This is an improvement, but source-finding is not epistemic responsibility itself. A pile of retrieved passages does not determine whether an issue is settled, whether the sources are reliable, whether they contradict one another, whether they answer the right question, or whether the user's framing is false. A system may cite three sources and still miss that the most important fact is the incompleteness of the evidence. It may summarize disagreement while erasing its force, or transform uncertainty into a balanced paragraph, as if balance were the same thing as understanding. Retrieval gives the machine more things to say. It does not, by itself, tell it when saying more is the wrong move. \textbf{A better-cited sophist is still a sophist.}
+
+Recent work has already asked whether large language models can manage what they do not know, treating self-knowledge and the recognition of unanswerable questions as measurable capacities \citep{yin2023,kadavath2022}. Other work has argued that prompting alone is insufficient for reliable uncertainty expression, and that models must be trained or structured to calibrate their claims \citep{kapoor2024}. In parallel, discussions of epistemic humility in human--AI collaboration in medicine have proposed ``Socratic'' design features to support rather than replace clinical judgment \citep{starke2026}. Neuro-symbolic research on ontologies, finally, shows how explicit knowledge structures can help check consistency, explain inconsistency, and repair hallucinated outputs \citep{confalonieri2025}.
+
+Our essay builds on these strands but shifts the emphasis to productive ignorance as a design virtue: the disciplined recognition of what remains unknown and what that means for inquiry and action. A better AI would not merely say ``I do not know'' more often. It would diagnose the epistemic situation in which answering takes place: this claim is supported; that one is contradicted; this matter is underdetermined; this answer depends on an unstated premise; these sources conflict at the level of definition; this description is meaningful within one cultural frame but contested within another. Recognizing that one should stop, ask, defer or decline would itself count as success when continuing would exceed what the available knowledge warrants. Not-knowing would become operational, shaping what the system does next.
+
+This matters because current AI systems are being inserted into institutions that already suffer from false certainty and flattened meaning. Bureaucracies love forms filled in completely. Markets love frictionless recommendations. Platforms love confident engagement. Cultural institutions, media systems, and public administrations too often love a single authorized description, whereas lived experience is plural, contested and historically layered. Organizations and decision makers love dashboards that turn ambiguity into numbers. Into this world we are introducing machines whose default social talent is plausible completion. The result is not merely hallucination, the now familiar production of falsehoods. The deeper risk is epistemic and cultural laundering: uncertainty, conflict, and plurality enter the machine and return as administratively usable prose.
+
+A promising remedy will not come from neural scaling or tweaking alone. The old logical and knowledge-representation traditions have something to offer precisely because they provide ways to work with conditions that ordinary institutional rationality often denies: knowledge is incomplete, inconsistent, graded, revisable, context-bound and multi-faceted \citep[cf.]{belnap1977}. The same item, fact, image, event or practice may carry different meanings for different people and communities. Many-valued logics, paraconsistent logics, fuzzy logics, defeasible reasoning, nonmonotonic reasoning and related approaches need not replace neural models. They can supplement them.
+
+The bridge may lie in hybrid systems: language models coupled to ontologies and knowledge bases enriched by these formalisms. In such a system, the language model would help express, query and update an explicit body of knowledge in which conflict, uncertainty, partial truth, exceptions, provenance, revision and plurality are represented rather than smoothed away. The ontology would not be a decorative database behind the prose. It would be part of the machine's epistemic discipline, with changes to its commitments made explicit as new evidence or interpretations arrive.
+
+This could also make artificial intelligence more explainable \citep{confalonieri2025}. Today, when an LLM answers, we usually receive a performance: a text that may be plausible, useful or even correct, but whose relation to knowledge is often opaque. A hybrid system could show which claims are grounded, which are inferred, which are disputed, which depend on defeasible assumptions, which belong to particular cultural or historical interpretations, and which remain unknown. It could preserve contradiction without exploding into triviality, uncertainty without collapsing into silence, and plurality without forcing a single synthetic voice. It could also make revisions inspectable when better evidence arrives. If the system retained records of the sources, inference steps, assumptions and knowledge-base versions actually used, this explainability could extend into auditability. An independent reviewer could examine what grounds were available at the time, how unresolved conflicts were handled, and whether a later revision followed from new evidence or a changed assumption. Productive ignorance would thereby become open to scrutiny: one could assess whether the system's acknowledged limits actually constrained its answers and recommendations.
+
+For this architecture to support productive ignorance, however, those representations would have to guide the system's conduct. A gap in the evidence might warrant further retrieval; an unstated premise might warrant a question; conflicting accounts might require an answer that preserves their disagreement. Where a conclusion depends on a revisable assumption, the system could make that dependence explicit and identify what would require reconsideration. Merely recording uncertainty would not be enough. The connection between the knowledge base and the exchange with the user would have to make a practical difference to what the system answers, asks, leaves open or recommends doing.
+
+The gain would therefore extend beyond technical explainability to the experience of co-creation. The sophist-like machines of today are often agreeable to a fault: they elaborate our premises, polish our drafts, and provide reasons why we might be right. A Socratic system would sometimes do the more valuable thing. It would surface contradictions, draw attention to competing commitments in what we express, resist false certainties, and refuse to flatter weak reasoning into confidence. It would not be adversarial for sport, but it would be intellectually disobedient when the work required it.
+
+This is where maieutics, Socrates' art of intellectual midwifery, becomes more than an antique metaphor. A maieutic AI would help bring into view the hidden structure of a person's uncertainty. It would ask questions as a method of examining fragile claims. Instead of reaching routinely for ``Can you provide more context?'', it would seek the question that reveals the false dichotomy, the missing evidence, the category mistake, the cultural assumption, or the contradiction between aims. Its questions would follow from a diagnosis of what prevents the inquiry from advancing.
+
+One can already hear the objection: users want answers, not philosophical theatre. Quite so. A system does not become wiser merely by asking more questions or withholding more answers. Productive ignorance requires judgment about when further inquiry is worthwhile. Sometimes usefulness requires resistance to premature closure; sometimes it requires recognizing that the relevant issue has already been examined, or that an unresolved question need not prevent progress. The system must be able to justify the demand it places on the person's attention.
+
+That judgment must begin with humility about the person. Persistence may express an unexamined assumption, yet it may equally reflect experience, priorities, or information unavailable to the machine. Hesitation need not imply confusion, nor confidence understanding. A Socratic system should therefore remain open to correction about the reasoning it proposes to challenge. Otherwise it risks replacing unwarranted certainty about the world with unwarranted certainty about the human. Its account of the person's assumptions and aims must remain as revisable as its account of the subject under discussion.
+
+The value of questioning also depends on the situation. A question may expose an overlooked assumption; it may equally restate what has already been considered, or interrupt reasoning that was advancing well. What matters is the relation between what the person already understands, what the decision at hand requires, and what further inquiry could still change. Time pressure, competing demands and the possibility of later revision all shape that value. Even a measurable change in the person's response requires interpretation: greater ease, agreement or engagement does not by itself establish better judgment. A question earns its claim on the person's attention only if the clarification it can bring is worth the demand.
+
+Used with that discipline, Socratic questioning might also save time. Much of the time now spent with generative AI is already spent checking whether fluent output has quietly gone wrong: whether a claim was invented, a source misread, a conflict erased or a premise smuggled in. A system that marked the limits of its claims and made their grounds inspectable could reduce that burden. The explicit knowledge structures proposed earlier would matter here because they could keep unresolved issues available for examination and revision, rather than leaving the user to rediscover them in successive exchanges. Co-creation could become less like supervising a brilliant improviser and more like working with a collaborator who knows when to stop, ask and show their work.
+
+There remain circumstances in which uncertainty must be carried into action. Further inquiry may be unable to resolve it within the time available, while delay itself alters the possibilities for decision. To commit to an action need not be to declare its grounds certain. Productive ignorance should help make that distinction explicit: what remains unknown, why action is nevertheless warranted, and what would later justify reconsideration. The same discipline that prevents an unsupported answer should support a provisional decision when waiting would serve the person poorly. Sometimes the useful question concerns what must still be learned; sometimes it concerns how to proceed responsibly while that learning remains incomplete.
+
+The future of AI should not be measured only by how much it knows, how fast it retrieves, or how persuasively it writes. It should also be measured by whether it can sustain the sentence that made Socratic inquiry irritating and indispensable---\textbf{``I do not know, and that fact matters''}---and make that acknowledgement useful. The test would be whether it helps the person judge what still needs to be questioned, what may be left open, and when it is necessary to act.
+
+Until generative AI can practice productive ignorance, it will remain an extraordinary engine of language without the most basic discipline of wisdom. It will be able to cite, summarize and persuade. It will be able to simulate curiosity. It may even ask questions. But it will not yet know how to let ignorance do its work.
+
+\section*{Author Contributions}
+Martín López Nores developed the argument on productive ignorance and
+prepared the original draft. Irena C. Danilovska developed the human
+decision-making perspective and its conceptual implications. Both
+authors revised and approved the final manuscript.
+
+\section*{Declaration of AI-Assisted Technologies}
+ChatGPT (OpenAI) was used to assist in manuscript preparation, linguistic refinement and formatting. The authors reviewed and revised the resulting material and take full responsibility for the intellectual content, arguments and final version of the manuscript.
+
+\section*{Data Availability Statement}
+No datasets were generated or analyzed for this conceptual essay.
+
+% Confirm the following statement with both authors before submission.
+\section*{Conflicts of Interest}
+The authors declare no conflicts of interest.
+
+\begin{thebibliography}{8}
+
+\bibitem[Belnap(1977)]{belnap1977}
+Belnap ND (1977) How a computer should think. In Ryle G (ed) Contemporary Aspects of Philosophy. Oriel Press, Boston, pp 30-56.
+
+\bibitem[Confalonieri and Guizzardi(2025)]{confalonieri2025}
+Confalonieri R, Guizzardi G (2025) On the multiple roles of ontologies in explanations for neuro-symbolic AI. Neurosymbolic Artificial Intelligence. \url{https://doi.org/10.3233/NAI-240754}
+
+\bibitem[Kadavath et al.(2022)]{kadavath2022}
+Kadavath S, Conerly T, Askell A et al. (2022) Language models mostly know what they know. arXiv. \url{https://arxiv.org/abs/2207.05221}
+
+\bibitem[Kalai et al.(2025)]{kalai2025}
+Kalai AT, Nachum O, Vempala SS, Zhang E (2025) Why language models hallucinate. arXiv. \url{https://arxiv.org/abs/2509.04664}
+
+\bibitem[Kapoor et al.(2024)]{kapoor2024}
+Kapoor S, Gruver N, Roberts M, Collins K, Pal A, Bhatt U, Weller A, Dooley S, Goldblum M, Wilson AG (2024) Large language models must be taught to know what they don't know. Advances in Neural Information Processing Systems 37. \url{https://doi.org/10.52202/079017-2729}
+
+\bibitem[Plato(1997)]{plato1997}
+Plato (1997) Apology and Theaetetus. In Cooper JM, Hutchinson DS (eds) Plato: Complete Works. Hackett, Indianapolis.
+
+\bibitem[Starke et al.(2026)]{starke2026}
+Starke G, Drogt J, Jongsma K (2026) Computer says: I don't know? -- On epistemic humility as a condition for human-AI collaboration. \emph{The American Journal of Bioethics}. \url{https://doi.org/10.1080/15265161.2026.2675909}
+
+\bibitem[Yin et al.(2023)]{yin2023}
+Yin Z, Sun Q, Guo Q, Wu J, Qiu X, Huang X (2023) Do large language models know what they don't know? Findings of the Association for Computational Linguistics: ACL 2023, pp 8653-8665. \url{https://doi.org/10.18653/v1/2023.findings-acl.551}
+\end{thebibliography}
+\end{document}

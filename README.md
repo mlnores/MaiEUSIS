@@ -1443,3 +1443,61 @@ full-task sessions and 18,000 including controls. Preparation and engineering
 validation do not launch the scientific pilot. Run from a normal terminal;
 the saved running flag alone is insufficient to establish activity. Direct
 response and gate thresholds remain authored assumptions, not human efficacy.
+
+The separate [TBS proactive extension](deployment/proactive-tbs-style/DESIGN.md)
+also evaluates personalised E/F before every TBS choice. It activates the retained
+target-attainment shadow screen: intervene when forecast-weighted benchmark loss
+is at least 1.5 percentage points, after eight current trial positions and enough
+history, subject to ten-trial spacing and a ten-prompt task cap. Generic C/D keep
+their scheduled reviews. The recipient’s own-evidence half-life remains 20.
+The benchmark integrates the public offer law with ideal later choices; it does
+not reveal actual future offers or predict human treatment benefit.
+
+This extension reuses the verified previous pilot’s seeds, checks unchanged
+A/C/D and MAB trajectories, and retains scheduled TBS E/F as matched controls.
+It prepares 360 jobs / 18,720 sessions including controls, without replacing the
+completed pilot. Use its [local/server runbook](deployment/proactive-tbs-style/RUNBOOK.md)
+for the separate run and status pointer.
+
+The completed [TBS assistant streak comparison](deployment/tbs-observer-streak/RESULTS.md)
+tests predictors on empirical next choices while keeping synthetic participants
+fixed. With 60 people and 3,815 choices in trials 129–192, duration plus latest
+success/failure gives the best new mean log loss (0.549602 versus 0.553524 for the
+retained contextual observer). The paired interval still includes zero; longer
+outcome streaks add no clear gain and duration alone does not improve the retained
+observer. Keep the contextual reference and retain `last_outcome` as a challenger
+for a later assistant-only policy comparison. No frozen support bundle or actor
+has been replaced. See the [design](deployment/tbs-observer-streak/DESIGN.md)
+and [runbook](deployment/tbs-observer-streak/RUNBOOK.md) for all fits and safeguards.
+
+The completed [paired TBS outcome test](deployment/tbs-observer-policy/RESULTS.md)
+runs A/C/D/E/F with the current observer and the frozen duration-plus-latest-outcome
+challenger: 60 people, six repeats, 360 verified jobs and 10,800 sessions including
+controls, all replayed. A/C/D remain identical. Swapping observers yields six fewer
+attained targets in E and one more in F across 8,640 blocks per condition; it does
+not establish an assisted-outcome upgrade. Current-observer proactive E improves
+over A by 0.532 percentage points, while F has no clear gain over A. Retain the
+current observer for this policy; participant parameters, the moderate MAB
+generator and prior frozen support bundles remain unchanged.
+
+The [consolidated paired comparison](deployment/paired-support-report/RESULTS.md)
+joins the verified retained MAB and proactive TBS results for the same 60 people
+and six repetitions. No further simulation was required. It reports all ten
+A/C/D/E/F paired contrasts overall and by the four original profiles, with
+task-specific endpoints, paired intervals, individual help/harm, prompt exposure,
+matched-clock controls and separately labelled TBS sensitivities. The local
+[HTML report](reports/paired-support-comparison/20261204/report.html) adds profile
+and comparison filters, individual effects and exploratory profile interactions.
+MAB reward and TBS attainment are never combined into a pooled score. Source,
+code and output hashes are recorded in the report's derivation receipt; the
+[report runbook](deployment/paired-support-report/RUNBOOK.md) reproduces the tables.
+
+The [offline visual report](reports/paired-support-comparison/20261204/visual_report.html)
+adds recorded progress lines, profile/individual heatmaps, paired confidence
+intervals, help/tie/loss bars, proactive timing maps, exposure and condition ranks.
+It has profile and participant controls and exports figures as SVG. Plotly and
+the data are embedded; no server or connection is needed. Numerical preparation
+matches all 150 curve endpoints/intervals to the consolidated report and preserves
+separate MAB reward/TBS attainment scales. The
+[visual build instructions](deployment/paired-support-visuals/RUNBOOK.md) describe
+the source checks and separate research/rendering environments.

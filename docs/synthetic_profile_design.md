@@ -845,3 +845,45 @@ ignored artifacts. This tracked design and the tracked scripts preserve the
 method; another checkout also needs the matching source data and frozen receipts
 to reproduce results. Existing frozen protocols and findings remain historical
 records rather than being rewritten to describe later experiments.
+
+The [proactive TBS extension](../deployment/proactive-tbs-style/DESIGN.md)
+activates before-choice E/F delivery using the retained TBS target-attainment
+shadow screen. Actor fits, the contextual observer and own-evidence half-life20
+remain fixed. The rule compares predicted next choices against a public
+offer-law/ideal-continuation benchmark, with a 1.5 percentage-point expected-loss
+threshold, eight current trial positions, historical evidence, ten-trial spacing
+and a ten-prompt task cap. Generic C/D remain scheduled. The extension reuses the
+previous pilot's seeds and retains scheduled TBS E/F as exact matched controls;
+its audit separates forecast risk from the actual direction of the authored
+recipient response. This modifies the research simulation policy, not the live
+application or a participant's fitted private parameters.
+
+The [assistant-only streak study](../deployment/tbs-observer-streak/RESULTS.md)
+subsequently compares empirical next-choice predictors while leaving these
+participants fixed. Its strongest new candidate combines contextual switching
+odds, choice duration and latest success/failure, using other-fold population
+priors and individual prefix-only adjustments. Longer outcome streaks add no
+clear incremental benefit; its modest advantage over the retained contextual
+observer remains uncertain. Candidate coefficients are exported solely for
+assistant prediction, with no automatic promotion into a frozen pilot or
+replacement of synthetic participant parameters. The protocol and results keep
+prediction quality separate from score fidelity and intervention efficacy.
+
+The subsequent [paired TBS policy comparison](../deployment/tbs-observer-policy/RESULTS.md)
+tests both observers under identical participant generators, response assumptions,
+random streams and proactive thresholds. Its 360 jobs are fully replayed. The
+challenger changes timing but does not improve assisted outcomes: E loses six
+targets and F gains one across 8,640 blocks per condition. A/C/D are exactly
+unchanged. The current observer remains the reference for this support policy;
+this evidence does not justify replacing the fixed synthetic participants or
+equating better average next-choice forecasts with more beneficial assistance.
+
+The [consolidated support report](../deployment/paired-support-report/RESULTS.md)
+then assembles the retained MAB and proactive TBS configurations for the same
+60 participants and six paired seed worlds. Actor, cohort, historical-prefix
+and observer inputs are byte-identical across its verified sources; actor/task
+runtime and recipient processing also match. It retains MAB reward and TBS
+attainment as separate endpoints, with all ten condition contrasts, every profile
+and individual effects. Historical scheduled TBS support and the challenger
+remain sensitivities. This is a report derived from completed simulations, not
+a new participant fit or an additional joint task experiment.
